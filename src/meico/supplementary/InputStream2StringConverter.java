@@ -6,6 +6,7 @@ import java.io.InputStream;
 
 /**
  * This class provides a method to convert an InputStream into a String.
+ * @author Axel Berndt
  */
 public class InputStream2StringConverter {
     /**

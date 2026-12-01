@@ -200,109 +200,205 @@ public class ArticulationDef extends AbstractDef {
         }
     }
 
+    /**
+     * Returns the absolute duration in quarter notes.
+     * @return the absolute duration.
+     */
     public Double getAbsoluteDuration() {
         return absoluteDuration;
     }
 
+    /**
+     * Sets the absolute duration in quarter notes.
+     * @param absoluteDuration the duration in quarter notes.
+     */
     public void setAbsoluteDuration(double absoluteDuration) {
         this.absoluteDuration = absoluteDuration;
         this.getXml().addAttribute(new Attribute("absoluteDuration", Double.toString(absoluteDuration)));
     }
 
+    /**
+     * Returns the absolute duration change in quarter notes.
+     * @return the absolute duration change.
+     */
     public double getAbsoluteDurationChange() {
         return absoluteDurationChange;
     }
 
+    /**
+     * Sets the absolute duration change in quarter notes.
+     * @param absoluteDurationChange the duration change in quarter notes.
+     */
     public void setAbsoluteDurationChange(double absoluteDurationChange) {
         this.absoluteDurationChange = absoluteDurationChange;
         this.getXml().addAttribute(new Attribute("absoluteDurationChange", Double.toString(absoluteDurationChange)));
     }
 
+    /**
+     * Returns the absolute duration in milliseconds.
+     * @return the absolute duration ms.
+     */
     public Double getAbsoluteDurationMs() {
         return absoluteDurationMs;
     }
 
+    /**
+     * Sets the absolute duration in milliseconds.
+     * @param absoluteDurationMs the duration in milliseconds.
+     */
     public void setAbsoluteDurationMs(double absoluteDurationMs) {
         this.absoluteDurationMs = absoluteDurationMs;
         this.getXml().addAttribute(new Attribute("absoluteDurationMs", Double.toString(absoluteDurationMs)));
     }
 
+    /**
+     * Returns the absolute duration change in milliseconds.
+     * @return the absolute duration change ms.
+     */
     public double getAbsoluteDurationChangeMs() {
         return absoluteDurationChangeMs;
     }
 
+    /**
+     * Sets the absolute duration change in milliseconds.
+     * @param absoluteDurationChangeMs the duration change in milliseconds.
+     */
     public void setAbsoluteDurationChangeMs(double absoluteDurationChangeMs) {
         this.absoluteDurationChangeMs = absoluteDurationChangeMs;
         this.getXml().addAttribute(new Attribute("absoluteDurationChangeMs", Double.toString(absoluteDurationChangeMs)));
     }
 
+    /**
+     * Returns the relative duration.
+     * @return the relative duration.
+     */
     public double getRelativeDuration() {
         return relativeDuration;
     }
 
+    /**
+     * Sets the relative duration.
+     * @param relativeDuration the relative duration factor.
+     */
     public void setRelativeDuration(double relativeDuration) {
         this.relativeDuration = relativeDuration;
         this.getXml().addAttribute(new Attribute("relativeDuration", Double.toString(relativeDuration)));
     }
 
+    /**
+     * Returns the absolute delay in quarter notes.
+     * @return the absolute delay.
+     */
     public double getAbsoluteDelay() {
         return absoluteDelay;
     }
 
+    /**
+     * Sets the absolute delay in quarter notes.
+     * @param absoluteDelay the delay in quarter notes.
+     */
     public void setAbsoluteDelay(double absoluteDelay) {
         this.absoluteDelay = absoluteDelay;
         this.getXml().addAttribute(new Attribute("absoluteDelay", Double.toString(absoluteDelay)));
     }
 
+    /**
+     * Returns the absolute delay in milliseconds.
+     * @return the absolute delay ms.
+     */
     public double getAbsoluteDelayMs() {
         return absoluteDelayMs;
     }
 
+    /**
+     * Sets the absolute delay in milliseconds.
+     * @param absoluteDelayMs the delay in milliseconds.
+     */
     public void setAbsoluteDelayMs(double absoluteDelayMs) {
         this.absoluteDelayMs = absoluteDelayMs;
         this.getXml().addAttribute(new Attribute("absoluteDelayMs", Double.toString(absoluteDelayMs)));
     }
 
+    /**
+     * Returns the absolute MIDI velocity.
+     * @return the absolute velocity.
+     */
     public Double getAbsoluteVelocity() {
         return absoluteVelocity;
     }
 
+    /**
+     * Sets the absolute MIDI velocity.
+     * @param absoluteVelocity the MIDI velocity.
+     */
     public void setAbsoluteVelocity(double absoluteVelocity) {
         this.absoluteVelocity = absoluteVelocity;
         this.getXml().addAttribute(new Attribute("absoluteVelocity", Double.toString(absoluteVelocity)));
     }
 
+    /**
+     * Returns the relative velocity.
+     * @return the relative velocity.
+     */
     public double getRelativeVelocity() {
         return this.relativeVelocity;
     }
 
+    /**
+     * Sets the relative velocity.
+     * @param relativeVelocity the relative velocity factor.
+     */
     public void setRelativeVelocity(double relativeVelocity) {
         this.relativeVelocity = relativeVelocity;
         this.getXml().addAttribute(new Attribute("relativeVelocity", Double.toString(relativeVelocity)));
     }
 
+    /**
+     * Returns the absolute velocity change.
+     * @return the absolute velocity change.
+     */
     public double getAbsoluteVelocityChange() {
         return absoluteVelocityChange;
     }
 
+    /**
+     * Sets the absolute velocity change.
+     * @param absoluteVelocityChange the change in MIDI velocity.
+     */
     public void setAbsoluteVelocityChange(double absoluteVelocityChange) {
         this.absoluteVelocityChange = absoluteVelocityChange;
         this.getXml().addAttribute(new Attribute("absoluteVelocityChange", Double.toString(absoluteVelocityChange)));
     }
 
+    /**
+     * Returns the detuning in cents.
+     * @return the detune cents.
+     */
     public double getDetuneCents() {
         return detuneCents;
     }
 
+    /**
+     * Sets the detuning in cents.
+     * @param detuneCents the pitch offset in cents.
+     */
     public void setDetuneCents(double detuneCents) {
         this.detuneCents = detuneCents;
         this.getXml().addAttribute(new Attribute("detuneCents", Double.toString(detuneCents)));
     }
 
+    /**
+     * Returns the detuning in hertz.
+     * @return the detune hz.
+     */
     public double getDetuneHz() {
         return detuneHz;
     }
 
+    /**
+     * Sets the detuning in hertz.
+     * @param detuneHz the pitch offset in hertz.
+     */
     public void setDetuneHz(double detuneHz) {
         this.detuneHz = detuneHz;
         this.getXml().addAttribute(new Attribute("detuneHz", Double.toString(detuneHz)));

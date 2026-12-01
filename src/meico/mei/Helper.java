@@ -1281,6 +1281,7 @@ public class Helper {
      * writes the mup document to a file (filename should include the path and the extension .mup)
      *
      * @param filename the filename string; it should include the path and the extension .mup
+     * @param string the text to write.
      * @return true if success, false if an error occured
      */
     public static boolean writeStringToFile(String string, String filename) {
@@ -1372,6 +1373,12 @@ public class Helper {
         return Helper.xslTransformToString(input.toXML(), transformer);
     }
 
+    /**
+     * Applies the stylesheet to XML text and returns the transformed text.
+     * @param input the XML text to transform.
+     * @param transformer the XSLT transformer to apply.
+     * @return the transformed XML text, or null if the transformation fails.
+     */
     public synchronized static String xslTransformToString(String input, Xslt30Transformer transformer) {
         StreamSource source = new StreamSource(new StringReader(input));    // get the input string in a StreamSource
         StringWriter output = new StringWriter();                           // the output goes into a StringWriter

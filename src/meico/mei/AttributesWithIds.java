@@ -10,6 +10,7 @@ import java.util.HashMap;
  * This is a helper class for method Mei.resolveCopyofs(). It collects all
  * attributes in the specified subtree and sorts them into HashMaps depending
  * on whether they are IDs, copyof/sameas or other references.
+ * @author Lars Engeln
  */
 class AttributesWithIds {
     private final Element root;
@@ -50,6 +51,10 @@ class AttributesWithIds {
 //        System.out.println("reference set size " + this.references.size());
     }
 
+    /**
+     * Returns the attributes that reference each XML ID.
+     * @return the indexed attributes or elements.
+     */
     public HashMap<String, ArrayList<Attribute>> getReferences() {
         return this.references;
     }
@@ -62,6 +67,9 @@ class AttributesWithIds {
         return this.copyofs;
     }
 
+    /**
+     * Rebuilds the copy-of and same-as reference index from the current XML subtree.
+     */
     public void updateCopyofs() {
         this.copyofs = new HashMap<>();
         this.root.query("descendant-or-self::*").forEach(node -> {

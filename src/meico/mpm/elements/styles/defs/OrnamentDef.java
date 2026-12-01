@@ -144,12 +144,36 @@ public class OrnamentDef extends AbstractDef {
     public void setTemporalSpread(double frameStart, double frameLength, TemporalValue.Domain frameDomain, double intensity, TemporalSpread.NoteOffShift noteOffShift) {
        setTemporalSpread(TemporalValue.create(frameStart, frameDomain), TemporalValue.create(frameLength, frameDomain), intensity, noteOffShift, false);
     }
+    /**
+     * Sets the ornament's temporal spread and alignment.
+     * @param frameStart the ornament frame start
+     * @param frameLength the ornament frame length
+     * @param frameDomain the time domain for frame start and length
+     * @param intensity the ornament intensity
+     * @param noteOffShift how note-off times shift during expansion
+     * @param atEnd whether the temporal spread aligns to the frame end
+     */
     public void setTemporalSpread(double frameStart, double frameLength, TemporalValue.Domain frameDomain, double intensity, TemporalSpread.NoteOffShift noteOffShift, boolean atEnd) {
        setTemporalSpread(TemporalValue.create(frameStart, frameDomain), TemporalValue.create(frameLength, frameDomain), intensity, noteOffShift, atEnd);
     }
+    /**
+     * Sets the ornament's temporal spread and alignment.
+     * @param frameStart the ornament frame start
+     * @param frameLength the ornament frame length
+     * @param intensity the ornament intensity
+     * @param noteOffShift how note-off times shift during expansion
+     */
     public void setTemporalSpread(TemporalValue frameStart, TemporalValue frameLength, double intensity, TemporalSpread.NoteOffShift noteOffShift) {
         setTemporalSpread(frameStart, frameLength, intensity, noteOffShift, false);
     }
+    /**
+     * Sets the ornament's temporal spread and alignment.
+     * @param frameStart the ornament frame start
+     * @param frameLength the ornament frame length
+     * @param intensity the ornament intensity
+     * @param noteOffShift how note-off times shift during expansion
+     * @param atEnd whether the temporal spread aligns to the frame end
+     */
     public void setTemporalSpread(TemporalValue frameStart, TemporalValue frameLength, double intensity, TemporalSpread.NoteOffShift noteOffShift, boolean atEnd) {
         TemporalSpread temporalSpread = new TemporalSpread();
         temporalSpread.frameStart = frameStart;
@@ -271,7 +295,7 @@ public class OrnamentDef extends AbstractDef {
         public String alignment = "at start"; // "at start" (default) or "at end" – controls whether the ornament is anchored at the start or end of the principal note
         private String id = null;
         private Element xml;
-
+        
         public enum NoteOffShift {
             False,
             True,
@@ -364,6 +388,10 @@ public class OrnamentDef extends AbstractDef {
             this.frameLength.setValue(Math.max(0.0, length));
         }
 
+        /**
+         * Sets the time domain used for the ornament frame length.
+         * @param domain the time domain to apply
+         */
         public void setFrameLengthDomain(TemporalValue.Domain domain) {
             this.frameLength.setDomain(domain);
         }

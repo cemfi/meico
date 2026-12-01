@@ -80,6 +80,7 @@ public class ArticulationMap extends GenericMap {
      * @param date
      * @param articulationDefName a reference to an articulationDef
      * @param noteid the xml:id reference to the note (should start with #), it is optional an can be set null
+     * @param id the articulations ID
      * @return the index at which it has been inserted
      */
     public int addArticulation(double date, String articulationDefName, String noteid, String id) {
@@ -116,6 +117,7 @@ public class ArticulationMap extends GenericMap {
      * @param detuneCents numeric value or null
      * @param detuneHz numeric value or null
      * @param noteid the xml:id reference to the note (should start with #), it is optional an can be set null
+     * @param id the articulations ID
      * @return the index at which it has been inserted
      */
     public int addArticulation(double date, Double absoluteDuration, Double absoluteDurationChange, Double relativeDuration, Double absoluteDurationMs, Double absoluteDurationChangeMs, Double absoluteVelocityChange, Double absoluteVelocity, Double relativeVelocity, Double absoluteDelayMs, Double absoluteDelay, Double detuneCents, Double detuneHz, String noteid, String id) {

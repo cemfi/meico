@@ -18,6 +18,10 @@ public class AudioPlayer {
     public AudioPlayer() {
         // the playback listener will keep an eye on audioClip and set isPlaying accordingly
         this.playbackListener = new LineListener() {
+            /**
+             * Updates playback state in response to an audio line event.
+             * @param event to control the time.
+             */
             @Override
             public synchronized void update(LineEvent event) {
                 LineEvent.Type eventType = event.getType();

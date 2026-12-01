@@ -192,6 +192,10 @@ public class RichElement {
         this.element.addAttribute(new Attribute(attributeName, Integer.toString(value)));
     }
 
+    /**
+     * Removes the named attribute from this XML element.
+     * @param attributeName the attribute name.
+     */
     public void remove(String attributeName) {
         Attribute attribute = Helper.getAttribute(attributeName, this.element);
         if(attribute != null)

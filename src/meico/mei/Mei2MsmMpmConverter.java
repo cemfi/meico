@@ -2500,6 +2500,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
      * @param noteid
      * @param articulationMap
      * @param articulationStyle
+     * @param id the ID to look up.
      */
     private void addArticulationToMap(double date, String articulation, String id, String noteid, ArticulationMap articulationMap, ArticulationStyle articulationStyle) {
         String[] articulations = articulation.trim().split("\\s+");                 // get all articulation specifiers as individual strings
@@ -4366,7 +4367,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * cleanup of the msm objects to remove all conversion related and no longer needed entries in the msm objects (miscMaps, currentDate and tie attributes)
-     * @param msms
+     * @param msms the MSM documents to clean up.
      */
     public static void msmCleanup(List<Msm> msms) {
         for (Msm msm : msms)                            // go through all msm objects in the input list
@@ -4375,7 +4376,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * make the cleanup of one msm object; this removes all miscMaps, currentDate, tie, and layer and lots of further non-MSM confrom attributes
-     * @param msm
+     * @param msm the MSM document to clean up.
      */
     public static void msmCleanup(Msm msm) {
         // delete all miscMaps and non-msm conform attributes
@@ -4394,7 +4395,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * some mpm data is not in its final state (e.g., dynamics elements with an end attribute), this method makes these final
-     * @param mpms
+     * @param mpms the MPM documents to postprocess.
      */
     public static void mpmPostprocessing(List<Mpm> mpms) {
         for (Mpm mpm : mpms)                        // go through all mpm objects in the input list
@@ -4403,7 +4404,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * some mpm data is not in its final state (e.g., dynamics elements with an end attribute), this method makes these final
-     * @param mpm
+     * @param mpm the MPM document to postprocess.
      */
     public static void mpmPostprocessing(Mpm mpm) {
         ArrayList<GenericMap> maps = new ArrayList<>();

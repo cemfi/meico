@@ -881,6 +881,7 @@ public class Msm extends AbstractMsm {
      * this method applies the specified performance to the msm data and exports expressive midi
      * @param performance
      * @param generateProgramChanges
+     * @param writeExpressiveMsm whether to write an expressive MSM document
      * @return
      */
     public Midi exportExpressiveMidi(Performance performance, boolean generateProgramChanges, boolean writeExpressiveMsm) {
@@ -1185,6 +1186,7 @@ public class Msm extends AbstractMsm {
      * @param part
      * @param track the track that shall correspond to the part
      * @param generateProgramChanges if true, program change events are generated (useful for MIR and as a cheap kind of piano reduction)
+     * @param channel the MIDI channel number
      */
     private void processPartName(Element part, Track track, short channel, boolean generateProgramChanges) {
         if ((part.getAttribute("name") == null) || part.getAttributeValue("name").isEmpty()) {          // if there is no name
@@ -1207,6 +1209,7 @@ public class Msm extends AbstractMsm {
      * @param track
      * @param channel
      * @return true if there is at least one program change at date 0.0
+     * @param exportExpressiveMidi whether to export expressive MIDI
      */
     private boolean parseProgramChangeMap(Element part, Track track, short channel, boolean exportExpressiveMidi) {
         if (part.getFirstChildElement("dated") == null)
@@ -1322,6 +1325,7 @@ public class Msm extends AbstractMsm {
      *
      * @param part  the msm source
      * @param track the midi track
+     * @param exportExpressiveMidi whether to export expressive MIDI
      */
     private void parseKeySignatureMap(Element part,  Track track, boolean exportExpressiveMidi) {
         if ((part.getFirstChildElement("dated") == null)
@@ -1357,6 +1361,7 @@ public class Msm extends AbstractMsm {
      * parse the timeSignatureMap and create time signature events from it
      * @param part
      * @param track
+     * @param exportExpressiveMidi whether to export expressive MIDI
      */
     private void parseTimeSignatureMap(Element part,  Track track, boolean exportExpressiveMidi) {
         if ((part.getFirstChildElement("dated") == null)
@@ -1380,6 +1385,7 @@ public class Msm extends AbstractMsm {
      * parse the markerMap and create marker events from it
      * @param part
      * @param track
+     * @param exportExpressiveMidi whether to export expressive MIDI
      */
     private void parseMarkerMap(Element part,  Track track, boolean exportExpressiveMidi) {
         if ((part.getFirstChildElement("dated") == null)

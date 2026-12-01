@@ -58,7 +58,7 @@ public class MeiOrnamentExpander {
     /**
      * adds expanded readings for ornaments
      * @param mei the MEI to be expanded
-     * @result the expanded MEI
+     * @return the expanded ornaments.
      */
     public Mei expandOrnaments(Mei mei) {
         if (mei == null) {
@@ -184,7 +184,8 @@ public class MeiOrnamentExpander {
      * If no slur is found, the grace note is before the principal note if there is a following note,
      * and after if there is a previous note. If both are found, the grace note is places according to "unacc"/"acc"
      * @param element
-     * @param graceIsBefore
+     * @param graceIsBefore true if grace is before corresponding, false if is after
+     * @param graceNotes to expand.
      * @return true if grace is before corresponding, false if is after
      */
     private MeiElement getCorrespondingNoteOfGrace(MeiElement element, Map<String, MeiElement> graceNotes, AtomicBoolean graceIsBefore) {
@@ -559,6 +560,7 @@ public class MeiOrnamentExpander {
     /**
      * returns the current accid for the note. If note has no accid, the measure's accid (with fallback to the current key) will be returned.
      * @param note
+     * @return the current accid as string.
      */
     private String getCurrentAccid(MeiElement note) {
         if(note.has("accid"))

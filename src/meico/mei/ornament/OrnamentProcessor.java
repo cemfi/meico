@@ -22,6 +22,7 @@ import java.util.UUID;
 /**
  * This class encapsulates the processing needed to convert ornaments from MEI to MSM/MPM.
  * As Processor, it is used by the Mei2MsmMpmConverter, that delegates elements like trill, turn, mordent, ornam, arpeg, fTrem, bTrem.
+ * @author Lars Engeln
  */
 public class OrnamentProcessor {
     protected ArrayList<KeyValue<Attribute, Boolean>> arpeggiosToSort = new ArrayList<>();  // for some arpeggios the note.order attribute must be sorted to get an up (true) or downwards (false) direction; this is done during postprocessing of mdiv elements when we know the notes' pitch values (also available via getAllNotesAndChords(), attribute pnum); this list holds all attributes note.order to be reordered and the corresponding direction (true=up, false=down)

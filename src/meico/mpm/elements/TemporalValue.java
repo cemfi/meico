@@ -12,6 +12,7 @@ import java.util.regex.*;
 public class TemporalValue {
     /**
      * Enumeration of supported domains
+     * @author Lars Engeln
      */
     public enum Domain {
         Unknown,
@@ -66,12 +67,21 @@ public class TemporalValue {
         return new TemporalValue(value, domain);
     }
 
+    /**
+     * Creates a temporal value relative to the supplied value.
+     * @param relativeTo the temporal value that defines the relation.
+     * @return a temporal value relative to the supplied value.
+     */
     public static TemporalValue createInRelationTo(TemporalValue relativeTo) {
         TemporalValue temporal = new TemporalValue(relativeTo.value, Domain.Relative);
         temporal.setRelation(relativeTo);
         return temporal;
     }
 
+    /**
+     * Returns a copy of this temporal value.
+     * @return a copy of this temporal value.
+     */
     public TemporalValue clone() {
         TemporalValue temporal = new TemporalValue(this.value, this.domain);
         if(hasRelation())
@@ -170,6 +180,7 @@ public class TemporalValue {
     }
     /**
      * returns if the relation stack has an absolute root
+     * @return the absolute root.
      */
     public boolean hasAbsoluteRoot() {
         if(!isRelative())
@@ -234,11 +245,20 @@ public class TemporalValue {
         return relative;
     }
 
+    /**
+     * Returns the relative temporal value.
+     * @return the relative value to its absolute base.
+     */
     public TemporalValue getRelativeTo() {
         TemporalValue absolute = relationTo.getAbsoluteTo();
         return getRelativeTo(absolute);
     }
 
+    /**
+     * Returns the absolute temporal value.
+     * @param temporal the temporal value used to resolve this value.
+     * @return the absolute temporal value, or null if it cannot be resolved.
+     */
     public TemporalValue getAbsoluteTo(TemporalValue temporal) {
         if (temporal == null) {
             return null;
@@ -268,6 +288,10 @@ public class TemporalValue {
         return absolute;
     }
 
+    /**
+     * Returns the absolute temporal value.
+     * @return the absolute temporal value, or null if it cannot be resolved.
+     */
     public TemporalValue getAbsoluteTo() {
         if(!hasAbsoluteRoot())
             return null;

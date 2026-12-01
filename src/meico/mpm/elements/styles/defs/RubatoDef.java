@@ -61,6 +61,7 @@ public class RubatoDef extends AbstractDef {
     /**
      * RubatoDef factory
      * @param name
+     * @param frameLength the ornament frame length
      * @return
      */
     public static RubatoDef createRubatoDef(String name, double frameLength) {

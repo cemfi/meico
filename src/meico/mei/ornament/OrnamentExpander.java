@@ -159,6 +159,11 @@ public class OrnamentExpander {
 
     }
 
+    /**
+     * Checks whether the element is inside a graceGrp.
+     * @param element
+     * @return true if the element is inside a graceGrp.
+     */
     private boolean isInsideGraceGrp(Element element) {
         for (Element parent = Helper.getParentElement(element); parent != null; parent = Helper.getParentElement(parent)) {
             if (parent.getLocalName().equals("graceGrp"))
@@ -169,6 +174,11 @@ public class OrnamentExpander {
         return false;
     }
 
+    /**
+     * Checks whether the element is a grace note or chord.
+     * @param element
+     * @return true if the element is a grace note or chord.
+     */
     private boolean isGraceEvent(Element element) {
         return (element.getLocalName().equals("note") || element.getLocalName().equals("chord"))
                 && element.getAttribute("grace") != null;
@@ -195,6 +205,7 @@ public class OrnamentExpander {
      * @param element
      * @param graceIsBefore
      * @return true if grace is before corresponding, false if is after
+     * @param graceNotes the grace notes to expand.
      */
     private MeiElementHelper getCorrespondingNoteOfGrace(MeiElementHelper element, Map<String, MeiElementHelper> graceNotes, AtomicBoolean graceIsBefore) {
         MeiElementHelper principalNote = null;
@@ -590,6 +601,7 @@ public class OrnamentExpander {
     /**
      * returns the current accid for the note. If note has no accid, the measure's accid (with fallback to the current key) will be returned.
      * @param note
+     * @return the current accid.
      */
     private String getCurrentAccid(MeiElementHelper note) {
         if(note.has("accid"))

@@ -101,6 +101,9 @@ public class OrnamentationMap extends GenericMap {
      * @param noteOrder set this null or leave it empty to omit it from the xml code; provide just one string with "ascending pitch" or "descending pitch" to set this
      * @param id set this null or leave it empty to omit it from the xml code
      * @return the index at which the element has been added
+     * @param childNotes the ornament's child notes.
+     * @param repetitions the number of ornament repetitions.
+     * @param correspondence the mapping between source and generated notes.
      */
     public int addOrnament(double date, String nameRef, double scale, ArrayList<String> noteOrder, ArrayList<Element> childNotes, int repetitions, String id, String correspondence) {
         Element ornament = new Element("ornament", Mpm.MPM_NAMESPACE);
@@ -536,6 +539,11 @@ public class OrnamentationMap extends GenericMap {
         return result;
     }
 
+    /**
+     * Removes a leading hash from an XML note reference, if present.
+     * @param reference the note reference to normalize.
+     * @return the reference without a leading hash, if present.
+     */
     private static String normalizeNoteReference(String reference) {
         return (reference != null && reference.startsWith("#")) ? reference.substring(1) : reference;
     }
@@ -568,6 +576,7 @@ public class OrnamentationMap extends GenericMap {
      * add attributes that will later be used to set the performance attributes.
      * It also adds new notes and marks notes to be deleted from the performance via the respective OrnamentData.apply() invocation.
      * @param maps list of MSM scores
+     * @return the apply
      */
     private ArrayList<OrnamentEntry> apply(ArrayList<GenericMap> maps) {
         ArrayList<OrnamentEntry> ornamentEntries = new ArrayList<>();
@@ -732,6 +741,7 @@ public class OrnamentationMap extends GenericMap {
      * spaces ornaments across the principal note's duration
      * @param maps
      * @return
+     * @param ornamentEntries the ornament entries to process
      */
     private Map<String, ArrayList<String>> spaceOrnaments(ArrayList<GenericMap> maps, ArrayList<OrnamentEntry> ornamentEntries) {
         Map<String, ArrayList<String>> addedNotes = new HashMap<>();
@@ -1060,6 +1070,7 @@ public class OrnamentationMap extends GenericMap {
 
     /**
      * helper class to collect ornament data and chord sequences for grouped processing
+     * @author Lars Engeln
      */
     private static class OrnamentEntry {
         final OrnamentData od;
@@ -1262,6 +1273,10 @@ public class OrnamentationMap extends GenericMap {
         }
     }
 
+    /**
+     * Shortens or removes overlapping notes with the same MIDI pitch.
+     * @param map the map whose note overlaps to sanitize
+     */
     public static void sanitizeOverlaps(GenericMap map) {
         // sanitize overlapping notes with same midi.pitch
 
