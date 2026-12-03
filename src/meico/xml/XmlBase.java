@@ -175,7 +175,6 @@ public class XmlBase implements Cloneable {
 
     /**
      * if the data is empty return false, else true
-     *
      * @return false if the data is empty, else true
      */
     public boolean isValid() {
@@ -184,6 +183,7 @@ public class XmlBase implements Cloneable {
 
     /**
      * validate the data
+     * @param schema the schema used to validate the XML.
      * @return
      */
     public synchronized String validate(URL schema) {

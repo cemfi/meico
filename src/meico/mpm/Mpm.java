@@ -257,6 +257,7 @@ public class Mpm extends AbstractMsm {
      * add metadata to the MPM
      * @param author an Author object or null
      * @param comment a Comment object or null
+     * @param relatedResources the related resources to add.
      * @return success
      */
     public boolean addMetadata(Author author, Comment comment, Collection<RelatedResource> relatedResources) {

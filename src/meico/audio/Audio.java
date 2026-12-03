@@ -540,6 +540,10 @@ public class Audio {
         return this.audio;
     }
 
+    /**
+     * Returns the audio format.
+     * @return
+     */
     public synchronized AudioFormat getFormat() {
         return this.format;
     }

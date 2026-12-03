@@ -105,6 +105,7 @@ public abstract class AbstractXmlSubtree {
 
     /**
      * a helper class for XML tree comparison and canonicalization
+     * @author Axel Berndt
      */
     private static class OutputStream extends java.io.OutputStream {
         private final StringBuilder string = new StringBuilder();
@@ -114,6 +115,10 @@ public abstract class AbstractXmlSubtree {
             this.string.append((char) b );
         }
 
+        /**
+         * Returns the serialized XML subtree.
+         * @return the serialized XML subtree.
+         */
         public String toString() {
             return this.string.toString();
         }

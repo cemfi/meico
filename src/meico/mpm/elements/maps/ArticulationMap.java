@@ -11,6 +11,7 @@ import nu.xom.Element;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Map;
 
 /**
  * This class interfaces MPM's articulationMaps
@@ -79,6 +80,7 @@ public class ArticulationMap extends GenericMap {
      * @param date
      * @param articulationDefName a reference to an articulationDef
      * @param noteid the xml:id reference to the note (should start with #), it is optional an can be set null
+     * @param id the articulations ID
      * @return the index at which it has been inserted
      */
     public int addArticulation(double date, String articulationDefName, String noteid, String id) {
@@ -115,6 +117,7 @@ public class ArticulationMap extends GenericMap {
      * @param detuneCents numeric value or null
      * @param detuneHz numeric value or null
      * @param noteid the xml:id reference to the note (should start with #), it is optional an can be set null
+     * @param id the articulations ID
      * @return the index at which it has been inserted
      */
     public int addArticulation(double date, Double absoluteDuration, Double absoluteDurationChange, Double relativeDuration, Double absoluteDurationMs, Double absoluteDurationChangeMs, Double absoluteVelocityChange, Double absoluteVelocity, Double relativeVelocity, Double absoluteDelayMs, Double absoluteDelay, Double detuneCents, Double detuneHz, String noteid, String id) {
@@ -579,5 +582,45 @@ public class ArticulationMap extends GenericMap {
     public static void renderArticulationToMap_millisecondModifiers(GenericMap map, ArticulationMap articulationMap) {
         if (articulationMap != null)
             articulationMap.renderArticulationToMap_millisecondModifiers(map);
+    }
+
+    /**
+     * returns all articulations that are applied to noteid
+     * @param noteid the MSM note's reference (without "#")
+     * @return
+     */
+    public  ArrayList<Element> getArticulationsByNoteId(String noteid) {
+        ArrayList<Element> articulations = new ArrayList<>();
+        for(KeyValue<Double, Element> candidateEntry : this.getAllElements()) {
+            Element candidate = candidateEntry.getValue();
+            if (candidate.getAttribute("noteid") != null && candidate.getAttributeValue("noteid").equals("#" + noteid)) {
+                articulations.add(candidate);
+            }
+        }
+        return articulations;
+    }
+
+    /**
+     * copies and adds for all notes in addedNotes the articulations of the original note to the new notes
+     * @param addedNotes Map from original note id to a list of new note ids
+     * @param articulationMap
+     */
+    public static void copyArticulations(Map<String, ArrayList<String>> addedNotes, ArticulationMap articulationMap) {
+        if (addedNotes == null || articulationMap == null)
+            return;
+
+        for(Map.Entry<String, ArrayList<String>> entry : addedNotes.entrySet()) {
+            ArrayList<Element> articulations = articulationMap.getArticulationsByNoteId(entry.getKey());
+            if (articulations.isEmpty())
+                continue;
+
+            for(String noteId : entry.getValue()) {
+                for (Element articulation : articulations) {
+                    Element ornamArtic = articulation.copy();
+                    ornamArtic.addAttribute(new Attribute("noteid", "#" + noteId));
+                    articulationMap.addArticulation(Double.parseDouble(Helper.getAttributeValue("date", ornamArtic)), Helper.getAttributeValue("name.ref", ornamArtic), "#"+noteId, Helper.getAttributeValue("xml:id", ornamArtic));
+                }
+            }
+        }
     }
 }

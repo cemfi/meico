@@ -38,6 +38,7 @@ public class Midi2MsmConverter {
      * @param midiFileFormat
      * @param sequence
      * @param msm a minimal Msm instance to be filled with data, this will be the result
+     * @param useDefaultInstrumentNames whether to use default instrument names.
      */
     public Midi2MsmConverter(int midiFileFormat, boolean useDefaultInstrumentNames, Sequence sequence, Msm msm) {
         this.midiFileFormat = midiFileFormat;

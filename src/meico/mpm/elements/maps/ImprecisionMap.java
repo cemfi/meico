@@ -902,6 +902,7 @@ public class ImprecisionMap extends GenericMap {
      * While method renderImprecisionToMap() computes the imprecision offsets, this method adds the values to the corresponding attributes.
      * This method is called at the end of renderImprecisionToMap().
      * @param offsets
+     * @param domain the time domain to apply
      */
     private static void addOffsetsToAttributes(HashMap<Double, ArrayList<KeyValue<Double, Attribute>>> offsets, int domain) {
         for (Map.Entry<Double, ArrayList<KeyValue<Double, Attribute>>> entries : offsets.entrySet()) {
