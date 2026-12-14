@@ -1,5 +1,11 @@
 ### Version History
 
+
+#### v0.12.1
+- Added MuRS v0.1 by Lars Engeln (MIT license)
+- Changed `meico.audio.Audio.exportConstantQTransformSpectrogram()` to computing a multi-resolution CQT spectrogram via MuRS. Signature and return type are unchanged; the audio is still delivered through a Jipes `SignalPipeline`, so a custom `SignalPump` can be passed and cancelled. The hop size is approximated by MuRS' integer frame rate and only the type of the window function is used.
+
+
 #### v0.12.0
 - Introduced MEI ornament expansions and their conversion to MPM ornamentation as sub-package (`meico.mei.ornament`).
 - New methods for class `meico.mei.Helper`: adds variant for `findChild()` that finds child elements by attribute value, adds variant for `findSibling()` that finds sibling by ID, variant for `cloneElement()` that creates deep or flat element copies, variant for `createElement()` that creates elements with short UUID-based IDs, `removeAllAttributes()` removes all except specified attributes from element, `appendChildAfterSibling()` inserts child after sibling,  adds variants for `addUUID()` for short UUID-based xml:id attributes with or without namespace, `shiftNoteDiatonicly()` shifts note pitch diatonically, `getHalfstepsFromC()` returns semitones from C, `getHalfstepsBetween()` calculates semitone distance.

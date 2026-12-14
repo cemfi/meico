@@ -82,6 +82,7 @@
     <pathelement location="${basedir}/externals/gervill.jar"/>
     <pathelement location="${basedir}/externals/net.sourceforge.lame-3.98.4.jar"/>
     <pathelement location="${basedir}/externals/jipes-0.9.17.jar"/>
+    <pathelement location="${basedir}/externals/MuRS-0.1.jar"/>
     <pathelement location="${basedir}/externals/proxymusic-3.0.1.jar"/>
     <pathelement location="${basedir}/externals/slf4j-api-2.0.7.jar"/>
     <pathelement location="${basedir}/externals/slf4j-simple-2.0.7.jar"/>
@@ -97,6 +98,7 @@
     <pathelement location="${basedir}/externals/gervill.jar"/>
     <pathelement location="${basedir}/externals/net.sourceforge.lame-3.98.4.jar"/>
     <pathelement location="${basedir}/externals/jipes-0.9.17.jar"/>
+    <pathelement location="${basedir}/externals/MuRS-0.1.jar"/>
     <pathelement location="${basedir}/externals/proxymusic-3.0.1.jar"/>
     <pathelement location="${basedir}/externals/slf4j-api-2.0.7.jar"/>
     <pathelement location="${basedir}/externals/slf4j-simple-2.0.7.jar"/>
@@ -112,6 +114,7 @@
     <pathelement location="${basedir}/externals/gervill.jar"/>
     <pathelement location="${basedir}/externals/net.sourceforge.lame-3.98.4.jar"/>
     <pathelement location="${basedir}/externals/jipes-0.9.17.jar"/>
+    <pathelement location="${basedir}/externals/MuRS-0.1.jar"/>
     <pathelement location="${basedir}/externals/proxymusic-3.0.1.jar"/>
     <pathelement location="${basedir}/externals/slf4j-api-2.0.7.jar"/>
     <pathelement location="${basedir}/externals/slf4j-simple-2.0.7.jar"/>
@@ -128,6 +131,7 @@
     <pathelement location="${basedir}/externals/gervill.jar"/>
     <pathelement location="${basedir}/externals/net.sourceforge.lame-3.98.4.jar"/>
     <pathelement location="${basedir}/externals/jipes-0.9.17.jar"/>
+    <pathelement location="${basedir}/externals/MuRS-0.1.jar"/>
     <pathelement location="${basedir}/externals/proxymusic-3.0.1.jar"/>
     <pathelement location="${basedir}/externals/slf4j-api-2.0.7.jar"/>
     <pathelement location="${basedir}/externals/slf4j-simple-2.0.7.jar"/>
@@ -210,6 +214,7 @@
       <zipfileset src="${basedir}/externals/jing-20091111.jar"/>
       <zipfileset src="${basedir}/externals/net.sourceforge.lame-3.98.4.jar"/>
       <zipfileset src="${basedir}/externals/jipes-0.9.17.jar"/>
+      <zipfileset src="${basedir}/externals/MuRS-0.1.jar"/>
       <zipfileset src="${basedir}/externals/proxymusic-3.0.1.jar"/>
       <zipfileset src="${basedir}/externals/slf4j-api-2.0.7.jar"/>
       <zipfileset src="${basedir}/externals/slf4j-simple-2.0.7.jar"/>

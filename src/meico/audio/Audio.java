@@ -5,10 +5,12 @@ import com.tagtraum.jipes.SignalPipeline;
 import com.tagtraum.jipes.SignalPump;
 import com.tagtraum.jipes.audio.*;
 import com.tagtraum.jipes.math.WindowFunction;
-import com.tagtraum.jipes.universal.Mapping;
 import meico.mei.Helper;
 import meico.supplementary.ColorCoding;
 import meico.supplementary.KeyValue;
+import murs.MultiResolutionConstantQSpectrogram;
+import murs.spectrogram.SpectrogramProgress;
+import murs.spectrogram.Window;
 import net.sourceforge.lame.lowlevel.LameDecoder;
 import net.sourceforge.lame.lowlevel.LameEncoder;
 import net.sourceforge.lame.mp3.*;
@@ -20,6 +22,7 @@ import java.io.*;
 import java.nio.ByteBuffer;
 import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Map;
 
 /**
@@ -354,44 +357,112 @@ public class Audio {
     }
 
     /**
-     * This computes a Contant Q Transform spectrogram and returns it as array of CQT slices.
+     * This computes a multi-resolution Contant Q Transform spectrogram (via MuRS) and returns it as array of CQT slices.
+     * The pump delivers the (mono-mixed) audio through a SignalPipeline; at the end of the signal MuRS combines
+     * a short- and a long-window constant-Q analysis of the whole signal.
+     * MuRS derives its window lengths per frequency bin, so only the type of windowFunction is used
+     * (Hann for Hann/Hamming/Welch/Triangle, Blackman-Harris otherwise). The hop size is approximated
+     * by MuRS' integer frame rate (bins per second).
      *
      * @param windowFunction
      * @param hopSize
      * @param minFrequency
-     * @param maxFrequency
+     * @param maxFrequency upper bound, clipped to Nyquist
      * @param binsPerSemitone
      * @param pump In other dsp frameworks the pump might be called dispatcher, it delivers the audio frames. The application can provide its own pump. Via the pump the application can cancel the processing which is useful in multithreaded environments.
-     * @return
+     * @return the spectrogram or null if the pump has been cancelled
      */
     public synchronized ArrayList<LogFrequencySpectrum> exportConstantQTransformSpectrogram(WindowFunction windowFunction, int hopSize, float minFrequency, float maxFrequency, int binsPerSemitone, SignalPump<AudioBuffer> pump) throws IOException {
         long startTime = System.currentTimeMillis();                    // we measure the time that the conversion consumes
         System.out.println("\nComputing CQT spectrogram (window: " + windowFunction + ", hop size: " + hopSize + ", min freq: " + minFrequency + ", max freq: " + maxFrequency + ", bins per semitone: " + binsPerSemitone + ").");
 
-        SignalPipeline<AudioBuffer, LogFrequencySpectrum> cqtPipeline = new SignalPipeline<>(
-                new Mono(),                                             // if there are more than one channel, reduce them to mono
-                new SlidingWindow(windowFunction.getLength(), hopSize),
-                new Mapping<AudioBuffer>(AudioBufferFunctions.createMapFunction(windowFunction)),
-                new ConstantQTransform(minFrequency, maxFrequency, 12 * binsPerSemitone),
-                new AbstractSignalProcessor<LogFrequencySpectrum, ArrayList<LogFrequencySpectrum>>("specID") {  // aggregate the CQTs to a spectrum with id "specID" (needed to access it in the results)
-                    private final ArrayList<LogFrequencySpectrum> spectrogram = new ArrayList<>();
+        if (hopSize <= 0)
+            throw new IllegalArgumentException("Hop size must be positive");
 
-                    @Override
-                    protected ArrayList<LogFrequencySpectrum> processNext(LogFrequencySpectrum input) throws IOException {
-                        this.spectrogram.add(input);
-                        return this.spectrogram;
-                    }
+        final float sampleRate = this.getFormat().getSampleRate();
+        final int binsPerSecond = Math.max(1, Math.round(sampleRate / hopSize));
+        final double maxFreq = Math.min(maxFrequency, sampleRate / 2.0);
+        final int threads = Math.max(1, Runtime.getRuntime().availableProcessors() - 1);
+        final float shortWindowScale = 0.125f;
+        final float longWindowScale = 1.0f;
+        final Window.Type window = (windowFunction instanceof WindowFunction.Hann) || (windowFunction instanceof WindowFunction.Hamming)
+                || (windowFunction instanceof WindowFunction.Welch) || (windowFunction instanceof WindowFunction.Triangle) ? Window.Type.HANN : Window.Type.BLACKMAN_HARRIS;
+
+        SignalPipeline<AudioBuffer, ArrayList<LogFrequencySpectrum>> cqtPipeline = new SignalPipeline<>(
+            new Mono(),                                             // if there are more than one channel, reduce them to mono
+            new AbstractSignalProcessor<AudioBuffer, ArrayList<LogFrequencySpectrum>>("specID") {   // collect the samples and compute the MuRS spectrogram at the end of the signal, accessible via id "specID" in the results
+                private double[] samples = new double[1 << 16];
+                private int sampleCount = 0;
+
+                @Override
+                protected ArrayList<LogFrequencySpectrum> processNext(AudioBuffer input) throws IOException {
+                    float[] data = input.getData();
+                    if (this.sampleCount + data.length > this.samples.length)
+                        this.samples = Arrays.copyOf(this.samples, Math.max(2 * this.samples.length, this.sampleCount + data.length));
+                    for (float sample : data)
+                        this.samples[this.sampleCount++] = sample;
+                    return null;
                 }
+
+                @Override
+                public void flush() throws IOException {
+                    // cancelling the pump aborts the running MuRS analysis via the progress listener
+                    SpectrogramProgress progress = new SpectrogramProgress((stage, bin, values) -> {
+                        if (pump.isCancelled())
+                            throw new IllegalStateException("CQT spectrogram computation cancelled");
+                    });
+                    MultiResolutionConstantQSpectrogram spectrogram = MultiResolutionConstantQSpectrogram.compute(
+                            Arrays.copyOf(this.samples, this.sampleCount), sampleRate, binsPerSecond,
+                            minFrequency, maxFreq, binsPerSemitone, threads, window,
+                            shortWindowScale, longWindowScale, false, false, progress);
+                    this.lastOut = Audio.toLogFrequencySpectra(spectrogram, sampleRate, binsPerSemitone);
+                    super.flush();
+                }
+            }
         );
 
         AudioSignalSource source = new AudioSignalSource(Audio.convertByteArray2AudioInputStream(this.getAudio(), this.getFormat()));
         pump.setSignalSource(source);                                   // in other dsp frameworks the pump might be called dispatcher, it delivers the audio frames
         pump.add(cqtPipeline);
-        Map<Object, Object> results = pump.pump();
+        Map<Object, Object> results;
+        try {
+            results = pump.pump();
+        } catch (IOException e) {
+            if (pump.isCancelled())
+                return null;
+            throw e;
+        }
 
         System.out.println("Computing CQT spectrogram finished. Time consumed: " + (System.currentTimeMillis() - startTime) + " milliseconds");
 
-        return (ArrayList<LogFrequencySpectrum>) results.get("specID");
+        return (results == null) ? null : (ArrayList<LogFrequencySpectrum>) results.get("specID");
+    }
+
+    /**
+     * convert a MuRS spectrogram into a sequence of Jipes CQT slices (linear magnitudes)
+     * @param spectrogram
+     * @param sampleRate
+     * @param binsPerSemitone
+     * @return
+     */
+    private static ArrayList<LogFrequencySpectrum> toLogFrequencySpectra(MultiResolutionConstantQSpectrogram spectrogram, float sampleRate, int binsPerSemitone) {
+        int bins = spectrogram.getBinCount();
+        int frames = spectrogram.getFrameCount();
+        AudioFormat format = new AudioFormat(sampleRate, 32, 1, true, false);  // mono float format as delivered by the Jipes pipeline
+        float[] frequencies = new float[bins];
+        for (int bin = 0; bin < bins; ++bin)
+            frequencies[bin] = (float) spectrogram.getFrequency(bin);
+        float q = (float) (1.0 / (Math.pow(2.0, 1.0 / (12.0 * binsPerSemitone)) - 1.0));
+
+        ArrayList<LogFrequencySpectrum> result = new ArrayList<>(frames);
+        for (int frame = 0; frame < frames; ++frame) {
+            float[] magnitudes = new float[bins];
+            for (int bin = 0; bin < bins; ++bin)
+                magnitudes[bin] = spectrogram.getMagnitude(frame, bin);
+            int frameNumber = (int) Math.round(spectrogram.getTime(frame) * sampleRate);   // sample position of the frame center
+            result.add(new LogFrequencySpectrum(frameNumber, magnitudes, new float[bins], format, q, frequencies));
+        }
+        return result;
     }
 
     /**
