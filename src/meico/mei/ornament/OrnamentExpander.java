@@ -15,7 +15,7 @@ import java.util.*;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * This class adds ornamentExpansions for ornaments, by creating notes to be played within a <supplied></supplied> after the principal note.
+ * This class adds ornamentExpansions for ornaments, by creating notes to be played within a supplied after the principal note.
  * This is mainly for rendering via MPM.
  * These ornamentExpansions are inserted into the given MEI (the original MEI file stays untouched).
  * @author Lars Engeln
@@ -484,7 +484,7 @@ public class OrnamentExpander {
     }
 
     /**
-     * creates an OrnamentExpansion with ornamentName for the ornament, by creating notes to be played within a <supplied></supplied> addition after the principal note.
+     * creates an OrnamentExpansion with ornamentName for the ornament, by creating notes to be played within a supplied addition after the principal note.
      * This OrnamentExpansion is inserted into the given MEI (the original MEI file stays untouched).
      * @param ornamentName
      * @param principalNote

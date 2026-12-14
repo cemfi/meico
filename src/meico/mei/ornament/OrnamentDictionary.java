@@ -28,7 +28,7 @@ public class OrnamentDictionary {
     }
 
     /**
-     * returns the ornamentLookup with ornamentName->alterations
+     * returns the ornamentLookup with ornamentName to alterations
      * @return
      */
     public HashMap<String, List<String>> getOrnamentLookup() {
