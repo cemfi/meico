@@ -1,6 +1,7 @@
 meico
 meico.audio
 meico.mei
+meico.mei.ornament
 meico.midi
 meico.mpm
 meico.mpm.elements
@@ -10,6 +11,7 @@ meico.mpm.elements.metadata
 meico.mpm.elements.styles
 meico.mpm.elements.styles.defs
 meico.msm
+meico.msm.elements
 meico.musicxml
 meico.pitches
 meico.supplementary
