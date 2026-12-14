@@ -105,7 +105,7 @@ Meico makes use of the following third party libraries:
 - [Midi2WavRenderer](https://github.com/cemfi/meico/tree/master/src/meico/midi/Midi2AudioRenderer.java) by Karl Helgason, copyright notice in the class header.
 - [Gervill Software Sound Synthesizer](https://sourceforge.net/projects/rasmusdsp/files/gervill/Gervill%201.0/) v1.0.1 by Karl Helgason, GPL 2.0.
 - [Jipes](https://www.tagtraum.com/jipes/) v0.9.17 by Hendrik Schreiber, GNU Lesser General Public License (LGPL) version 2.1.
-- [MuRS](https://github.com/larsengeln/murs) v0.1 by Lars Engeln, MIT license.
+- [MuRS](https://github.com/LarsEngeln/MultiRes-Spectrograms) v0.1 by Lars Engeln, MIT license.
 - [ProxyMusic](https://github.com/Audiveris/proxymusic) v3.0.1 by Hervé Bitteur, Maxim Poliakovski and Peter Greth, GNU LGPL version 3.0.
 - [SLF4J API](https://www.slf4j.org/) v2.0.7 and [SLF4J Simple](https://www.slf4j.org/) v2.0.7 by QOS.CH Sarl, MIT license.
 
