@@ -22,8 +22,8 @@ public class Metadata extends AbstractXmlSubtree {
 
     /**
      * this constructor instantiates the Metadata object from an existing xml source handed over as XOM Element
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the input contains no author, comment, or related resource
      */
     private Metadata(Element xml) throws Exception {
         this.parseData(xml);
@@ -33,8 +33,8 @@ public class Metadata extends AbstractXmlSubtree {
      * this constructor creates a new Metadata object from an author and/or comment
      * @param author an Author object or null
      * @param comment a String or null
-     * @param relatedResources
-     * @throws Exception
+     * @param relatedResources references to associated resources
+     * @throws Exception if the input contains no author, comment, or related resource
      */
     private Metadata(Author author, Comment comment, Collection<RelatedResource> relatedResources) throws Exception {
         Element metadata = new Element("metadata", Mpm.MPM_NAMESPACE);
@@ -57,8 +57,8 @@ public class Metadata extends AbstractXmlSubtree {
 
     /**
      * metadata factory
-     * @param xml
-     * @return
+     * @param xml xml data
+     * @return Metadata or null
      */
     public static Metadata createMetadata(Element xml) {
         Metadata metadata;
@@ -73,8 +73,8 @@ public class Metadata extends AbstractXmlSubtree {
 
     /**
      * this factory generates a Metadata object from a comment
-     * @param author
-     * @return
+     * @param author Author
+     * @return Metadata or null
      */
     public static Metadata createMetadata(Author author) {
         Metadata metadata;
@@ -89,8 +89,8 @@ public class Metadata extends AbstractXmlSubtree {
 
     /**
      * this factory generates a Metadata object from an author
-     * @param comment
-     * @return
+     * @param comment Comment
+     * @return Metadata or null
      */
     public static Metadata createMetadata(Comment comment) {
         Metadata metadata;
@@ -105,8 +105,8 @@ public class Metadata extends AbstractXmlSubtree {
 
     /**
      * this factory generates a Metadata object from a collection of related resources
-     * @param relatedResources
-     * @return
+     * @param relatedResources a collection of RelatedResource objects
+     * @return Metadata or null
      */
     public static Metadata createMetadata(Collection<RelatedResource> relatedResources) {
         Metadata metadata;
@@ -121,10 +121,10 @@ public class Metadata extends AbstractXmlSubtree {
 
     /**
      * this factory generates a Metadata object from an author and/or comment
-     * @param author
-     * @param comment
-     * @param relatedResources
-     * @return
+     * @param author Author
+     * @param comment Comment
+     * @param relatedResources a collection of RelatedResource objects
+     * @return Metadata or null
      */
     public static Metadata createMetadata(Author author, Comment comment, Collection<RelatedResource> relatedResources) {
         Metadata metadata;
@@ -139,8 +139,8 @@ public class Metadata extends AbstractXmlSubtree {
 
     /**
      * parse the xml and set the class variables
-     * @param xml
-     * @throws Exception
+     * @param xml xml data
+     * @throws Exception if the XML element is null
      */
     @Override
     protected void parseData(Element xml) throws Exception {
@@ -182,8 +182,8 @@ public class Metadata extends AbstractXmlSubtree {
 
     /**
      * add an author to the metadata
-     * @param author
-     * @return the index at which it has been added or -1 if failed
+     * @param author Author
+     * @return index at which it has been added or -1 if failed
      */
     public int addAuthor(Author author) {
         if (author == null)
@@ -196,7 +196,7 @@ public class Metadata extends AbstractXmlSubtree {
 
     /**
      * access the list of authors
-     * @return
+     * @return list of Author
      */
     public ArrayList<Author> getAuthors() {
         return this.authors;
@@ -204,8 +204,8 @@ public class Metadata extends AbstractXmlSubtree {
 
     /**
      * get the author at the specified index
-     * @param index
-     * @return the author or null if the author list is shorter
+     * @param index author index
+     * @return author or null if the author list is shorter
      */
     public Author getAuthor(int index) {
         if (this.authors.size() <= index)
@@ -216,8 +216,8 @@ public class Metadata extends AbstractXmlSubtree {
 
     /**
      * find all authors with the specified name (there can be more than one)
-     * @param name
-     * @return
+     * @param name Author name
+     * @return Author
      */
     public ArrayList<Author> getAuthor(String name) {
         ArrayList<Author> auts = new ArrayList<>();
@@ -230,7 +230,7 @@ public class Metadata extends AbstractXmlSubtree {
 
     /**
      * remove all authors with the specified name from the metadata
-     * @param name
+     * @param name Author name
      */
     public void removeAuthor(String name) {
         ArrayList<Author> auts = this.getAuthor(name);  // find all authors with the specified name (there can be more than one)
@@ -243,7 +243,7 @@ public class Metadata extends AbstractXmlSubtree {
 
     /**
      * remove the specified author from the metadata
-     * @param author
+     * @param author Author
      */
     public void removeAuthor(Author author) {
         if (this.authors.contains(author)) {
@@ -254,8 +254,8 @@ public class Metadata extends AbstractXmlSubtree {
 
     /**
      * add a comment to the metadata
-     * @param comment
-     * @return the index at which it has been added or -1 if failed
+     * @param comment Comment
+     * @return index at which it has been added or -1 if failed
      */
     public int addComment(Comment comment) {
         if (comment == null)
@@ -268,7 +268,7 @@ public class Metadata extends AbstractXmlSubtree {
 
     /**
      * access the comments
-     * @return
+     * @return Comment
      */
     public ArrayList<Comment> getComments() {
         return this.comments;
@@ -276,8 +276,8 @@ public class Metadata extends AbstractXmlSubtree {
 
     /**
      * read the comment at the specified index
-     * @param index
-     * @return
+     * @param index Comment index
+     * @return Comment
      */
     public Comment getComment(int index) {
         return this.comments.get(index);
@@ -285,7 +285,7 @@ public class Metadata extends AbstractXmlSubtree {
 
     /**
      * remove the comment at index i
-     * @param index the index of the comment object
+     * @param index index of the comment object
      */
     public void removeComment(int index) {
         Comment comment = this.getComment(index);
@@ -295,7 +295,7 @@ public class Metadata extends AbstractXmlSubtree {
 
     /**
      * remove the specified comment from the metadata
-     * @param comment
+     * @param comment Comment
      */
     public void removeComment(Comment comment) {
         if (this.comments.contains(comment)) {
@@ -306,8 +306,8 @@ public class Metadata extends AbstractXmlSubtree {
 
     /**
      * add a related resource to the metadata
-     * @param relatedResource
-     * @return the index where the resource is added or -1 if failed
+     * @param relatedResource RelatedResource
+     * @return index where the resource is added or -1 if failed
      */
     public int addRelatedResource(RelatedResource relatedResource) {
         if (relatedResource == null)
@@ -326,7 +326,7 @@ public class Metadata extends AbstractXmlSubtree {
 
     /**
      * access the list of related resources
-     * @return
+     * @return list of RelatedResource
      */
     public ArrayList<RelatedResource> getRelatedResources() {
         return this.relatedResources;
@@ -334,8 +334,8 @@ public class Metadata extends AbstractXmlSubtree {
 
     /**
      * access a specific related resource via its index
-     * @param index
-     * @return
+     * @param index RelatedResource index
+     * @return RelatedResource
      */
     public RelatedResource getRelatedResource(int index) {
         if (this.relatedResources.size() <= index)
@@ -346,7 +346,7 @@ public class Metadata extends AbstractXmlSubtree {
 
     /**
      * remove a related resource
-     * @param index
+     * @param index RElatedResource index
      */
     public void removeRelatedResource(int index) {
         RelatedResource relatedResource = this.relatedResources.get(index);
@@ -355,7 +355,7 @@ public class Metadata extends AbstractXmlSubtree {
 
     /**
      * remove a related resource
-     * @param relatedResource
+     * @param relatedResource RelatedResource
      */
     public void removeRelatedResource(RelatedResource relatedResource) {
         if (relatedResource == null)
@@ -378,7 +378,7 @@ public class Metadata extends AbstractXmlSubtree {
 
     /**
      * merge the provided metadata into this; avoid doubles
-     * @param metadata
+     * @param metadata Metadata
      */
     public void merge(Metadata metadata) {
         if (metadata == null)

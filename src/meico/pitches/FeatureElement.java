@@ -67,7 +67,7 @@ public class FeatureElement {
 
     /**
      * setter for energy
-     * @param energy
+     * @param energy new energy value
      */
     public void setEnergy(double energy) {
         this.energy = energy;
@@ -75,7 +75,7 @@ public class FeatureElement {
 
     /**
      * adds the given amount of energy
-     * @param energy
+     * @param energy amount to add to the current energy
      */
     public void addEnergy(double energy) {
         this.energy += energy;
@@ -83,7 +83,7 @@ public class FeatureElement {
 
     /**
      * add a note association to the list of note ids
-     * @param noteId
+     * @param noteId note ID to be added; duplicate IDs are ignored
      */
     public void addNoteId(String noteId) {
         // check if the id is already in the list, we do not need double entries
@@ -97,7 +97,7 @@ public class FeatureElement {
 
     /**
      * add several note ids at once
-     * @param ids
+     * @param ids note IDs to be added
      */
     public void addNoteIds(ArrayList<String> ids) {
         for (String id : ids) {
@@ -107,7 +107,7 @@ public class FeatureElement {
 
     /**
      * removes an entry from the list of note ids
-     * @param noteId
+     * @param noteId note ID to remove
      * @return false if the entry was already in and has not been added a second time, otherwise true
      */
     public boolean removeNoteId(String noteId) {
@@ -127,7 +127,7 @@ public class FeatureElement {
 
     /**
      * getter for the energy value
-     * @return
+     * @return accumulated energy
      */
     public double getEnergy() {
         return this.energy;
@@ -135,7 +135,7 @@ public class FeatureElement {
 
     /**
      * getter for the note ids
-     * @return
+     * @return contributing note IDs
      */
     public ArrayList<String> getNoteIds() {
         return this.noteIds;

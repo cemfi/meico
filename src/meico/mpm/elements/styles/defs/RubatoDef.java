@@ -19,9 +19,9 @@ public class RubatoDef extends AbstractDef {
 
     /**
      * constructor, creates an empty rubatoDef
-     * @param name
-     * @param frameLength
-     * @throws Exception
+     * @param name name of the entry
+     * @param frameLength length of the timing or analysis frame
+     * @throws Exception if the XML, name, or frame length is missing
      */
     private RubatoDef(String name, double frameLength) throws Exception {
         Element e = new Element("rubatoDef", Mpm.MPM_NAMESPACE);
@@ -32,12 +32,12 @@ public class RubatoDef extends AbstractDef {
 
     /**
      * constructor to create a RubatoDef instance from the values
-     * @param name
-     * @param frameLength
-     * @param intensity
-     * @param lateStart
-     * @param earlyEnd
-     * @throws Exception
+     * @param name name of the entry
+     * @param frameLength length of the timing or analysis frame
+     * @param intensity strength of the timing or accent change
+     * @param lateStart relative position where the timing change starts
+     * @param earlyEnd relative position where the timing change ends
+     * @throws Exception if the XML, name, or frame length is missing
      */
     private RubatoDef(String name, double frameLength, double intensity, double lateStart, double earlyEnd) throws Exception {
         Element e = new Element("rubatoDef", Mpm.MPM_NAMESPACE);
@@ -51,8 +51,8 @@ public class RubatoDef extends AbstractDef {
 
     /**
      * contructor to create a RubatoDef instance from the xml
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the XML, name, or frame length is missing
      */
     private RubatoDef(Element xml) throws Exception {
         this.parseData(xml);
@@ -60,9 +60,9 @@ public class RubatoDef extends AbstractDef {
 
     /**
      * RubatoDef factory
-     * @param name
-     * @param frameLength the ornament frame length
-     * @return
+     * @param name name of the entry
+     * @param frameLength ornament frame length
+     * @return new RubatoDef, or null if creation fails
      */
     public static RubatoDef createRubatoDef(String name, double frameLength) {
         RubatoDef rubatoDef;
@@ -77,12 +77,12 @@ public class RubatoDef extends AbstractDef {
 
     /**
      * RubatoDef factory
-     * @param name
-     * @param frameLength
-     * @param intensity
-     * @param lateStart
-     * @param earlyEnd
-     * @return
+     * @param name name of the entry
+     * @param frameLength length of the timing or analysis frame
+     * @param intensity strength of the timing or accent change
+     * @param lateStart relative position where the timing change starts
+     * @param earlyEnd relative position where the timing change ends
+     * @return new RubatoDef, or null if creation fails
      */
     public static RubatoDef createRubatoDef(String name, double frameLength, double intensity, double lateStart, double earlyEnd) {
         RubatoDef rubatoDef;
@@ -97,8 +97,8 @@ public class RubatoDef extends AbstractDef {
 
     /**
      * RubatoDef factory
-     * @param xml
-     * @return
+     * @param xml XML element defining the RubatoDef
+     * @return new RubatoDef, or null if creation fails
      */
     public static RubatoDef createRubatoDef(Element xml) {
         RubatoDef rubatoDef;
@@ -113,7 +113,7 @@ public class RubatoDef extends AbstractDef {
 
     /**
      * set the data of this object, this parses the xml element and generates the according data structure
-     * @param xml
+     * @param xml source XML element
      */
     @Override
     protected void parseData(Element xml) throws Exception {
@@ -159,7 +159,7 @@ public class RubatoDef extends AbstractDef {
 
     /**
      * create a deep copy of this
-     * @return
+     * @return a deep copy of this RubatoDef
      */
     @Override
     public RubatoDef clone() {
@@ -169,7 +169,7 @@ public class RubatoDef extends AbstractDef {
 
     /**
      * access the frameLength attribute
-     * @return
+     * @return length of the rubato frame
      */
     public double getFrameLength() {
         return frameLength;
@@ -177,7 +177,7 @@ public class RubatoDef extends AbstractDef {
 
     /**
      * set the frameLength attribute
-     * @param frameLength
+     * @param frameLength length of the timing or analysis frame
      */
     public void setFrameLength(double frameLength) {
         this.frameLength = Math.max(frameLength, 0.0);
@@ -186,7 +186,7 @@ public class RubatoDef extends AbstractDef {
 
     /**
      * access intensity attribute
-     * @return
+     * @return strength of the rubato effect
      */
     public double getIntensity() {
         return intensity;
@@ -194,7 +194,7 @@ public class RubatoDef extends AbstractDef {
 
     /**
      * set the intensity attribute
-     * @param intensity
+     * @param intensity strength of the timing or accent change
      */
     public void setIntensity(double intensity) {
         this.intensity = RubatoDef.ensureIntensityBoundaries(intensity);
@@ -203,7 +203,7 @@ public class RubatoDef extends AbstractDef {
 
     /**
      * access lateStart attribute
-     * @return
+     * @return relative position where the rubato effect starts
      */
     public double getLateStart() {
         return lateStart;
@@ -211,7 +211,7 @@ public class RubatoDef extends AbstractDef {
 
     /**
      * set lateStart attribute
-     * @param lateStart
+     * @param lateStart relative position where the timing change starts
      */
     public void setLateStart(double lateStart) {
         if (lateStart >= this.earlyEnd) {                // if lateStart is greater than earlyEnd
@@ -228,7 +228,7 @@ public class RubatoDef extends AbstractDef {
 
     /**
      * access earlyEnd attribute
-     * @return
+     * @return relative position where the rubato effect ends
      */
     public double getEarlyEnd() {
         return earlyEnd;
@@ -236,7 +236,7 @@ public class RubatoDef extends AbstractDef {
 
     /**
      * set earlyEnd attribute
-     * @param earlyEnd
+     * @param earlyEnd relative position where the timing change ends
      */
     public void setEarlyEnd(double earlyEnd) {
         if (this.lateStart >= earlyEnd) {                // if lateStart is greater than earlyEnd
@@ -253,8 +253,8 @@ public class RubatoDef extends AbstractDef {
 
     /**
      * set lateStart and earlyEnd at once
-     * @param lateStart
-     * @param earlyEnd
+     * @param lateStart relative position where the timing change starts
+     * @param earlyEnd relative position where the timing change ends
      */
     public void setLateStartAndEarlyEnd(double lateStart, double earlyEnd) {
         KeyValue<Double, Double> le = RubatoDef.ensureLateStartEarlyEndBoundaries(lateStart, earlyEnd);
@@ -268,8 +268,8 @@ public class RubatoDef extends AbstractDef {
 
     /**
      * make sure that intensity has avalid value
-     * @param intensity
-     * @return
+     * @param intensity strength of the timing or accent change
+     * @return corrected positive intensity
      */
     private static double ensureIntensityBoundaries(double intensity) {
         if (intensity == 0.0) {
@@ -285,9 +285,9 @@ public class RubatoDef extends AbstractDef {
 
     /**
      * ensure validity and consistency of lateStart and earlyEnd
-     * @param lateStart
-     * @param earlyEnd
-     * @return
+     * @param lateStart relative position where the timing change starts
+     * @param earlyEnd relative position where the timing change ends
+     * @return corrected start and end positions, in that order
      */
     private static KeyValue<Double, Double> ensureLateStartEarlyEndBoundaries(Double lateStart, Double earlyEnd) {
         KeyValue<Double, Double> le = new KeyValue<>(lateStart, earlyEnd);

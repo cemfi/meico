@@ -36,7 +36,7 @@ public class Msm extends AbstractMsm {
     /**
      * constructor
      *
-     * @param msm the msm document of which to instantiate the Msm object
+     * @param msm msm document of which to instantiate the Msm object
      */
     public Msm(Document msm) {
         super(msm);
@@ -45,9 +45,11 @@ public class Msm extends AbstractMsm {
     /**
      * constructor
      *
-     * @param file the msm file to be read
-     * @throws IOException
-     * @throws ParsingException
+     * @param file msm file to be read
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
+     * @throws SAXException if a SAX parser cannot be initialized
+     * @throws ParserConfigurationException if a parser with the required settings cannot be created
      */
     public Msm(File file) throws IOException, ParsingException, SAXException, ParserConfigurationException {
         super(file);
@@ -55,11 +57,13 @@ public class Msm extends AbstractMsm {
 
     /**
      * constructor
-     * @param file
-     * @param validate
+     * @param file input file
+     * @param validate whether to validate the XML against the schema
      * @param schema can be null
-     * @throws IOException
-     * @throws ParsingException
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
+     * @throws SAXException if a SAX parser cannot be initialized
+     * @throws ParserConfigurationException if a parser with the required settings cannot be created
      */
     public Msm(File file, boolean validate, URL schema) throws IOException, ParsingException, SAXException, ParserConfigurationException {
         super(file, validate, schema);
@@ -68,8 +72,10 @@ public class Msm extends AbstractMsm {
     /**
      * constructor
      * @param xml xml code as UTF8 String
-     * @throws IOException
-     * @throws ParsingException
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
+     * @throws ParserConfigurationException if a parser with the required settings cannot be created
+     * @throws SAXException if a SAX parser cannot be initialized
      */
     public Msm(String xml) throws IOException, ParsingException, ParserConfigurationException, SAXException {
         super(xml);
@@ -80,8 +86,10 @@ public class Msm extends AbstractMsm {
      * @param xml xml code as UTF8 String
      * @param validate validate the code?
      * @param schema can be null
-     * @throws IOException
-     * @throws ParsingException
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
+     * @throws ParserConfigurationException if a parser with the required settings cannot be created
+     * @throws SAXException if a SAX parser cannot be initialized
      */
     public Msm(String xml, boolean validate, URL schema) throws IOException, ParsingException, ParserConfigurationException, SAXException {
         super(xml, validate, schema);
@@ -90,8 +98,8 @@ public class Msm extends AbstractMsm {
     /**
      * constructor
      * @param inputStream read from this input stream
-     * @throws IOException
-     * @throws ParsingException
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
      */
     public Msm(InputStream inputStream) throws IOException, ParsingException {
         super(inputStream);
@@ -100,10 +108,10 @@ public class Msm extends AbstractMsm {
     /**
      * constructor
      * @param inputStream read from this input stream
-     * @param validate
+     * @param validate whether to validate the XML against the schema
      * @param schema can be null
-     * @throws IOException
-     * @throws ParsingException
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
      */
     public Msm(InputStream inputStream, boolean validate, URL schema) throws IOException, ParsingException {
         super(inputStream, validate, schema);
@@ -111,10 +119,10 @@ public class Msm extends AbstractMsm {
 
     /**
      * this factory creates an initial Msm instance with empty global maps
-     * @param title
+     * @param title title of the score
      * @param id an id string for the root element or null, in the latter case a random UUID will be created
-     * @param ppq
-     * @return
+     * @param ppq timing resolution in pulses per quarter note
+     * @return new Msm
      */
     public static Msm createMsm(String title, String id, int ppq) {
         Element root = new Element("msm");                                          // create the root element of the msm/xml tree
@@ -151,7 +159,7 @@ public class Msm extends AbstractMsm {
      * This method concatenates a list of Msm objects into one Msm instance by concatenating all their maps.
      * The dates of the map elements are changed, so the contents of a later Msm follows the contents of a
      * previous one in the musical sequence.
-     * @param msms the sequence of Msm objects to be concatenated
+     * @param msms sequence of Msm objects to be concatenated
      * @return one Msm that combines all the single ones
      */
     public static Msm concat(List<Msm> msms) {
@@ -162,7 +170,7 @@ public class Msm extends AbstractMsm {
      * This method concatenates a list of Msm objects and their corresponding Mpm objects into one Msm and Mpm, resp.,
      * by concatenating all their maps. The dates of the map elements are changed, so the contents of a later Msm/Mpm
      * follows the contents of a previous one in the musical sequence.
-     * @param msmMpmPairs the sequence of Msm objects to be concatenated is in the key, the corresponding Mpm objects are in the value at the same index; the user should take care that all IDs are unique throughout all these MSMs and MPMs!
+     * @param msmMpmPairs sequence of Msm objects to be concatenated is in the key, the corresponding Mpm objects are in the value at the same index; the user should take care that all IDs are unique throughout all these MSMs and MPMs!
      * @return a pair of one Msm and one Mpm that combines all the single ones
      */
     public static KeyValue<Msm, Mpm> concat(KeyValue<List<Msm>, List<Mpm>> msmMpmPairs) {
@@ -334,7 +342,7 @@ public class Msm extends AbstractMsm {
 
     /**
      * create a copy of this object
-     * @return the copy of this Msm object
+     * @return copy of this Msm object
      */
     @Override
     public Msm clone() {
@@ -346,7 +354,7 @@ public class Msm extends AbstractMsm {
 
     /**
      * This getter method returns the title string from the root element's attribute title. If missing, use the filename without extension or return "".
-     * @return
+     * @return score title or the filename without its extension, or an empty string if neither is set
      */
     public String getTitle() {
         Attribute title;
@@ -362,7 +370,7 @@ public class Msm extends AbstractMsm {
 
     /**
      * this getter returns the timing resolution (pulses per quarternote) of the MSM
-     * @return
+     * @return timing resolution in pulses per quarter note, or zero if it is missing
      */
     public int getPPQ() {
         Attribute ppq;
@@ -379,7 +387,7 @@ public class Msm extends AbstractMsm {
 
     /**
      * this getter returns the timing resolution (pulses per quarternote) of the MSM
-     * @return
+     * @return timing resolution in pulses per quarter note
      */
     public int getPulsesPerQuarter() {
         return this.getPPQ();
@@ -389,7 +397,7 @@ public class Msm extends AbstractMsm {
      * Set the pulses per quarter timing resolution attribute.
      * Be careful with this, it does not change any midi date values!
      * It is safer to invoke convertPPQ().
-     * @param ppq
+     * @param ppq timing resolution in pulses per quarter note
      */
     public void setPulsesPerQuarter(int ppq) {
         this.getRootElement().getAttribute("pulsesPerQuarter").setValue(Integer.toString(ppq));
@@ -399,7 +407,7 @@ public class Msm extends AbstractMsm {
      * Set the pulses per quarter timing resolution attribute.
      * Be careful with this, it does not change any midi date values!
      * It is safer to invoke convertPPQ().
-     * @param ppq
+     * @param ppq timing resolution in pulses per quarter note
      */
     public void setPPQ(int ppq) {
         this.setPulsesPerQuarter(ppq);
@@ -407,7 +415,7 @@ public class Msm extends AbstractMsm {
 
     /**
      * this method converts the timing basis, i.e., it sets the new ppq value and converts all attributes date, date.end and duration in the whole document
-     * @param ppq
+     * @param ppq timing resolution in pulses per quarter note
      */
     public void convertPPQ(int ppq) {
         int ppqOld = this.getPPQ();
@@ -428,7 +436,7 @@ public class Msm extends AbstractMsm {
 
     /**
      * this method converts the timing basis, i.e., it sets the new ppq value and converts all attributes date, date.end and duration in the whole document
-     * @param ppq
+     * @param ppq timing resolution in pulses per quarter note
      */
     public void convertPulsesPerQuarter(int ppq) {
         this.convertPPQ(ppq);
@@ -436,7 +444,7 @@ public class Msm extends AbstractMsm {
 
     /**
      * computes the minimal integer timing resolution necessary for a rhythmically reasonably accurate representation of the score data in this MSM
-     * @return
+     * @return smallest pulses-per-quarter resolution that preserves event positions
      */
     public int getMinimalPPQ() {
         int ppq = this.getPPQ();
@@ -468,11 +476,11 @@ public class Msm extends AbstractMsm {
     /**
      * Generate a "raw" part element with its corresponding attributes and empty "header" and "dated" environments.
      * This element is not added to the document! It is up to the application to do this.
-     * @param name
-     * @param number
-     * @param midiChannel
-     * @param midiPort
-     * @return the part element just generated
+     * @param name name of the entry
+     * @param number identifying number
+     * @param midiChannel MIDI channel number
+     * @param midiPort MIDI port number
+     * @return part element just generated
      */
     public static Element makePart(String name, String number, int midiChannel, int midiPort) {
         Element part = AbstractMsm.makePart(name, number, midiChannel, midiPort);
@@ -496,11 +504,11 @@ public class Msm extends AbstractMsm {
     /**
      * Generate a "raw" part element with its corresponding attributes and empty "header" and "dated" environments.
      * This element is not added to the document! It is up to the application to do this.
-     * @param name
-     * @param number
-     * @param midiChannel
-     * @param midiPort
-     * @return the part element just generated
+     * @param name name of the entry
+     * @param number identifying number
+     * @param midiChannel MIDI channel number
+     * @param midiPort MIDI port number
+     * @return part element just generated
      */
     public static Element makePart(String name, int number, int midiChannel, int midiPort) {
         return Msm.makePart(name, String.valueOf(number), midiChannel, midiPort);
@@ -508,7 +516,7 @@ public class Msm extends AbstractMsm {
 
     /**
      * add the specified part to the xml structure
-     * @param part
+     * @param part musical part to process
      */
     public void addPart(Element part) {
         this.getRootElement().appendChild(part);
@@ -518,11 +526,11 @@ public class Msm extends AbstractMsm {
      * Retrieve the part element that matches the given specifications. If the number matches already,
      * the others will not be checked, otherwise the name is checked and, if nothing was found, the MIDI
      * channel and port are checked.
-     * @param number
-     * @param name
-     * @param midiChannel
-     * @param midiPort
-     * @return
+     * @param number identifying number
+     * @param name name of the entry
+     * @param midiChannel MIDI channel number
+     * @param midiPort MIDI port number
+     * @return matching part, or null if no part matches
      */
     public Element getPart(int number, String name, int midiChannel, int midiPort) {
         Elements parts = this.getParts();
@@ -556,7 +564,7 @@ public class Msm extends AbstractMsm {
 
     /**
      * a getter that returns all part elements in the XML tree
-     * @return
+     * @return part elements in score order
      */
     public Elements getParts() {
         return this.getRootElement().getChildElements("part");
@@ -564,7 +572,7 @@ public class Msm extends AbstractMsm {
 
     /**
      * a getter for the global environment
-     * @return
+     * @return global MSM element
      */
     public Element getGlobal() {
         return this.getRootElement().getFirstChildElement("global");
@@ -572,11 +580,11 @@ public class Msm extends AbstractMsm {
 
     /**
      * a convenience method to generate timeSignature elements
-     * @param date
-     * @param numerator
-     * @param denominator
-     * @param id
-     * @return
+     * @param date position on the musical timeline, in ticks
+     * @param numerator number of beats in a measure
+     * @param denominator note value that counts as one beat
+     * @param id XML ID of the element
+     * @return an MSM time signature element
      */
     public static Element makeTimeSignature(double date, double numerator, int denominator, String id) {
         Element e = new Element("timeSignature");
@@ -679,10 +687,10 @@ public class Msm extends AbstractMsm {
 
     /**
      * apply the sequencingMap to the map; this expands the map
-     * @param sequencingMap
-     * @param map
+     * @param sequencingMap map of jumps and repetitions
+     * @param map map to read or update
      * @param repetitionIDs this hashmap will be filled with mappings of xml:id's that are extended to avoid double occurrences
-     * @return the expanded map (to replace the old map) or null (to keep the old map)
+     * @return expanded map (to replace the old map) or null (to keep the old map)
      */
     public static Element applySequencingMapToMap(Element sequencingMap, Element map, HashMap<String, String> repetitionIDs) {
         Elements gs = sequencingMap.getChildElements("goto");               // get the gotos
@@ -807,7 +815,7 @@ public class Msm extends AbstractMsm {
     /**
      * writes the msm document to a file (filename should include the path and the extension .msm)
      *
-     * @param filename the filename string; it should include the path and the extension .msm
+     * @param filename filename string; it should include the path and the extension .msm
      * @return true if success, false if an error occured
      */
     public synchronized boolean writeMsm(String filename) {
@@ -816,7 +824,7 @@ public class Msm extends AbstractMsm {
 
     /**
      * converts the msm data into a midi sequence and create a meico.Midi object from it; the tempo is 120bpm by default
-     * @return the midi object created or null if this msm object is empty or something else wnet wrong
+     * @return midi object created or null if this msm object is empty or something else wnet wrong
      */
     public Midi exportMidi() {
         return this.renderMidi(120, true, false);
@@ -825,22 +833,22 @@ public class Msm extends AbstractMsm {
     /**
      * converts the msm data into a midi sequence and create a meico.Midi object from it; the tempo is 120bpm by default
      * @param generateProgramChanges if true, program change events are generated (useful for MIR and as a cheap kind of piano reduction); but be careful: if your channel is set on trumpet it would not be set on piano automatically, you have to take care!
-     * @return
+     * @return MIDI rendering, or null if it cannot be produced
      */
     public Midi exportMidi(boolean generateProgramChanges) { return this.renderMidi(120, generateProgramChanges, false);}
 
     /**
      * converts the msm data into a midi sequence and create a midi object from it
-     * @param bpm the tempo of the midi track
-     * @return
+     * @param bpm tempo of the midi track
+     * @return MIDI rendering, or null if it cannot be produced
      */
     public Midi exportMidi(double bpm) { return this.renderMidi(bpm, true, false);}
 
     /**
      * converts the msm data into a midi sequence and create a midi object from it
-     * @param bpm the tempo of the midi track
+     * @param bpm tempo of the midi track
      * @param generateProgramChanges if true, program change events are generated (useful for MIR and as a cheap kind of piano reduction); but be careful: if your channel is set on trumpet it would not be set on piano automatically, you have to take care!
-     * @return the midi object created or null if this msm object is empty or something else went wrong
+     * @return midi object created or null if this msm object is empty or something else went wrong
      */
     public Midi exportMidi(double bpm, boolean generateProgramChanges) {
         return this.renderMidi(bpm, generateProgramChanges, false);
@@ -849,7 +857,7 @@ public class Msm extends AbstractMsm {
     /**
      * This method should only be invoked when performance rendering has already been applied to this MSM so it has the additional expression attributes (milliseconds.date, velocity etc.).
      * It renders the MIDI on the basis of these attributes. If they are missing, the non-performance specific counterpart attributes are used. But be warned, the result may be surprising due to potential data inconsistency!
-     * @return
+     * @return expressive MIDI rendering, or null if it cannot be produced
      */
     public Midi exportExpressiveMidi() {
         return this.exportExpressiveMidi(null);
@@ -857,8 +865,8 @@ public class Msm extends AbstractMsm {
 
     /**
      * this method applies the specified performance to the msm data and exports expressive midi
-     * @param performance
-     * @return
+     * @param performance performance whose instructions are used
+     * @return expressive MIDI rendering, or null if it cannot be produced
      */
     public Midi exportExpressiveMidi(Performance performance) {
         if (performance == null)
@@ -870,19 +878,19 @@ public class Msm extends AbstractMsm {
 
     /**
      * this method applies the specified performance to the msm data and exports expressive midi
-     * @param performance
-     * @param generateProgramChanges
-     * @return
+     * @param performance performance whose instructions are used
+     * @param generateProgramChanges whether to insert MIDI program changes
+     * @return expressive MIDI rendering, or null if it cannot be produced
      */
     public Midi exportExpressiveMidi(Performance performance, boolean generateProgramChanges) {
         return exportExpressiveMidi(performance, generateProgramChanges, false);
     }
     /**
      * this method applies the specified performance to the msm data and exports expressive midi
-     * @param performance
-     * @param generateProgramChanges
+     * @param performance performance whose instructions are used
+     * @param generateProgramChanges whether to insert MIDI program changes
      * @param writeExpressiveMsm whether to write an expressive MSM document
-     * @return
+     * @return expressive MIDI rendering, or null if it cannot be produced
      */
     public Midi exportExpressiveMidi(Performance performance, boolean generateProgramChanges, boolean writeExpressiveMsm) {
         if (performance == null)
@@ -896,10 +904,10 @@ public class Msm extends AbstractMsm {
 
     /**
      * converts the msm data into a midi sequence and create a midi object from it
-     * @param bpm the tempo of the midi track
+     * @param bpm tempo of the midi track
      * @param generateProgramChanges if true, program change events are generated (useful for MIR and as a cheap kind of piano reduction); but be careful: if your channel is set on trumpet it would not be set on piano automatically, you have to take care!
      * @param exportExpressiveMidi set true to make performance rendering and export expressive MIDI
-     * @return the midi object created or null if this msm object is empty or something else went wrong
+     * @return midi object created or null if this msm object is empty or something else went wrong
      */
     private Midi renderMidi(double bpm, boolean generateProgramChanges, boolean exportExpressiveMidi) {
         long startTime = System.currentTimeMillis();                        // we measure the time that the conversion consumes
@@ -1024,8 +1032,8 @@ public class Msm extends AbstractMsm {
 
     /**
      * This method checks whether the velocity values hold the specified limits. If not, they are scaled down.
-     * @param min
-     * @param max
+     * @param min lower bound
+     * @param max upper bound
      */
     private void fitVelocities(double min, double max) {
         // if min is greater than max, switch the values
@@ -1075,10 +1083,10 @@ public class Msm extends AbstractMsm {
      * This method computes a compression of an unlimited input domain (x, the value to be mapped is element of that domain) to a limited output domain (limited by min and max).
      * It uses a semicircle to define a projection into the interval [min, max].
      * The problem with this method: The projection is always the same and will practically never include the min and max values. The min-max range is practically never fully used.
-     * @param x
-     * @param min
-     * @param max
-     * @return
+     * @param x value to compress
+     * @param min lower bound
+     * @param max upper bound
+     * @return compressed value within the output range
      */
     private static double computeSemicircleCompression(double x, double min, double max) {
         /* ___________________ input domain
@@ -1095,11 +1103,11 @@ public class Msm extends AbstractMsm {
     /**
      * This method computes a compression of a limited input domain (lowest &le; x &le; highest) to a limited output domain (limited by min and max).
      * It uses a partwise linear mapping. It tries to limit the range of compression depending on how much the limits are broken by lowest and highest value.
-     * @param attributes the values to be mapped according to the compession
-     * @param lowest
-     * @param highest
-     * @param min
-     * @param max
+     * @param attributes values to be mapped according to the compession
+     * @param lowest lowest value to consider
+     * @param highest highest value to consider
+     * @param min lower bound
+     * @param max upper bound
      */
     private static void computePartwiseCompression(ArrayList<KeyValue<Double, Attribute>> attributes, double lowest, double highest, double min, double max) {
         // on the basis of the lowest and highest value (the extremes of the input domain), compute the range to be compresed, i.e. [lowest, lowerCompMax] and [upperCompMin, highest]
@@ -1159,8 +1167,8 @@ public class Msm extends AbstractMsm {
      * This method does not create an exhaustive tempo map; this is left to the performance rendering after extracting a music performance markup structure from mei.
      * However, to specify at least a basic tempo for the midi sequence, created here, we generate one tempo event at the beginning with the specified bpm.
      * The beatlength (beats! per minute) is taken from the denominator of the first global time signature element. If none can be found, 1/4 is the default value.
-     * @param bpm
-     * @param track
+     * @param bpm tempo in beats per minute
+     * @param track MIDI track
      */
     private void makeInitialTempo(double bpm, Track track) {
         double beatlength;
@@ -1175,7 +1183,7 @@ public class Msm extends AbstractMsm {
 
     /**
      * This method creates an initial tempo where one midi tick corresponds with one millisecond. This is the tempo setting for expressive midi export as the event timing is set by the event dates and not by tempo.
-     * @param track
+     * @param track MIDI track
      */
     private void makeMillisecondTickTempo(Track track) {
         track.add(EventMaker.createTempo(0, 60000.0 / this.getPPQ(), 0.25));
@@ -1183,10 +1191,10 @@ public class Msm extends AbstractMsm {
 
     /**
      * scan the part attribute name for a known string to create a gm program change and instrument name event
-     * @param part
-     * @param track the track that shall correspond to the part
+     * @param part musical part to process
+     * @param track track that shall correspond to the part
      * @param generateProgramChanges if true, program change events are generated (useful for MIR and as a cheap kind of piano reduction)
-     * @param channel the MIDI channel number
+     * @param channel MIDI channel number
      */
     private void processPartName(Element part, Track track, short channel, boolean generateProgramChanges) {
         if ((part.getAttribute("name") == null) || part.getAttributeValue("name").isEmpty()) {          // if there is no name
@@ -1205,9 +1213,9 @@ public class Msm extends AbstractMsm {
 
     /**
      * parse the elements of the programChangeMap and generate the respective MIDI events
-     * @param part
-     * @param track
-     * @param channel
+     * @param part musical part to process
+     * @param track MIDI track
+     * @param channel MIDI channel number
      * @return true if there is at least one program change at date 0.0
      * @param exportExpressiveMidi whether to export expressive MIDI
      */
@@ -1232,8 +1240,8 @@ public class Msm extends AbstractMsm {
 
     /**
      * parse the elements in the score map of part (part.dated.score) to midi events and add them to track
-     * @param part  the msm source
-     * @param track the midi track
+     * @param part  msm source
+     * @param track midi track
      * @param exportExpressiveMidi set true to use the milliseconds dates and durations instead of the raw date and duration attributes
      */
     private void processScore(Element part, Track track, boolean exportExpressiveMidi) {
@@ -1281,9 +1289,9 @@ public class Msm extends AbstractMsm {
 
     /**
      * convert the channelVolumeMap into a sequence of MIDI controls change events
-     * @param part
-     * @param track
-     * @param exportExpressiveMidi
+     * @param part musical part to process
+     * @param track MIDI track
+     * @param exportExpressiveMidi whether to use the rendered performance timing and dynamics
      */
     private void parseChannelVolumeMap(Element part, Track track, boolean exportExpressiveMidi) {
         if (!exportExpressiveMidi                               // channelVolumeMap is exported only in expressive MIDI mode
@@ -1323,8 +1331,8 @@ public class Msm extends AbstractMsm {
     /**
      * parse the elements in the keySignatureMap of part (part.dated.keySignatureMap) to midi events and add them to track
      *
-     * @param part  the msm source
-     * @param track the midi track
+     * @param part  msm source
+     * @param track midi track
      * @param exportExpressiveMidi whether to export expressive MIDI
      */
     private void parseKeySignatureMap(Element part,  Track track, boolean exportExpressiveMidi) {
@@ -1359,8 +1367,8 @@ public class Msm extends AbstractMsm {
 
     /**
      * parse the timeSignatureMap and create time signature events from it
-     * @param part
-     * @param track
+     * @param part musical part to process
+     * @param track MIDI track
      * @param exportExpressiveMidi whether to export expressive MIDI
      */
     private void parseTimeSignatureMap(Element part,  Track track, boolean exportExpressiveMidi) {
@@ -1383,8 +1391,8 @@ public class Msm extends AbstractMsm {
 
     /**
      * parse the markerMap and create marker events from it
-     * @param part
-     * @param track
+     * @param part musical part to process
+     * @param track MIDI track
      * @param exportExpressiveMidi whether to export expressive MIDI
      */
     private void parseMarkerMap(Element part,  Track track, boolean exportExpressiveMidi) {
@@ -1410,7 +1418,7 @@ public class Msm extends AbstractMsm {
 
     /**
      * returns the date of the last note's offset (not in milliseconds but in MIDI ticks!)
-     * @return
+     * @return latest end time of any note in the score, in ticks
      */
     public synchronized double getEndDate() {
         double latestOffset = 0.0;
@@ -1435,7 +1443,7 @@ public class Msm extends AbstractMsm {
 
     /**
      * export standard chroma features with 12 semitones in equal temperament and A = 440 Hz
-     * @return
+     * @return pitch features grouped by pitch class
      */
     public Pitches exportChroma() {
         return this.exportPitches(new Key(Key.chromaReferenceFrequenciesEqualTemperament440, true));
@@ -1444,7 +1452,7 @@ public class Msm extends AbstractMsm {
     /**
      * export absolute pitches from the MSM score data with 12 semitones per octave in equal temperament and A = 440 Hz,
      * this conforms to the MIDI standard with 0 being the lowest and 127 the highest possible pitch.
-     * @return
+     * @return pitch feature vectors extracted from the score
      */
     public Pitches exportPitches() {
         return this.exportPitches(new Key(Key.midiReferenceFrequenciesEqualTemperament440, false));
@@ -1452,8 +1460,8 @@ public class Msm extends AbstractMsm {
 
     /**
      * export absolute pitches from the MSM score data
-     * @param key the key with reference frequencies and octave modulo setting
-     * @return
+     * @param key key with reference frequencies and octave modulo setting
+     * @return pitch feature vectors extracted from the score
      */
     public Pitches exportPitches(Key key) {
         long startTime = System.currentTimeMillis();                                                    // we measure the time that the conversion consumes
@@ -1506,8 +1514,8 @@ public class Msm extends AbstractMsm {
 
     /**
      * a helper method for parsing the milliseconds date of an element
-     * @param e
-     * @return
+     * @param e element carrying the time in milliseconds
+     * @return onset rounded to the nearest millisecond
      */
     private static long readMillisecondsDateFromElement(Element e) {
         Attribute dateAtt = Helper.getAttribute("milliseconds.date", e);
@@ -1520,7 +1528,7 @@ public class Msm extends AbstractMsm {
 
     /**
      * this method adds xml:ids to all note and rest elements, as far as they do not have an id
-     * @return the generated ids count
+     * @return generated ids count
      */
     public synchronized int addIds() {
         System.out.print("Adding IDs to MSM:");

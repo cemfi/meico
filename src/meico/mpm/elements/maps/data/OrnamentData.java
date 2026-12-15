@@ -73,7 +73,7 @@ public class OrnamentData {
 
     /**
      * create a copy of this object
-     * @return
+     * @return a deep copy of this OrnamentData
      */
     @Override
     public OrnamentData clone() {
@@ -105,7 +105,7 @@ public class OrnamentData {
      * attributes is done later during performance rendering. This method will
      * also return new notes to be added to the chordSequence's underlying map.
      * If notes should be deleted from the performance, they are marked by an according attribute.
-     * @param chordSequence the sequence of the chords/notes in which the ornament is applied
+     * @param chordSequence sequence of the chords/notes in which the ornament is applied
      * @return computed spaced start and length (relative in ticks) or null
      */
     public KeyValue<Double, Double> apply(ArrayList<ArrayList<Element>> chordSequence) {
@@ -116,10 +116,10 @@ public class OrnamentData {
      * Apply the ornament with optional effective frameStart/frameLength overrides.
      * These overrides are used when multiple ornaments share the same principal note
      * and their frameLengths need proportional distribution.
-     * @param chordSequence the sequence of the chords/notes in which the ornament is applied
+     * @param chordSequence sequence of the chords/notes in which the ornament is applied
      * @param effectiveFrameStart if non-null, overrides the ornamentDef's frameStart (in ticks)
      * @param effectiveFrameLength if non-null, overrides the ornamentDef's frameLength (in ticks)
-     * @param lastNote the last note of the previous chord sequence, used for temporal spread; if null, the temporal spread is applied as if there is no preceding note
+     * @param lastNote last note of the previous chord sequence, used for temporal spread; if null, the temporal spread is applied as if there is no preceding note
      * @return computed spaced start and length (relative in ticks) or null
      */
     public KeyValue<Double, Double> apply(ArrayList<ArrayList<Element>> chordSequence, Double effectiveFrameStart, Double effectiveFrameLength, MsmNoteElement lastNote) {

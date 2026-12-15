@@ -25,10 +25,10 @@ import javax.xml.transform.stream.StreamSource;
 public class Helper {
     /**
      * This method validates a file against a schema. If the validation fails it throws an exception.
-     * @param file
-     * @param schema
-     * @throws SAXException
-     * @throws IOException
+     * @param file input file
+     * @param schema URL of the validation schema
+     * @throws SAXException if the XML fails validation or the schema cannot be parsed
+     * @throws IOException if the schema or XML input cannot be read
      */
     public static void validateAgainstSchema(File file, URL schema) throws SAXException, IOException {
         (new XMLSyntaxSchemaFactory()).newSchema(schema).newValidator().validate(new StreamSource(file));  // create a new validator with the schema and validate the file, if this fails, it throws an exception
@@ -36,10 +36,10 @@ public class Helper {
 
     /**
      * This method validates an xml string against a schema. If the validation fails it throws an exception.
-     * @param xml
-     * @param schema
-     * @throws SAXException
-     * @throws IOException
+     * @param xml XML text
+     * @param schema URL of the validation schema
+     * @throws SAXException if the XML fails validation or the schema cannot be parsed
+     * @throws IOException if the schema or XML input cannot be read
      */
     public static void validateAgainstSchema(String xml, URL schema) throws SAXException, IOException {
         (new XMLSyntaxSchemaFactory()).newSchema(schema).newValidator().validate(new StreamSource(new StringReader(xml)));  // create a new validator with the schema and validate the file, if this fails, it throws an exception
@@ -47,9 +47,9 @@ public class Helper {
 
     /**
      * find child of parent by id
-     * @param parent
-     * @param id
-     * @return
+     * @param parent parent XML element
+     * @param id XML ID of the element
+     * @return first descendant with the given ID, or null if none exists
      */
     public static Element getFirstDescendantById(Element parent, String id) {
         return getFirstDescendantByAttributeValue(parent, id, "id");
@@ -57,10 +57,10 @@ public class Helper {
 
     /**
      * find child in parent where the attribute's value equals value
-     * @param parent
-     * @param value
-     * @param attribute
-     * @return
+     * @param parent parent XML element
+     * @param value attribute value to match
+     * @param attribute name of the XML attribute to match
+     * @return first descendant with the matching attribute value, or null if none exists
      */
     public static Element getFirstDescendantByAttributeValue(Element parent, String value, String attribute) {
         LinkedList<Element> children = Helper.getAllChildElements(parent);
@@ -79,9 +79,9 @@ public class Helper {
 
     /**
      * Finds an element in the subtree of the node's parent by its ID.
-     * @param node the node whose sibling is searched
-     * @param id the ID of the sibling to find
-     * @return the matching sibling, or {@code null} if no matching element exists
+     * @param node node whose sibling is searched
+     * @param id ID of the sibling to find
+     * @return matching sibling, or {@code null} if no matching element exists
      */
     public static Element findSibling(Element node, String id) {
         if (node == null || id == null)
@@ -91,8 +91,8 @@ public class Helper {
 
     /**
      * get the first child of an xml element
-     * @param ofThis
-     * @return
+     * @param ofThis XML element to inspect
+     * @return first matching child element, or null if none exists
      */
     public static Element getFirstChildElement(Element ofThis) {
         if (ofThis == null)
@@ -107,9 +107,9 @@ public class Helper {
 
     /**
      * XOM's method getFirstChild(String) sometimes doesn't seem to work even though an XPath query finds something. For these situations this method can be used as workaround.
-     * @param ofThis
-     * @param localname
-     * @return
+     * @param ofThis XML element to inspect
+     * @param localname local name of the XML element
+     * @return first matching child element, or null if none exists
      */
     public static Element getFirstChildElement(Element ofThis, String localname) {
         if ((ofThis == null) || localname.isEmpty())
@@ -121,9 +121,9 @@ public class Helper {
 
     /**
      * this function became necessary because the XOM methods sometimes do not seem to work for whatever reason
-     * @param name
-     * @param ofThis
-     * @return
+     * @param name local name to match
+     * @param ofThis XML element to inspect
+     * @return first matching child element, or null if none exists
      */
     public static Element getFirstChildElement(String name, Element ofThis) {
         if (ofThis == null)
@@ -139,9 +139,9 @@ public class Helper {
 
     /**
      * this method is an alternative to XOM's getChildElements(String name) which sometimes doesn't seem to work
-     * @param name
-     * @param ofThis
-     * @return
+     * @param name local name to match
+     * @param ofThis XML element to inspect
+     * @return matching child elements, or null if none are found
      */
     public static LinkedList<Element> getAllChildElements(String name, Element ofThis) {
         if ((ofThis == null) || name.isEmpty())
@@ -155,9 +155,9 @@ public class Helper {
 
     /**
      * Create a flat list of all descendants of a certain name (beginning with ofThis)
-     * @param name
-     * @param ofThis
-     * @return
+     * @param name local name to match
+     * @param ofThis XML element to inspect
+     * @return descendants with the specified name, or null if the parent is null
      */
     public static LinkedList<Element> getAllDescendantsByName(String name, Element ofThis) {
         if ((ofThis == null) || name.isEmpty())
@@ -173,9 +173,9 @@ public class Helper {
 
     /**
      * Create a flat list of all descendants with a certain attribute (beginning with ofThis)
-     * @param attrName
-     * @param ofThis
-     * @return
+     * @param attrName name of the XML attribute
+     * @param ofThis XML element to inspect
+     * @return descendants carrying the attribute, or null if the parent is null
      */
     public static LinkedList<Element> getAllDescendantsWithAttribute(String attrName, Element ofThis) {
         if ((ofThis == null) || attrName.isEmpty())
@@ -191,8 +191,8 @@ public class Helper {
 
     /**
      * this method is an alternative to XOM's getChildElements() which sometimes doesn't seem to work
-     * @param ofThis
-     * @return
+     * @param ofThis XML element to inspect
+     * @return matching child elements, or null if none are found
      */
     public static LinkedList<Element> getAllChildElements(Element ofThis) {
         if (ofThis == null)
@@ -206,8 +206,8 @@ public class Helper {
 
     /**
      * get the next sibling element of ofThis irrespective of its name
-     * @param ofThis
-     * @return
+     * @param ofThis XML element to inspect
+     * @return next matching sibling element, or null if none exists
      */
     public static Element getNextSiblingElement(Element ofThis) {
         if (ofThis == null)
@@ -230,9 +230,9 @@ public class Helper {
 
     /**
      * get the next sibling element of ofThis with the given name
-     * @param name
-     * @param ofThis
-     * @return
+     * @param name local name of the next matching sibling
+     * @param ofThis XML element to inspect
+     * @return next matching sibling element, or null if none exists
      */
     public static Element getNextSiblingElement(String name, Element ofThis) {
         if (ofThis == null)
@@ -258,8 +258,8 @@ public class Helper {
 
     /**
      * get the previous sibling element of ofThis irrespective of its name
-     * @param ofThis
-     * @return
+     * @param ofThis XML element to inspect
+     * @return previous matching sibling element, or null if none exists
      */
     public static Element getPreviousSiblingElement(Element ofThis) {
         if (ofThis == null)
@@ -281,9 +281,9 @@ public class Helper {
 
     /**
      * get the previous sibling element of ofThis with a specific name
-     * @param name
-     * @param ofThis
-     * @return
+     * @param name local name of the previous matching sibling
+     * @param ofThis XML element to inspect
+     * @return previous matching sibling element, or null if none exists
      */
     public static Element getPreviousSiblingElement(String name, Element ofThis) {
         if (ofThis == null)
@@ -310,9 +310,9 @@ public class Helper {
     /**
      * Get all previous element Siblings up to ofThis parent of a specific name.
      * List is in order of distance to ofThis.
-     * @param name
-     * @param ofThis
-     * @return
+     * @param name local name to match among preceding siblings
+     * @param ofThis XML element to inspect
+     * @return sibling elements before the given element
      */
     public static ArrayList<Element> getAllPreviousSiblingElements(String name, Element ofThis) {
         Elements allSiblings = ((Element) ofThis.getParent()).getChildElements();
@@ -330,8 +330,8 @@ public class Helper {
 
     /**
      * check if all provided nodes have the same parent
-     * @param nodes
-     * @return
+     * @param nodes XML nodes to inspect
+     * @return true if both elements share the same parent
      */
     public static boolean haveSameParent(Nodes nodes) {
         if (nodes == null)
@@ -349,8 +349,8 @@ public class Helper {
 
     /**
      * make a comparison of two elements; ignore their child elements
-     * @param a
-     * @param b
+     * @param a first value to compare
+     * @param b second value to compare
      * @return true if equal, otherwise false
      */
     public static boolean compareFlatElements(Element a, Element b) {
@@ -371,7 +371,7 @@ public class Helper {
      * therefore, addThis must contain the attribute "date"; if not, addThis is appended at the end
      * @param addThis an xml element (should have an attribute date)
      * @param map a timely sequenced list of elements with attribute date
-     * @return the index of the element in the map or -1 if insertion failed
+     * @return index of the element in the map or -1 if insertion failed
      */
     public static int addToMap(Element addThis, Element map) {
         if ((map == null) || (addThis == null))                                     // no map or no element to insert
@@ -404,8 +404,8 @@ public class Helper {
 
     /**
      * this method parses an input string, extracts all integer substrings and returns them as a list of integers
-     * @param string
-     * @return
+     * @param string string to parse
+     * @return integers found in the string, in order
      */
     public static ArrayList<Integer> extractAllIntegersFromString(String string) {
         string.replaceAll(" bis ", " -");
@@ -422,8 +422,8 @@ public class Helper {
 
     /**
      * create a flat copy of element e including its attributes but not its child elements
-     * @param e
-     * @return
+     * @param e source XML element
+     * @return cloned element and its attributes, or null if the source is null
      */
     public static Element cloneElement(Element e) {
         if (e == null) return null;
@@ -442,9 +442,9 @@ public class Helper {
 
     /**
      * returns the attribute with the specified name contained in ofThis, or null if that attribute does not exist, namespace is ignored
-     * @param name
-     * @param ofThis
-     * @return
+     * @param name name of the XML attribute
+     * @param ofThis XML element to inspect
+     * @return matching attribute, or null if there is none
      */
     public static Attribute getAttribute(String name, Element ofThis) {
         if (ofThis == null) return null;
@@ -463,9 +463,9 @@ public class Helper {
 
     /**
      * returns the value of attribute name in Element ofThis as String, or empty string if attribute does not exist, namespace is ignored
-     * @param name
-     * @param ofThis
-     * @return
+     * @param name name of the XML attribute
+     * @param ofThis XML element to inspect
+     * @return attribute value, or an empty string if it is missing
      */
     public static String getAttributeValue(String name, Element ofThis) {
         Attribute a = getAttribute(name, ofThis);
@@ -475,7 +475,7 @@ public class Helper {
 
     /**
      * removes all attributes fromThis element, but keeps the attributes listed in exceptThese
-     * @param fromThis
+     * @param fromThis source element
      * @param exceptThese e.g. Arrays.asList("accid", "pname", "oct", "dur", "id")
      */
     public static void removeAllAttributes(Element fromThis, List<String> exceptThese) {
@@ -491,17 +491,17 @@ public class Helper {
 
     /**
      * creates an Element with localName and UUID
-     * @param localName
-     * @return
+     * @param localName local name of the XML element
+     * @return new element with a generated ID
      */
     public static Element createElement(String localName) {
         return Helper.createElement(localName, false);
     }
     /**
      * creates an Element with localName and UUID
-     * @param localName the MEI name
+     * @param localName MEI name
      * @param shortUUID indicates to give a short UUID or not
-     * @return
+     * @return new element with a generated ID
      */
     public static Element createElement(String localName, boolean shortUUID) {
         Element e = new Element(localName);
@@ -511,8 +511,8 @@ public class Helper {
 
     /**
      * appends child directly after sibling to sibling's parent
-     * @param child
-     * @param sibling
+     * @param child child XML element
+     * @param sibling sibling XML element
      */
     public static void appendChildAfterSibling(Element child, Element sibling) {
         Element parent = Helper.getParentElement(sibling);
@@ -523,8 +523,8 @@ public class Helper {
     /**
      * Add a UUID-based xml:id to the specified element.
      * Caution: If the element has already an xml:id, it will be overwritten!
-     * @param toThis
-     * @return
+     * @param toThis destination XML element
+     * @return UUID assigned to the element
      */
     public static String addUUID(Element toThis) {
         return addUUID(toThis, false, true);
@@ -532,9 +532,9 @@ public class Helper {
     /**
      * Add a UUID-based xml:id to the specified element.
      * Caution: If the element has already an xml:id, it will be overwritten!
-     * @param toThis
+     * @param toThis destination XML element
      * @param shortVersion cuts the UUID to a shorter version, that might not be unique anymore
-     * @return
+     * @return UUID assigned to the element
      */
     public static String addUUID(Element toThis, boolean shortVersion) {
         return addUUID(toThis, shortVersion, true);
@@ -542,10 +542,10 @@ public class Helper {
     /**
      * Add a UUID-based xml:id to the specified element.
      * Caution: If the element has already an xml:id, it will be overwritten!
-     * @param toThis
+     * @param toThis destination XML element
      * @param shortVersion cuts the UUID to a shorter version, that might not be unique anymore
-     * @param addNamespace adds xml as namespace -> xml:id (this is for MEI not MSM)
-     * @return
+     * @param addNamespace adds xml as namespace (this is for MEI not MSM)
+     * @return UUID assigned to the element
      */
     public static String addUUID(Element toThis, boolean shortVersion, boolean addNamespace) {
         String uuid = "meico_" + UUID.randomUUID().toString();             // generate new id
@@ -564,9 +564,9 @@ public class Helper {
 
     /**
      * copies the id attribute ofThis into toThis
-     * @param ofThis
-     * @param toThis
-     * @return the newly created attribute
+     * @param ofThis XML element to inspect
+     * @param toThis destination XML element
+     * @return newly created attribute
      */
     public static Attribute copyId(Element ofThis, Element toThis) {
 //        return copyIdNoNs(ofThis, toThis);
@@ -575,9 +575,9 @@ public class Helper {
 
     /**
      * copies the id attribute from ofThis (if present) into toThis, without namespace binding
-     * @param ofThis
-     * @param toThis
-     * @return the newly created attribute
+     * @param ofThis XML element to inspect
+     * @param toThis destination XML element
+     * @return newly created attribute
      */
     public static Attribute copyIdNoNs(Element ofThis, Element toThis) {
         Attribute id = Helper.getAttribute("id", ofThis);
@@ -591,9 +591,9 @@ public class Helper {
 
     /**
      * copies the id attribute from ofThis (if present) into toThis, retaining its namespace
-     * @param ofThis
-     * @param toThis
-     * @return the newly created attribute
+     * @param ofThis XML element to inspect
+     * @param toThis destination XML element
+     * @return newly created attribute
      */
     private static Attribute copyIdNs(Element ofThis, Element toThis) {
         Attribute id = Helper.getAttribute("id", ofThis);
@@ -607,8 +607,8 @@ public class Helper {
 
     /**
      * returns the parent element of ofThis as element or null
-     * @param ofThis
-     * @return
+     * @param ofThis XML element to inspect
+     * @return parent element, or null if there is no element parent
      */
     public static Element getParentElement(Element ofThis) {
         if (ofThis == null)
@@ -621,9 +621,9 @@ public class Helper {
 
     /**
      * determines if the child is in the subtree of parent
-     * @param child
-     * @param parent
-     * @return
+     * @param child child XML element
+     * @param parent parent XML element
+     * @return true if the element is a child of the given parent
      */
     public static boolean isChildOf(Element child, Element parent) {
         if ((child == null) || (parent == null))
@@ -638,9 +638,9 @@ public class Helper {
     /**
      * Returns the closest element of a certain name along the parent tree.
      * ofThis is not checked for name, since it cannot be a predecessor of itself.
-     * @param name
-     * @param ofThis
-     * @return
+     * @param name local name to match among ancestors
+     * @param ofThis XML element to inspect
+     * @return nearest ancestor with the given name, or null if none matches
      */
     public static Element getClosestParent(String name, Element ofThis){
         for (Element parent = Helper.getParentElement(ofThis); parent != null; parent = Helper.getParentElement(parent)) {
@@ -653,9 +653,9 @@ public class Helper {
     /**
      * Returns the closest element that contains a certain attribute name along the parent tree.
      * ofThis is not checked for the attribute, since it cannot be a predecessor of itself.
-     * @param attrName
-     * @param ofThis
-     * @return
+     * @param attrName name of the XML attribute
+     * @param ofThis XML element to inspect
+     * @return nearest ancestor with the specified attribute, or null if none matches
      */
     public static Element getClosestParentByAttribute(String attrName, Element ofThis){
         Element parent = Helper.getParentElement(ofThis);
@@ -672,8 +672,8 @@ public class Helper {
      * When articulationMaps are expanded via GenericMap.applySequencingMap() the noteid attribute is not updated.
      * Therefor, we get a HashMap from Msm.resolveRepetitions() and apply it to the already expanded articulationMap via this method.
      * It is used in classes meico.app.gui.DataObject and meico.app.Main. At the moment of invoking this method the maps have been expanded and only the noteids need to be updated.
-     * @param map
-     * @param noteIdMappings
+     * @param map map to read or update
+     * @param noteIdMappings mapping between original and expanded note IDs
      */
     public static void updateMpmNoteidsAfterResolvingRepetitions(GenericMap map, HashMap<String, String> noteIdMappings) {
         for (Map.Entry<String, String> mapping : noteIdMappings.entrySet()) {                                   // for all mappings
@@ -695,8 +695,8 @@ public class Helper {
 
     /**
      * convert the MEI duration string into decimal (e.g., 4 -&gt; 1/4) and returns the result
-     * @param durString
-     * @return
+     * @param durString notated duration value
+     * @return duration as a fraction of a whole note, or zero if unrecognized
      */
     public static double meiDuration2decimal(String durString) {
         switch (durString) {
@@ -721,8 +721,8 @@ public class Helper {
 
     /**
      * convert MEI duration to MusicXML duration
-     * @param durString
-     * @return
+     * @param durString notated duration value
+     * @return MusicXML duration name, or the input if not mapped
      */
     public static String meiDuration2MusicxmlDuration(String durString) {
         switch (durString) {
@@ -747,9 +747,9 @@ public class Helper {
 
     /**
      * convert a duration specified in pulses (based on ppq) to decimal format
-     * @param pulses
-     * @param ppq
-     * @return
+     * @param pulses position in MIDI ticks
+     * @param ppq timing resolution in pulses per quarter note
+     * @return duration as a fraction of a whole note
      */
     public static double pulseDuration2decimal(double pulses, int ppq) {
         return pulses / (ppq * 4.0);
@@ -757,9 +757,9 @@ public class Helper {
 
     /**
      * generate an HTML Unicode string with the note/rest value and dots according to the specified duration
-     * @param duration
-     * @param isRest
-     * @return
+     * @param duration note or event duration
+     * @param isRest whether the event is a rest
+     * @return note or rest symbol as an HTML character reference
      */
     public static String decimalDuration2HtmlUnicode(double duration, boolean isRest) {
         if (duration < 0.0078125)
@@ -792,9 +792,9 @@ public class Helper {
 
     /**
      * generate an HTML Unicode string with the note/rest value and dots according to the specified duration
-     * @param duration
-     * @param isRest
-     * @return
+     * @param duration note or event duration
+     * @param isRest whether the event is a rest
+     * @return note or rest symbol as a UTF-16 string
      */
     public static String decimalDuration2Utf16SurrogatePair(double duration, boolean isRest) {
         if (duration < 0.0078125)
@@ -829,9 +829,9 @@ public class Helper {
     /**
      * This is a helper method for decimalDuration2HtmlUnicode().
      * From a decimal duration value, take the undotted note value and the remainder. This method computes the number of dots and
-     * @param undottedNoteValue
-     * @param remainder
-     * @return
+     * @param undottedNoteValue note duration before applying dots
+     * @param remainder unused portion of the duration
+     * @return Unicode augmentation dots for the remaining duration
      */
     private static String durationRemainder2UnicodeDots(double undottedNoteValue, double remainder) {
         String dots = "";
@@ -845,8 +845,8 @@ public class Helper {
 
     /**
      * compute the decimal value of the accidental (1 = 1 semitone)
-     * @param accid the string to be converted
-     * @return the decimal value of the accidental
+     * @param accid string to be converted
+     * @return decimal value of the accidental
      */
     public static double accidString2decimal(String accid) {
         double accidentals = 0.0;
@@ -878,8 +878,8 @@ public class Helper {
 
     /**
      * Convert a decimal accidental to an MEI accidental string
-     * @param accid
-     * @return
+     * @param accid accidental
+     * @return MEI accidental for the given semitone offset, or an empty string if unsupported
      */
     public static String accidDecimal2String(double accid) {
         if (accid == 1.0)
@@ -909,8 +909,8 @@ public class Helper {
 
     /**
      * convert an MEI accid string to a MusicXML accid string
-     * @param accid
-     * @return
+     * @param accid accidental
+     * @return corresponding MusicXML accidental
      */
     public static String meiAccid2MusicxmlAccid(String accid){
         String accidental = "";
@@ -943,7 +943,7 @@ public class Helper {
     /**
      * compute the string value of accidental decimal value (1 = 1 semitone)
      * @param accid double value of accidental
-     * @return the string value of the accidental
+     * @return string value of the accidental
      */
     public static String accidDecimal2unicodeString(double accid) {
         if (accid == 0.0) {
@@ -1001,8 +1001,8 @@ public class Helper {
 
     /**
      * returns halfsteps according to c (from c to pname)
-     * @param pname
-     * @return
+     * @param pname notated pitch name
+     * @return number of semitones above C for the pitch name
      */
     public static int getHalfstepsFromC(String pname) {
         switch(pname.toLowerCase()) {
@@ -1019,8 +1019,8 @@ public class Helper {
 
     /**
      * returns halfsteps between pname1 and pname2 (always positive)
-     * @param pname1
-     * @param pname2
+     * @param pname1 first pitch name
+     * @param pname2 second pitch name
      * @return semitone difference (always positive, within an octave)
      */
     public static int getHalfstepsBetween(String pname1, String pname2) {
@@ -1029,8 +1029,8 @@ public class Helper {
 
     /**
      * converts an mei pname to a midi pitch number in the first midi octave
-     * @param pname the pname string
-     * @return the midi pitch number in the first midi octave (one octave below the first MEI CMN octave)
+     * @param pname pname string
+     * @return midi pitch number in the first midi octave (one octave below the first MEI CMN octave)
      */
     public static double pname2midi(String pname) {
         switch (pname) {      // get value of attribute (first character of the array, it hopefully has only one character!)
@@ -1102,8 +1102,8 @@ public class Helper {
 
     /**
      * converts a midi pitch value to a pitch name string (which inclused enharmonic equivalents)
-     * @param midipitch the midi pitch value
-     * @return the pitch name string
+     * @param midipitch midi pitch value
+     * @return pitch name string
      */
     public static String midi2pname(double midipitch) {
         int pitchclass = (int)Math.round(midipitch % 12.0);
@@ -1128,8 +1128,8 @@ public class Helper {
      * convert a midi pitch value to a pitch name string witout accidental, the accidental will be ecoded in a separate string;
      * this method is used during MIDI to MSM conversion in class meico.midi.Midi2MSMConverter
      * @param useSharpInsteadOfFlat use sharp or flat for accidental?
-     * @param midipitch the midi pitch value
-     * @param pnameAccid the output pitch name without accidental, the output accidental string (MSM style)
+     * @param midipitch midi pitch value
+     * @param pnameAccid output pitch name without accidental, the output accidental string (MSM style)
      */
     public static void midi2PnameAndAccid(boolean useSharpInsteadOfFlat, double midipitch, String[] pnameAccid) {
         if (pnameAccid.length < 2) {
@@ -1225,8 +1225,8 @@ public class Helper {
 
     /**
      * Map midi pitch to octave.
-     * @param midiPitch
-     * @return
+     * @param midiPitch MIDI note number
+     * @return octave number of the MIDI pitch
      */
     public static int midi2Octave(double midiPitch){
         return (int) Math.floor(midiPitch / 12.0) - 1;
@@ -1234,8 +1234,8 @@ public class Helper {
 
     /**
      * convert MIDI pitch number to MEI strings
-     * @param midiPitch
-     * @param useSharpInsteadOfFlat
+     * @param midiPitch MIDI note number
+     * @param useSharpInsteadOfFlat whether to prefer sharp spellings over flats
      * @return a String array with [pname, accidental, octave]
      */
     public static String[] midiPitch2Mei(double midiPitch, boolean useSharpInsteadOfFlat) {
@@ -1280,8 +1280,8 @@ public class Helper {
     /**
      * writes the mup document to a file (filename should include the path and the extension .mup)
      *
-     * @param filename the filename string; it should include the path and the extension .mup
-     * @param string the text to write.
+     * @param filename filename string; it should include the path and the extension .mup
+     * @param string text to write.
      * @return true if success, false if an error occured
      */
     public static boolean writeStringToFile(String string, String filename) {
@@ -1316,9 +1316,9 @@ public class Helper {
 
     /**
      * a helper method to perform XSL transforms
-     * @param input the in input xml document
-     * @param xslt the XSLT stylesheet
-     * @return the output Document of the transform or null if output not contains a single root or stylesheet error occurs
+     * @param input in input xml document
+     * @param xslt XSLT stylesheet
+     * @return output Document of the transform or null if output not contains a single root or stylesheet error occurs
      */
     public synchronized static Document xslTransformToDocument(Document input, File xslt) {
         String xml = Helper.xslTransformToString(input.toXML(), xslt);
@@ -1335,9 +1335,9 @@ public class Helper {
 
     /**
      * a helper method to perform XSL transforms
-     * @param input the in input xml document
-     * @param transformer the XSLT stylesheet
-     * @return the output Document of the transform or null if output not contains a single root or stylesheet error occurs
+     * @param input in input xml document
+     * @param transformer XSLT stylesheet
+     * @return output Document of the transform or null if output not contains a single root or stylesheet error occurs
      */
     public synchronized static Document xslTransformToDocument(Document input, Xslt30Transformer transformer) {
         String xml = Helper.xslTransformToString(input.toXML(), transformer);
@@ -1355,9 +1355,9 @@ public class Helper {
 
     /**
      * a helper method to perform XSL transforms
-     * @param input the in input xml document
-     * @param xslt the XSLT stylesheet
-     * @return the output string (null in case of an error)
+     * @param input in input xml document
+     * @param xslt XSLT stylesheet
+     * @return output string (null in case of an error)
      */
     public synchronized static String xslTransformToString(Document input, File xslt) {
         return Helper.xslTransformToString(input.toXML(), xslt);
@@ -1365,9 +1365,9 @@ public class Helper {
 
     /**
      * a helper method to perform XSL transforms
-     * @param input the in input xml document
-     * @param transformer the XSLT stylesheet
-     * @return the output string (null in case of an error)
+     * @param input in input xml document
+     * @param transformer XSLT stylesheet
+     * @return output string (null in case of an error)
      */
     public synchronized static String xslTransformToString(Document input, Xslt30Transformer transformer) {
         return Helper.xslTransformToString(input.toXML(), transformer);
@@ -1375,9 +1375,9 @@ public class Helper {
 
     /**
      * Applies the stylesheet to XML text and returns the transformed text.
-     * @param input the XML text to transform.
-     * @param transformer the XSLT transformer to apply.
-     * @return the transformed XML text, or null if the transformation fails.
+     * @param input XML text to transform.
+     * @param transformer XSLT transformer to apply.
+     * @return transformed XML text, or null if the transformation fails.
      */
     public synchronized static String xslTransformToString(String input, Xslt30Transformer transformer) {
         StreamSource source = new StreamSource(new StringReader(input));    // get the input string in a StreamSource
@@ -1396,9 +1396,9 @@ public class Helper {
     /**
      * a helper method to perform XSL transforms
      * https://www.saxonica.com/html/documentation/using-xsl/embedding/s9api-transformation.html
-     * @param input
-     * @param xslt
-     * @return
+     * @param input input to convert
+     * @param xslt file containing the XSL stylesheet
+     * @return transformed XML as a string, or null if the transformation fails
      */
     public synchronized static String xslTransformToString(String input, File xslt) {
         StreamSource source = new StreamSource(new StringReader(input));    // get the input string in a StreamSource
@@ -1429,13 +1429,13 @@ public class Helper {
 
     /**
      * compile an XSLT 1.0 or 2.0 compatible Transformer from a given xslt stylesheet using the given processor and set the source and destination
-     * @param xslt
-     * @param processor
-     * @param source
-     * @param destination
-     * @return
-     * @throws SaxonApiException
-     * @throws FileNotFoundException
+     * @param xslt file containing the XSL stylesheet
+     * @param processor Saxon processor used to compile the stylesheet
+     * @param source source input
+     * @param destination destination that receives the result
+     * @return transformer configured with the source and destination
+     * @throws SaxonApiException if the stylesheet cannot be compiled
+     * @throws FileNotFoundException if the stylesheet cannot be opened
      */
     public synchronized static XsltTransformer makeXsltTransformer(File xslt, Processor processor, Source source, Destination destination) throws SaxonApiException, FileNotFoundException {
         // get XSLT stylesheet as (Stream)Source object
@@ -1457,11 +1457,11 @@ public class Helper {
 
     /**
      * compile an XSLT 3.0 Transformer from a given xslt stylesheet using the given Processor instance
-     * @param xslt
-     * @param processor
-     * @return
-     * @throws SaxonApiException
-     * @throws FileNotFoundException
+     * @param xslt file containing the XSL stylesheet
+     * @param processor Saxon processor used to compile the stylesheet
+     * @return compiled XSLT 3.0 transformer
+     * @throws SaxonApiException if the stylesheet cannot be compiled
+     * @throws FileNotFoundException if the stylesheet cannot be opened
      */
     public synchronized static Xslt30Transformer makeXslt30Transformer(File xslt, Processor processor) throws SaxonApiException, FileNotFoundException {
         // get XSLT stylesheet as (Stream)Source object
@@ -1480,10 +1480,10 @@ public class Helper {
 
     /**
      * compile an XSLT 3.0 Transformer from a given xslt stylesheet
-     * @param xslt
-     * @return
-     * @throws SaxonApiException
-     * @throws FileNotFoundException
+     * @param xslt file containing the XSL stylesheet
+     * @return compiled XSLT 3.0 transformer
+     * @throws SaxonApiException if the stylesheet cannot be compiled
+     * @throws FileNotFoundException if the stylesheet cannot be opened
      */
     public synchronized static Xslt30Transformer makeXslt30Transformer(File xslt) throws SaxonApiException, FileNotFoundException {
         return Helper.makeXslt30Transformer(xslt, new Processor(false));
@@ -1491,8 +1491,8 @@ public class Helper {
 
     /**
      * given a string of XML code, this method prettyfies it
-     * @param xml
-     * @return
+     * @param xml XML text
+     * @return XML formatted with indentation
      */
     public static String prettyXml(String xml) {
         if (xml == null || xml.trim().length() == 0) return "";
@@ -1525,8 +1525,8 @@ public class Helper {
 
     /**
      * just a helper method for prettyXml()
-     * @param stack
-     * @return
+     * @param stack stack used during processing
+     * @return string repeated the specified number of times
      */
     private static String repeatString(int stack) {
         StringBuilder indent = new StringBuilder();

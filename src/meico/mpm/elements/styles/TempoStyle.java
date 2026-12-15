@@ -16,8 +16,8 @@ import java.util.LinkedList;
 public class TempoStyle extends GenericStyle<TempoDef> {
     /**
      * this constructor generates an empty styleDef for tempoDefs to be added subsequently
-     * @param name
-     * @throws Exception
+     * @param name name of the entry
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private TempoStyle(String name) throws Exception {
         super(name);
@@ -25,8 +25,8 @@ public class TempoStyle extends GenericStyle<TempoDef> {
 
     /**
      * this constructor generates the object from xml input
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private TempoStyle(Element xml) throws Exception {
         super(xml);
@@ -34,8 +34,8 @@ public class TempoStyle extends GenericStyle<TempoDef> {
 
     /**
      * TempoStyle factory
-     * @param name
-     * @return
+     * @param name name of the entry
+     * @return new TempoStyle, or null if creation fails
      */
     public static TempoStyle createTempoStyle(String name) {
         TempoStyle tempoStyle;
@@ -50,9 +50,9 @@ public class TempoStyle extends GenericStyle<TempoDef> {
 
     /**
      * TempoStyle factory
-     * @param name
-     * @param id
-     * @return
+     * @param name name of the entry
+     * @param id XML ID of the element
+     * @return new TempoStyle, or null if creation fails
      */
     public static TempoStyle createTempoStyle(String name, String id) {
         TempoStyle tempoStyle;
@@ -68,8 +68,8 @@ public class TempoStyle extends GenericStyle<TempoDef> {
 
     /**
      * TempoStyle factory
-     * @param xml
-     * @return
+     * @param xml XML element defining the TempoStyle
+     * @return new TempoStyle, or null if creation fails
      */
     public static TempoStyle createTempoStyle(Element xml) {
         TempoStyle tempoStyle;
@@ -84,7 +84,7 @@ public class TempoStyle extends GenericStyle<TempoDef> {
 
     /**
      * set the data of this object, this parses the xml element and generates the according data structure
-     * @param xml
+     * @param xml source XML element
      */
     public void parseData(Element xml) throws Exception {
         super.parseData(xml);
@@ -101,8 +101,8 @@ public class TempoStyle extends GenericStyle<TempoDef> {
 
     /**
      * get the numeric value of a tempo string
-     * @param tempoString
-     * @return the numeric bpm value or 100.0 if everything else fails
+     * @param tempoString numeric tempo or tempo name
+     * @return numeric bpm value or 100.0 if everything else fails
      */
     public double getNumericBpmValue(String tempoString) {
         TempoDef tempoDef = this.getDef(tempoString);
@@ -118,9 +118,9 @@ public class TempoStyle extends GenericStyle<TempoDef> {
 
     /**
      * get the numeric value of a tempo string, this is the static variant of the above method
-     * @param tempoString
+     * @param tempoString numeric tempo or tempo name
      * @param style an instance of TempoStyle or null
-     * @return the numeric bpm value or 100.0 if everything else fails
+     * @return numeric bpm value or 100.0 if everything else fails
      */
     public static double getNumericBpmValue(String tempoString, TempoStyle style) {
         TempoDef tempoDef = (style != null) ? style.getDef(tempoString) : null;

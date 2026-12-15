@@ -31,7 +31,8 @@ public class Performance extends AbstractXmlSubtree {
     /**
      * This constructor generates an empty performance with only a name, global and dated environment.
      *
-     * @param name the name of the performance
+     * @param name name of the performance
+     * @throws Exception if the XML or performance name is missing
      */
     private Performance(String name) throws Exception {
         Element performance = new Element("performance", Mpm.MPM_NAMESPACE);
@@ -44,7 +45,8 @@ public class Performance extends AbstractXmlSubtree {
     /**
      * this constructor instantiates the Performance object from an existing xml source handed over as XOM Element
      *
-     * @param xml
+     * @param xml source XML element
+     * @throws Exception if the XML or performance name is missing
      */
     private Performance(Element xml) throws Exception {
         this.parseData(xml);
@@ -53,8 +55,8 @@ public class Performance extends AbstractXmlSubtree {
     /**
      * performance factory
      *
-     * @param name the name of the performance
-     * @return
+     * @param name name of the performance
+     * @return new Performance, or null if creation fails
      */
     public static Performance createPerformance(String name) {
         Performance performance;
@@ -70,9 +72,9 @@ public class Performance extends AbstractXmlSubtree {
     /**
      * performance factory
      *
-     * @param name the name of the performance
-     * @param pulsesPerQuarter
-     * @return
+     * @param name name of the performance
+     * @param pulsesPerQuarter timing resolution in pulses per quarter note
+     * @return new Performance, or null if creation fails
      */
     public static Performance createPerformance(String name, int pulsesPerQuarter) {
         Performance performance;
@@ -89,10 +91,10 @@ public class Performance extends AbstractXmlSubtree {
     /**
      * performance factory
      *
-     * @param name the name of the performance
-     * @param pulsesPerQuarter
-     * @param id
-     * @return
+     * @param name name of the performance
+     * @param pulsesPerQuarter timing resolution in pulses per quarter note
+     * @param id XML ID of the element
+     * @return new Performance, or null if creation fails
      */
     public static Performance createPerformance(String name, int pulsesPerQuarter, String id) {
         Performance performance;
@@ -110,8 +112,8 @@ public class Performance extends AbstractXmlSubtree {
     /**
      * performance factory
      *
-     * @param xml
-     * @return
+     * @param xml XML element defining the Performance
+     * @return new Performance, or null if creation fails
      */
     public static Performance createPerformance(Element xml) {
         Performance performance;
@@ -127,8 +129,8 @@ public class Performance extends AbstractXmlSubtree {
     /**
      * set the data of this performance, this parses the xml element and generates the according data structure
      *
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the XML or performance name is missing
      */
     @Override
     protected void parseData(Element xml) throws Exception {
@@ -181,7 +183,7 @@ public class Performance extends AbstractXmlSubtree {
     /**
      * get the number of parts in this performance
      *
-     * @return
+     * @return number of parts in the performance
      */
     public int size() {
         return this.parts.size();
@@ -190,7 +192,7 @@ public class Performance extends AbstractXmlSubtree {
     /**
      * this returns all parts in this performance as an ArrayList
      *
-     * @return
+     * @return parts in the performance
      */
     public ArrayList<Part> getAllParts() {
         return this.parts;
@@ -200,8 +202,8 @@ public class Performance extends AbstractXmlSubtree {
      * Access the part with the specified number.
      * If there are more than one part with this number, the first in the list is returned.
      *
-     * @param number
-     * @return
+     * @param number identifying number
+     * @return matching performance part, or null if none matches
      */
     public Part getPart(int number) {
         for (Part p : this.parts) {
@@ -215,8 +217,8 @@ public class Performance extends AbstractXmlSubtree {
      * Access the part with the specified name.
      * If there are more than one part with this name, the first in the list is returned.
      *
-     * @param name
-     * @return
+     * @param name name of the entry
+     * @return matching performance part, or null if none matches
      */
     public Part getPart(String name) {
         for (Part p : this.parts) {
@@ -230,9 +232,9 @@ public class Performance extends AbstractXmlSubtree {
      * Access the part by its MIDI channel and port
      * If there are more than one part with this channel and port (which is bad practise!), the first in the list is returned.
      *
-     * @param midiChannel
-     * @param midiPort
-     * @return
+     * @param midiChannel MIDI channel number
+     * @param midiPort MIDI port number
+     * @return matching performance part, or null if none matches
      */
     public Part getPart(int midiChannel, int midiPort) {
         for (Part p : this.parts) {
@@ -244,11 +246,11 @@ public class Performance extends AbstractXmlSubtree {
 
     /**
      * Access the part with the specified signature
-     * @param number
-     * @param name
-     * @param midiChannel
-     * @param midiPort
-     * @return the part or null
+     * @param number identifying number
+     * @param name name of the entry
+     * @param midiChannel MIDI channel number
+     * @param midiPort MIDI port number
+     * @return part or null
      */
     public Part getPart(int number, String name, int midiChannel, int midiPort) {
         for (Part p : this.parts) {
@@ -264,7 +266,7 @@ public class Performance extends AbstractXmlSubtree {
     /**
      * add the part to the performance,
      * caution: if another part with the same number exists already in this performance, getPart(number) will return only the first
-     * @param part
+     * @param part musical part to process
      * @return success
      */
     public boolean addPart(Part part) {
@@ -283,7 +285,7 @@ public class Performance extends AbstractXmlSubtree {
     /**
      * remove all parts with the specified number from this performance
      *
-     * @param number
+     * @param number identifying number
      */
     public void removePart(int number) {
         for (Part p : this.parts) {
@@ -298,7 +300,7 @@ public class Performance extends AbstractXmlSubtree {
     /**
      * remove all parts with the specified name from this performance
      *
-     * @param name
+     * @param name name of the entry
      */
     public void removePart(String name) {
         for (Part p : this.parts) {
@@ -313,7 +315,7 @@ public class Performance extends AbstractXmlSubtree {
     /**
      * remove the specified part from this performance
      *
-     * @param part
+     * @param part musical part to process
      */
     public void removePart(Part part) {
         if (this.parts.remove(part)) {                  // if the part was in this performance and could be removed from the parts list
@@ -325,7 +327,7 @@ public class Performance extends AbstractXmlSubtree {
     /**
      * access the global information of this performance
      *
-     * @return
+     * @return global instructions for the performance
      */
     public Global getGlobal() {
         return this.global;
@@ -334,7 +336,7 @@ public class Performance extends AbstractXmlSubtree {
     /**
      * a getter for the performance's name
      *
-     * @return
+     * @return name stored for the performance
      */
     public String getName() {
         return this.name.getValue();
@@ -344,7 +346,7 @@ public class Performance extends AbstractXmlSubtree {
      * set the performance's name,
      * if the performance is already part of an mpm it should be removed and re-added to make sure that it can be found under the new name
      *
-     * @param name
+     * @param name name of the entry
      */
     public void setName(String name) {
         this.name.setValue(name);
@@ -353,7 +355,7 @@ public class Performance extends AbstractXmlSubtree {
     /**
      * read the pulses per quarter timing resolution (relevant for to interpret midi.date values)
      *
-     * @return
+     * @return timing resolution in pulses per quarter note
      */
     public int getPulsesPerQuarter() {
         return this.pulsesPerQuarter;
@@ -362,7 +364,7 @@ public class Performance extends AbstractXmlSubtree {
     /**
      * read the pulses per quarter timing resolution (relevant for to interpret midi.date values)
      *
-     * @return
+     * @return timing resolution in pulses per quarter note
      */
     public int getPPQ() {
         return this.getPulsesPerQuarter();
@@ -371,7 +373,7 @@ public class Performance extends AbstractXmlSubtree {
     /**
      * Set the pulses per quarter timing resolution attribute.
      * Be careful with this, it does not change any midi date values!
-     * @param ppq
+     * @param ppq timing resolution in pulses per quarter note
      */
     public void setPulsesPerQuarter(int ppq) {
         this.pulsesPerQuarter = ppq;
@@ -381,7 +383,7 @@ public class Performance extends AbstractXmlSubtree {
     /**
      * Set the pulses per quarter timing resolution attribute.
      * Be careful with this, it does not change any midi date values!
-     * @param ppq
+     * @param ppq timing resolution in pulses per quarter note
      */
     public void setPPQ(int ppq) {
         this.setPulsesPerQuarter(ppq);
@@ -389,7 +391,7 @@ public class Performance extends AbstractXmlSubtree {
 
     /**
      * this method converts the timing basis, i.e., it sets the new ppq value and converts all attributes date, date.end, duration etc. in the whole document
-     * @param ppq
+     * @param ppq timing resolution in pulses per quarter note
      */
     public void convertPPQ(int ppq) {
         int ppqOld = this.getPPQ();
@@ -417,7 +419,7 @@ public class Performance extends AbstractXmlSubtree {
 
     /**
      * this method converts the timing basis, i.e., it sets the new ppq value and converts all attributes date, date.end, duration etc. in the whole document
-     * @param ppq
+     * @param ppq timing resolution in pulses per quarter note
      */
     public void convertPulsesPerQuarter(int ppq) {
         this.convertPPQ(ppq);
@@ -426,7 +428,7 @@ public class Performance extends AbstractXmlSubtree {
     /**
      * this generates an Msm object from the input midi data and adds expression data (such as millisecond dates, durations, and velocity values) to it;
      * performance rendering will keep MIDI compliance
-     * @param midi
+     * @param midi MIDI data to use
      * @return an augmented MSM with performance related data
      */
     public Msm perform(Midi midi) {
@@ -436,7 +438,7 @@ public class Performance extends AbstractXmlSubtree {
 
     /**
      * this add expression data (such as millisecond dates, durations, and velocity values) to the specified MSM
-     * @param msm
+     * @param msm MSM score to use
      * @return an augmented MSM with performance related data
      */
     public Msm perform(Msm msm) {
@@ -619,8 +621,8 @@ public class Performance extends AbstractXmlSubtree {
 
     /**
      * given an MSM part, find the corresponding Part in this performance
-     * @param msmPart
-     * @return the MPM part or null
+     * @param msmPart MSM part for this staff
+     * @return MPM part or null
      */
     public Part getCorrespondingPart(Element msmPart) {
         if (msmPart == null)
@@ -638,8 +640,8 @@ public class Performance extends AbstractXmlSubtree {
 
     /**
      * retrieve all MSM parts that are/would be affected by a global map of the given type
-     * @param msm
-     * @param mapType
+     * @param msm MSM score to use
+     * @param mapType local name that identifies the type of map
      * @return a list of MSM part elements; can be empty
      */
     private ArrayList<Element> getAllMsmPartsAffectedByGlobalMap(Msm msm, String mapType) {
@@ -661,9 +663,10 @@ public class Performance extends AbstractXmlSubtree {
     /**
      * a helper method to retrieve a certain map from an msm dated environment, generate a GenericMap object from it and add it to a LinkedList;
      * this simplifies code in method perform()
-     * @param mapName
-     * @param msmDated
-     * @param list
+     * @param mapName local name of the map element
+     * @param msmDated MSM dated environment
+     * @param list ordered list of values to use
+     * @return map added to the list, or null if none was added
      */
     private static GenericMap addMsmMapToList(String mapName, Element msmDated, ArrayList<GenericMap> list) {
         Element e = Helper.getFirstChildElement(mapName, msmDated);
@@ -683,7 +686,7 @@ public class Performance extends AbstractXmlSubtree {
      * if the element has an attribute duration and date.end, duration.perf and date.end.perf.
      * These are temporary during the  will be used by the performance rendering
      * so that the original attribute values remain unaltered.
-     * @param map
+     * @param map map to read or update
      */
     private static void addPerformanceTimingAttributes(GenericMap map) {
         if ((map == null) || map.isEmpty())
@@ -749,7 +752,7 @@ public class Performance extends AbstractXmlSubtree {
 
     /**
      * merge the contents of the provided performance into this performance
-     * @param performance the performance to be merged into this one
+     * @param performance performance to be merged into this one
      */
     public void merge(Performance performance) {
         this.getGlobal().merge(performance.getGlobal());                        // merge global environment

@@ -19,7 +19,7 @@ import java.util.ArrayList;
 public class RubatoMap extends GenericMap {
     /**
      * constructor, generates an empty RubatoMap
-     * @throws Exception
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private RubatoMap() throws Exception {
         super("rubatoMap");
@@ -27,8 +27,8 @@ public class RubatoMap extends GenericMap {
 
     /**
      * constructor, generates an instance from xml code
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private RubatoMap(Element xml) throws Exception {
         super(xml);
@@ -36,7 +36,7 @@ public class RubatoMap extends GenericMap {
 
     /**
      * RubatoMap factory
-     * @return
+     * @return new RubatoMap, or null if creation fails
      */
     public static RubatoMap createRubatoMap() {
         RubatoMap d;
@@ -51,8 +51,8 @@ public class RubatoMap extends GenericMap {
 
     /**
      * RubatoMap factory
-     * @param xml
-     * @return
+     * @param xml XML element defining the RubatoMap
+     * @return new RubatoMap, or null if creation fails
      */
     public static RubatoMap createRubatoMap(Element xml) {
         RubatoMap d;
@@ -67,7 +67,7 @@ public class RubatoMap extends GenericMap {
 
     /**
      * set the data of this object, this parses the xml element and generates the according data structure
-     * @param xml
+     * @param xml source XML element
      */
     protected void parseData(Element xml) throws Exception {
         super.parseData(xml);
@@ -76,13 +76,13 @@ public class RubatoMap extends GenericMap {
 
     /**
      * add a rubato element to the map
-     * @param date
-     * @param frameLength
-     * @param intensity
-     * @param lateStart
-     * @param earlyEnd
-     * @param loop
-     * @return
+     * @param date position on the musical timeline, in ticks
+     * @param frameLength length of the timing or analysis frame
+     * @param intensity strength of the timing or accent change
+     * @param lateStart relative position where the timing change starts
+     * @param earlyEnd relative position where the timing change ends
+     * @param loop whether to repeat the pattern
+     * @return index of the new rubato instruction, or -1 if it cannot be added
      */
     public int addRubato(double date, double frameLength, double intensity, double lateStart, double earlyEnd, boolean loop) {
         Element e = new Element("rubato", Mpm.MPM_NAMESPACE);
@@ -101,10 +101,10 @@ public class RubatoMap extends GenericMap {
 
     /**
      * add a rubato element to the map
-     * @param date
+     * @param date position on the musical timeline, in ticks
      * @param rubatoDefName a reference to a rubatoDef
-     * @param loop
-     * @return
+     * @param loop whether to repeat the pattern
+     * @return index of the new rubato instruction, or -1 if it cannot be added
      */
     public int addRubato(double date, String rubatoDefName, boolean loop) {
         Element e = new Element("rubato", Mpm.MPM_NAMESPACE);
@@ -119,7 +119,7 @@ public class RubatoMap extends GenericMap {
     /**
      * add a rubato element to the map
      * @param data xml data will be ignored (use addElement() instead to add an xml representation)
-     * @return
+     * @return index of the new rubato instruction, or -1 if it cannot be added
      */
     public int addRubato(RubatoData data) {
         if (data == null) {
@@ -173,8 +173,8 @@ public class RubatoMap extends GenericMap {
 
     /**
      * make sure that intensity has avalid value
-     * @param intensity
-     * @return
+     * @param intensity strength of the timing or accent change
+     * @return corrected positive intensity
      */
     private static double ensureIntensityBoundaries(double intensity) {
         if (intensity == 0.0) {
@@ -190,9 +190,9 @@ public class RubatoMap extends GenericMap {
 
     /**
      * ensure validity and consistency of lateStart and earlyEnd
-     * @param lateStart
-     * @param earlyEnd
-     * @return
+     * @param lateStart relative position where the timing change starts
+     * @param earlyEnd relative position where the timing change ends
+     * @return corrected start and end positions, in that order
      */
     private static Double[] ensureLateStartEarlyEndBoundaries(Double lateStart, Double earlyEnd) {
         Double[] le = new Double[]{lateStart, earlyEnd};
@@ -214,8 +214,8 @@ public class RubatoMap extends GenericMap {
 
     /**
      * collect all data that is needed to compute the rubato at the specified date
-     * @param date
-     * @return
+     * @param date position on the musical timeline, in ticks
+     * @return rubato instruction active at the date, or null if none applies
      */
     private RubatoData getRubatoDataAt(double date) {
         for (int i = this.getElementIndexBeforeAt(date); i >= 0; --i) {
@@ -228,8 +228,8 @@ public class RubatoMap extends GenericMap {
 
     /**
      * this collects the rubato data of a specific element of this rubatoMap, given via the index
-     * @param index
-     * @return the rubato data or null if the indexed element is invalid, if the index is lower than 0 or the rubatoMap is empty default rubato data is returned
+     * @param index zero-based index
+     * @return rubato data or null if the indexed element is invalid, if the index is lower than 0 or the rubatoMap is empty default rubato data is returned
      */
     public RubatoData getRubatoDataOf(int index) {
         if (this.elements.isEmpty() || (index < 0))
@@ -311,7 +311,7 @@ public class RubatoMap extends GenericMap {
     /**
      * a helper method to retrieve the date at which the indexed rubato instruction ends, which is either the date of the subsequent instruction or Double.MAX_VALUE
      * @param index index of the current rubato instruction for which the endDate is needed
-     * @return
+     * @return date where the instruction ends
      */
     private double getEndDate(int index) {
         // get the date of the subsequent rubato element
@@ -327,9 +327,9 @@ public class RubatoMap extends GenericMap {
 
     /**
      * compute the date to which the input date is shifted by the specified rubato
-     * @param date
-     * @param rubatoData
-     * @return
+     * @param date position on the musical timeline, in ticks
+     * @param rubatoData rubato instruction and its timing settings
+     * @return date after applying rubato
      */
     private static double computeRubatoTransformation(double date, RubatoData rubatoData) {
         double localDate = (date - rubatoData.startDate) % rubatoData.frameLength;      // compute the position of the map element within the rubato frame
@@ -340,7 +340,7 @@ public class RubatoMap extends GenericMap {
 
     /**
      * on the basis of this rubatoMap, apply the rubato transformations to all date and duration attributes of each map element
-     * @param map
+     * @param map map to read or update
      */
     public void renderRubatoToMap(GenericMap map) {
         if ((map == null) || this.elements.isEmpty())
@@ -402,8 +402,8 @@ public class RubatoMap extends GenericMap {
 
     /**
      * on the basis of the specified rubatoMap, apply the rubato transformations to all date and duration attributes of each map element
-     * @param map
-     * @param rubatoMap
+     * @param map map to read or update
+     * @param rubatoMap map of rubato instructions
      */
     public static void renderRubatoToMap(GenericMap map, RubatoMap rubatoMap) {
         if (rubatoMap != null)

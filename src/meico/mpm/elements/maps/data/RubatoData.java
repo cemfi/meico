@@ -68,7 +68,7 @@ public class RubatoData {
 
     /**
      * create a copy of this object
-     * @return
+     * @return a deep copy of this RubatoData
      */
     @Override
     public RubatoData clone() {

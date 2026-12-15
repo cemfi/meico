@@ -62,7 +62,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * constructor with default settings
-     * @param ppq the ppq resolution for the conversion; this is counterchecked with the minimal required resolution to capture the shortest duration in the mei data; if a higher resolution is necessary, this input parameter is overridden
+     * @param ppq ppq resolution for the conversion; this is counterchecked with the minimal required resolution to capture the shortest duration in the mei data; if a higher resolution is necessary, this input parameter is overridden
      */
     public Mei2MsmMpmConverter(int ppq) {
         this.ppq = ppq;
@@ -71,8 +71,8 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * constructor with fully specified settings
-     * @param ppq the ppq resolution for the conversion; this is counterchecked with the minimal required resolution to capture the shortest duration in the mei data; if a higher resolution is necessary, this input parameter is overridden
-     * @param dontUseChannel10 the flag says whether channel 10 (midi drum channel) shall be used or not; it is already done here, at the mei2msm conversion, because the msm should align with the midi file later on
+     * @param ppq ppq resolution for the conversion; this is counterchecked with the minimal required resolution to capture the shortest duration in the mei data; if a higher resolution is necessary, this input parameter is overridden
+     * @param dontUseChannel10 flag says whether channel 10 (midi drum channel) shall be used or not; it is already done here, at the mei2msm conversion, because the msm should align with the midi file later on
      * @param ignoreExpansions set this true to have a 1:1 conversion of MEI to MSM without the rearrangement that MEI's expansion elements produce
      * @param cleanup set true to return a clean msm file or false to keep all the crap from the conversion
      */
@@ -85,7 +85,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * returns currentPart
-     * @return
+     * @return MSM part currently being converted
      */
     @Override
     public Element getCurrentPart() {
@@ -94,7 +94,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * returns currentPerformance
-     * @return
+     * @return MPM performance currently being built
      */
     @Override
     public Performance getCurrentPerformance() {
@@ -103,7 +103,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * returns allNotesAndChords
-     * @return
+     * @return indexed MEI notes and chords keyed by XML ID
      */
     @Override
     public HashMap<String, Element> getAllNotesAndChords() {
@@ -113,8 +113,8 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
     /**
      * converts the provided MEI data into MSM and MPM format and return a tuplet of lists,
      * one with the MSMs (one per movement/mdiv), the other with the corresponding MPMs
-     * @param mei
-     * @return
+     * @param mei MEI document to convert
+     * @return lists of converted MSM and MPM movements
      */
     public KeyValue<List<Msm>, List<Mpm>> convert(Mei mei) {
         if (mei == null) {
@@ -195,7 +195,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
     /**
      * recursively traverse the mei tree (depth first) starting at the root element and return the list of Msm instances; root indicates the root of the subtree,
      * the resulting Msm objects are stored in this.movements
-     * @param root the root of the subtree to be processed
+     * @param root root of the subtree to be processed
      */
     private void convert(Element root) {
         Elements es = root.getChildElements();                                  // all child elements of root
@@ -882,7 +882,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
      /**
      * process an oStaff element
-     * @param oStaff the oStaff element
+     * @param oStaff oStaff element
      */
     private void processOStaff(Element oStaff) {
         if (oStaff == null)
@@ -968,7 +968,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * process an oLayer element
-     * @param oLayer the oLayer element
+     * @param oLayer oLayer element
      */
     private void processOLayer(Element oLayer) {
         if (oLayer == null)
@@ -999,7 +999,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * process an mei layer element
-     * @param layer
+     * @param layer MEI layer element
      */
     private void processLayer(Element layer) {
         Element parentLayer = this.currentLayer;                                                                 // if we are already in a staff environment, store it, otherwise it is null
@@ -1030,7 +1030,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
     /**
      * process an mei app element (critical apparatus),
      * in this run the method also processes lem and rdg elements (the two kinds of child elements of app)
-     * @param app
+     * @param app MEI apparatus element
      */
     private void processApp(Element app) {
         Element takeThisReading = Helper.getFirstChildElement(app, "lem");  // get the first (and hopefully only) lem element, this is the desired reading
@@ -1050,7 +1050,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
      * it has to choose one the alternative subtrees to process further,
      * in here we can find the elements abbr, choice, corr, expan, orig, reg, sic, subst, unclear,
      * TODO: this implementation does not take the cert attribute (certainty rating) into account
-     * @param choice
+     * @param choice MEI choice element
      */
     private void processChoice(Element choice) {
         String[] prefOrder = {"corr", "reg", "expan", "subst", "choice", "orig", "unclear", "sic", "abbr"};   // define the order of preference of elements to choose in this environment
@@ -1079,7 +1079,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
      * Process an mei restore element.
      * However, there is an ambiguity in the MEI definition: Restore negates del in both cases, when the del is parent of restore and when when del is child of restore.
      * Whith this implementation we follow the latter interpretation, i.e. restore negates all del children (all, not only the first generation of dels!).
-     * @param restore
+     * @param restore MEI restoration element
      */
     private void processRestore(Element restore) {
         Nodes dels = restore.query("descendant::*[local-name()='del']");// get all del children
@@ -1093,7 +1093,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
     /**
      * process an mei del element,
      * this method basically checks if this del is restored and, thus, has to be processed or not
-     * @param del
+     * @param del MEI deletion element
      */
     private void processDel(Element del) {
         Attribute restored = del.getAttribute("restored-meico");        // does this del have a meico-generated restore attribute?
@@ -1103,7 +1103,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * process an mei ending element, it basically creates entries in the global msm sequencingMap
-     * @param ending
+     * @param ending MEI ending element
      */
     private void processEnding(Element ending) {
         double startDate = this.getMidiTime();                                                                               // get the time at the beginning of the ending
@@ -1214,7 +1214,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * process MEI phrase elements
-     * @param phrase
+     * @param phrase MEI phrase element
      */
     private void processPhrase(Element phrase) {
         // compute the timing or get the necessary data to compute the end date later on
@@ -1296,7 +1296,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * process MEI section elements
-     * @param section
+     * @param section MEI section element
      */
     private void processSection(Element section) {
         // create an entry in the global sectionMap
@@ -1606,7 +1606,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * process an mei syl element
-     * @param syl
+     * @param syl MEI lyric syllable
      */
     private void processSyl(Element syl) {
         Element lyrics = new Element("lyrics");
@@ -2010,7 +2010,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * process an mei tuplet element (requires a dur attribute)
-     * @param tuplet
+     * @param tuplet MEI tuplet element
      * @return true (tuplet has a dur attribute), else false
      */
     private boolean processTuplet(Element tuplet) {
@@ -2104,7 +2104,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * process an mei dynam element
-     * @param dynam
+     * @param dynam MEI dynamics element
      */
     private void processDynam(Element dynam) {
         DynamicsData dd = new DynamicsData();
@@ -2218,11 +2218,11 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * a helper method to add a dynamics instruction to an MPM dynamicsMap
-     * @param dynamicsData
-     * @param dynamicsMap
-     * @param endid
-     * @param tstamp2
-     * @return the index at which the instruction has been added to the dynamicsMap
+     * @param dynamicsData dynamics instruction and its transition settings
+     * @param dynamicsMap map of dynamic levels and changes
+     * @param endid reference to the ending element
+     * @param tstamp2 ending position relative to the current measure
+     * @return index at which the instruction has been added to the dynamicsMap
      */
     private int addDynamicsToMpm(DynamicsData dynamicsData, DynamicsMap dynamicsMap, Attribute endid, Attribute tstamp2) {
         ArrayList<KeyValue<Double, Element>> previousDynamics = dynamicsMap.getAllElements();
@@ -2269,7 +2269,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * process an MEI tempo element
-     * @param tempo
+     * @param tempo tempo to apply
      */
     private void processTempo(Element tempo) {
         TempoData tempoData = this.parseTempo(tempo, this.currentPart);                               // tempo data to generate an entry in an MPM tempoMap
@@ -2331,11 +2331,11 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * a helper method to add a tempo instruction to an MPM tempoMap
-     * @param tempoData
-     * @param tempoMap
-     * @param endid
-     * @param tstamp2
-     * @return the index at which the instruction has been added to the tempoMap
+     * @param tempoData tempo instruction and its transition settings
+     * @param tempoMap map of tempo changes
+     * @param endid reference to the ending element
+     * @param tstamp2 ending position relative to the current measure
+     * @return index at which the instruction has been added to the tempoMap
      */
     private int addTempoToMpm(TempoData tempoData, TempoMap tempoMap, Attribute endid, Attribute tstamp2) {
         ArrayList<KeyValue<Double, Element>> previousTempo = tempoMap.getAllElements();
@@ -2380,7 +2380,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
     /**
      * process MEI elements that contain attributes atric, artic.ges and slur,
      * this includes elements artic, note and chord
-     * @param artic
+     * @param artic MEI articulation to process
      */
     private void processArtic(Element artic) {
         if (this.currentPart == null)                // if we are not within a part, we don't know where to assign the artic; hence we skip its processing
@@ -2495,12 +2495,12 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * a helper method to insert an articulation in MPM's articulationMap and styleDef
-     * @param date
-     * @param articulation
-     * @param noteid
-     * @param articulationMap
-     * @param articulationStyle
-     * @param id the ID to look up.
+     * @param date position on the musical timeline, in ticks
+     * @param articulation articulation to apply
+     * @param noteid ID of the note
+     * @param articulationMap articulation map to apply or populate
+     * @param articulationStyle style used to resolve articulation names
+     * @param id ID to look up.
      */
     private void addArticulationToMap(double date, String articulation, String id, String noteid, ArticulationMap articulationMap, ArticulationStyle articulationStyle) {
         String[] articulations = articulation.trim().split("\\s+");                 // get all articulation specifiers as individual strings
@@ -2523,7 +2523,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * process an MEI breath element
-     * @param breath
+     * @param breath MEI breath mark
      */
     private void processBreath(Element breath) {
         if (this.currentMeasure == null)                                     // make sure we are in a measure environment
@@ -2631,7 +2631,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * process MEI tie elements
-     * @param tie
+     * @param tie MEI tie element
      */
     private void processTie(Element tie) {
         if ((this.currentMeasure == null)                // we process ties only when they are in a measure environment
@@ -2672,7 +2672,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * process MEI slur elements
-     * @param slur
+     * @param slur MEI slur element
      */
     private void processSlur(Element slur) {
         if (this.currentMeasure == null)                                                         // we process slurs only when they are in a measure environment
@@ -2971,7 +2971,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * repeats the material at the end of the score map, attribute timeframe specifies the length of the frame to be repeatetd (in midi ticks)
-     * @param timeframe the timeframe to be repeated in midi ticks
+     * @param timeframe timeframe to be repeated in midi ticks
      */
     private void processRepeat(double timeframe) {
         if ((this.currentPart == null)                                                                                       // if no part
@@ -3098,7 +3098,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * process an mei space element
-     * @param space
+     * @param space MEI space representing the gap
      */
     private void processSpace(Element space) {
         // check the parents of the space element to make sure this space must be interpreted as a rest
@@ -3457,7 +3457,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * when a new MEI mdiv is processed this method generates a hashmap of all notes and chords, so we don't have to do it again during processing (e.g. in method isSameLayer() etc.)
-     * @param mdiv
+     * @param mdiv MEI movement division
      */
     public void indexNotesAndChords(Element mdiv) {
         this.allNotesAndChords.clear();
@@ -3484,7 +3484,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * compute the midi time of an mei element
-     * @return
+     * @return current score position in ticks
      */
     protected double getMidiTime() {
         if (this.currentPart != null)                                                       // if we are within a staff environment
@@ -3509,7 +3509,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * compute the midi time of an mei element and return it as String
-     * @return
+     * @return current score position in ticks as text
      */
     protected String getMidiTimeAsString() {
         if (this.currentPart != null)                                                       // if we are within a staff environment
@@ -3535,7 +3535,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
     /**
      * compute the length of one measure in midi ticks at the currentDate in the currentPart of the currentMovement; if no time signature information available it returns the length of a 4/4 measure
      * @param msmPartContext specify the MSM part in which's context the (possibly local) measure length is determined or set it null, this is necessary as currentPart is not necessarily the correct context
-     * @return
+     * @return duration of one measure in ticks
      */
     protected double getOneMeasureLength(Element msmPartContext) {
         double[] ts = this.getCurrentTimeSignature(msmPartContext);
@@ -3545,7 +3545,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
     /**
      * get the current time signature as tuplet of doubles [numerator, denominator]
      * @param msmPartContext specify the MSM part in which's context the (possibly local) time signature is determined or set it null, this is necessary as currentPart is not necessarily the correct context
-     * @return
+     * @return numerator and denominator of the current time signature
      */
     protected double[] getCurrentTimeSignature(Element msmPartContext) {
         // get the value of one measure from the local or global timeSignatureMap
@@ -3572,9 +3572,9 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * compute the length of one measure with specified numerator and denominator values (the underlying time signature)
-     * @param numerator
-     * @param denominator
-     * @return
+     * @param numerator number of beats in a measure
+     * @param denominator note value that counts as one beat
+     * @return duration of one measure in ticks at the given time signature
      */
     protected double computeMeasureLength (double numerator, double denominator) {
         return (4.0 * this.ppq * numerator) / denominator;
@@ -3583,8 +3583,8 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * return part entry in current movement or null
-     * @param id
-     * @return
+     * @param id XML ID of the element
+     * @return MSM part for the staff, or null if none matches
      */
     protected Element getPart(String id) {
         if ((id == null) || (id.isEmpty())) return null;
@@ -3619,9 +3619,9 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
     /**
      * helper method to generate MPM TempoData from an MEI tempo element,
      * only the timing data is not computed here
-     * @param tempo
-     * @param msmPartContext
-     * @return
+     * @param tempo tempo to apply
+     * @param msmPartContext MSM part that provides the conversion context
+     * @return parsed tempo instruction, or null if none can be obtained
      */
     public TempoData parseTempo(Element tempo, Element msmPartContext) {
         TempoData tempoData = new TempoData();                                                                      // tempo data to generate an entry in an MPM tempoMap
@@ -3703,8 +3703,8 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * return the first element in the endids list with an endid attribute value that equals id
-     * @param id
-     * @return the index in the endid list or -1 if not found
+     * @param id XML ID of the element
+     * @return index in the endid list or -1 if not found
      */
     private int getEndid(String id) {
         for (int i=0; i < this.endids.size(); ++i) {                        // go through the list of pending elements to be ended
@@ -3717,7 +3717,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
     /**
      * check for pending elements with endid attributes to be finished when the element with this endid is found,
      * note that this will compute the end date including(!) the duration of the element (except for slurs) that endid pointes to, i.e. it includes the endid element
-     * @param e
+     * @param e element that may match a pending end ID
      */
     protected void checkEndid(Element e) {
         String id = "#" + Helper.getAttributeValue("id", e);                                                                            // get id of the current element
@@ -3729,7 +3729,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * this method is for note elements to check whether one of the pending slurs applies for it
-     * @param e
+     * @param e element to check for active slurs
      */
     protected void checkSlurs(Element e) {
         Elements slurs = this.currentMsmMovement.getFirstChildElement("global").getFirstChildElement("dated").getFirstChildElement("miscMap").getChildElements("slur");
@@ -3784,9 +3784,9 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
     /**
      * convert a tstamp value to midi ticks,
      * not suited for tstamp2!
-     * @param tstamp
-     * @param msmPartContext
-     * @return
+     * @param tstamp beat position relative to the measure
+     * @param msmPartContext MSM part that provides the conversion context
+     * @return absolute score position in ticks
      */
     protected double tstampToTicks(String tstamp, Element msmPartContext) {
         if ((tstamp == null) || tstamp.isEmpty() || (this.currentMeasure == null))      // if there is no tstamp or it is empty or we are outside a measure (tstamps are only meaningful within a measure)
@@ -3805,8 +3805,8 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
      * MEI control events are usually placed out of timing at the end of a measure. If they use @startid meico places them right before the referred element. Otherwise, the timing has to be computed from @tstamp.ges or @tstamp.
      * The same is true for the duration of control events. It is computed from @dur, @tstamp2.ges, @tstamp2, or @endid (in this priority).
      * This method helps in handling this.
-     * @param event the MEI control event
-     * @param msmPartContext
+     * @param event MEI control event
+     * @param msmPartContext MSM part that provides the conversion context
      * @return an ArrayList of the following form (double date, Double endDate, Attribute tstamp2, Attribute endid), except for date every other entry can be null if no such data is present or applicable! The return value can also be null when the timing should better be computed on the basis of attribute startid, in that case this method does the repositioning of the event automatically and the invoking method should cancel this event's processing right now and get back to this event later on
      */
     public ArrayList<Object> computeControlEventTiming(Element event, Element msmPartContext) {
@@ -3875,8 +3875,8 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
      * compute midi tick duration of a note or rest, if fail return 0.0;
      * the stuff from data.DURATION.gestural is not supported! Because we need pure note values here.
      * The data.DURATION.mensural literals are resolved into dyads, not triads!
-     * @param ofThis
-     * @return
+     * @param ofThis XML element to inspect
+     * @return duration in ticks, or zero if it cannot be determined
      */
     protected Double computeDuration(Element ofThis) {
         if ((!ofThis.getLocalName().equals("bTrem")                  // for what kind of element shall the duration be computed?
@@ -4015,9 +4015,9 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * this is a helper to work with startid and endid in MEI control events
-     * @param startid
-     * @param endid
-     * @return the layer's attribute value def, n or empty string
+     * @param startid reference to the starting element
+     * @param endid reference to the ending element
+     * @return layer's attribute value def, n or empty string
      */
     public String isSameLayer(String startid, String endid) {
         Element start = this.allNotesAndChords.get(startid.trim().replace("#", ""));
@@ -4041,9 +4041,9 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * this is a helper to work with startid and endid in MEI control events
-     * @param startid
-     * @param endid
-     * @return the staff's attribute value def, n or empty string
+     * @param startid reference to the starting element
+     * @param endid reference to the ending element
+     * @return staff's attribute value def, n or empty string
      */
     public String isSameStaff(String startid, String endid) {
         Element start = this.allNotesAndChords.get(startid.trim().replace("#", ""));
@@ -4069,9 +4069,9 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
      * compute midi pitch of an mei note or return -1.0 if failed; the return is a double number that captures microtonality, too; 0.5 is a quarter tone
      * parameter pitchdata should be an empty ArrayList&gt;String&lt;, it is filled with pitchname, accidentals and octave of the computed midi pitch for further use
      *
-     * @param ofThis
-     * @param pitchdata
-     * @return
+     * @param ofThis XML element to inspect
+     * @param pitchdata list to fill with pitch information
+     * @return MIDI pitch, or -1 if it cannot be determined
      */
     protected double computePitch(Element ofThis, ArrayList<String> pitchdata) {
         String pname;                                                   // the attribute strings
@@ -4367,7 +4367,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * cleanup of the msm objects to remove all conversion related and no longer needed entries in the msm objects (miscMaps, currentDate and tie attributes)
-     * @param msms the MSM documents to clean up.
+     * @param msms MSM documents to clean up.
      */
     public static void msmCleanup(List<Msm> msms) {
         for (Msm msm : msms)                            // go through all msm objects in the input list
@@ -4376,7 +4376,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * make the cleanup of one msm object; this removes all miscMaps, currentDate, tie, and layer and lots of further non-MSM confrom attributes
-     * @param msm the MSM document to clean up.
+     * @param msm MSM document to clean up.
      */
     public static void msmCleanup(Msm msm) {
         // delete all miscMaps and non-msm conform attributes
@@ -4395,7 +4395,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * some mpm data is not in its final state (e.g., dynamics elements with an end attribute), this method makes these final
-     * @param mpms the MPM documents to postprocess.
+     * @param mpms MPM documents to postprocess.
      */
     public static void mpmPostprocessing(List<Mpm> mpms) {
         for (Mpm mpm : mpms)                        // go through all mpm objects in the input list
@@ -4404,7 +4404,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * some mpm data is not in its final state (e.g., dynamics elements with an end attribute), this method makes these final
-     * @param mpm the MPM document to postprocess.
+     * @param mpm MPM document to postprocess.
      */
     public static void mpmPostprocessing(Mpm mpm) {
         ArrayList<GenericMap> maps = new ArrayList<>();
@@ -4482,7 +4482,7 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * this method moves all subtrees of a measure that are non staff subtrees, i.e. they are control event subtrees, to the front as these have to be processed before the staffs
-     * @param measure
+     * @param measure measure element to process
      */
     protected static void reorderMeasureContent(Element measure) {
         Elements subtrees = measure.getChildElements();                                         // get all children of the measure
@@ -4498,8 +4498,8 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * a helper method to make the code of method checkSlurs() a bit more compact
-     * @param fromThis
-     * @param toThis
+     * @param fromThis source element
+     * @param toThis destination XML element
      */
     protected static void addSlurId(Element fromThis, Element toThis) {
         Attribute slurid = Helper.getAttribute("id", fromThis);
@@ -4510,9 +4510,9 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * this method converts the string of a barline (MEI element measure in attributes left and right) to an msm sequencing command (marker and/or goto element) and adds it to the global sequencingMap
-     * @param barline the string that can be read in MEI measure attributes "left" and "right"
-     * @param date the midi date
-     * @param sequencingMap the sequencingMap to add the elements to
+     * @param barline string that can be read in MEI measure attributes "left" and "right"
+     * @param date midi date
+     * @param sequencingMap sequencingMap to add the elements to
      */
     protected static void barline2SequencingCommand(String barline, double date, Element sequencingMap) {
         String markerMessage = null;
@@ -4573,8 +4573,8 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
      * In the mei sample set, however, this is not the case which leads to wrong octave transpositions of the respective notes.
      * Hence, I inserted a return 0 at the beginning.
      * If you want meico to feature the transponing behavior, remove the return 0 line and uncomment the remaining code.
-     * @param scoreStaffDef the scoreDef or staffDef element from mei
-     * @return the octave transposition that derives from the clef.dis or clef.dis.place attribute
+     * @param scoreStaffDef scoreDef or staffDef element from mei
+     * @return octave transposition that derives from the clef.dis or clef.dis.place attribute
      */
     protected static double processClefDis(Element scoreStaffDef) {
         return 0.0;
@@ -4609,8 +4609,8 @@ public class Mei2MsmMpmConverter implements ConversionContext, NoteProcessor {
 
     /**
      * check wether the layer attribute of an MEI control event e contains a layerId
-     * @param e
-     * @param layerId
+     * @param e element whose layer is checked
+     * @param layerId ID of the layer to match
      * @return true if it contains the layerId or e has no layer attribute (quasi global to all layers), otherwise false
      */
     public static boolean isSameLayer(Element e, String layerId) {

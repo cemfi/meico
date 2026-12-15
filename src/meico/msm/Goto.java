@@ -23,11 +23,11 @@ public class Goto {
 
     /**
      * constructor, better use Goto(Element gt) as connstructor, it is safer and more convenient
-     * @param date
-     * @param targetDate
-     * @param targetId
-     * @param source
-     * @param activity
+     * @param date position on the musical timeline, in ticks
+     * @param targetDate destination position in score ticks
+     * @param targetId ID of the destination element
+     * @param source source input
+     * @param activity repeat activity pattern
      */
     public Goto(double date, double targetDate, String targetId, String activity, Element source) {
         this.date = date;
@@ -44,7 +44,7 @@ public class Goto {
 
     /**
      * constructor
-     * @param gt
+     * @param gt goto instruction
      */
     public Goto(Element gt) throws InvalidParameterException {
         Attribute a = gt.getAttribute("date");                                                 // get its date attribute
@@ -83,7 +83,7 @@ public class Goto {
 
     /**
      * creates and returns an XML element of the goto
-     * @return
+     * @return XML representation of the jump
      */
     public Element toElement() {
         Element gt = new Element("goto");                                           // make a goto element
@@ -97,7 +97,7 @@ public class Goto {
     /**
      * call this method when you come across the goto during the processing of sequencingMaps,
      * it will increase the counter and return whether it is active (true) or passive (false)
-     * @return
+     * @return true if the jump is active on this pass
      */
     public boolean isActive() {
         boolean active = false;

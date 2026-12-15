@@ -13,7 +13,7 @@ public class MeiElement extends RichElement {
 
     /**
      * constructor from XML element
-     * @param element
+     * @param element XML element to inspect or process
      */
     public MeiElement(Element element) {
         super(element);
@@ -21,7 +21,7 @@ public class MeiElement extends RichElement {
 
     /**
      * constructor from RichElement
-     * @param element
+     * @param element XML element to inspect or process
      */
     public MeiElement(RichElement element) {
         super(element.getElement());
@@ -29,8 +29,8 @@ public class MeiElement extends RichElement {
 
     /**
      * constructor from XML element with deep copy option
-     * @param element
-     * @param deepCopy
+     * @param element XML element to inspect or process
+     * @param deepCopy whether to copy the contents rather than only the element
      */
     public MeiElement(Element element, boolean deepCopy) {
         super(element, deepCopy);
@@ -39,7 +39,7 @@ public class MeiElement extends RichElement {
 
     /**
      * constructor from local name
-     * @param localName
+     * @param localName local name of the XML element
      */
     public MeiElement(String localName)  {
         super(localName);
@@ -48,8 +48,8 @@ public class MeiElement extends RichElement {
 
     /**
      * returns the value of attributeName if the element has it. Hereby ".ges" (e.g. "accid.ges") is preferred.
-     * If the element does not have such an Attribute, the matching child (e.g. <accid/>) will be search.
-     * @param attributeName
+     * If the element does not have such an Attribute, the matching child (e.g. "accid") will be search.
+     * @param attributeName name of the XML attribute
      * @return value of attributeName (preferring ".ges") or null if this attribute is not set.
      */
     public String get(String attributeName) {
@@ -63,7 +63,7 @@ public class MeiElement extends RichElement {
 
     /**
      * returns all children as MeiElements
-     * @return
+     * @return wrapped child elements in document order
      */
     public ArrayList<MeiElement> getChildrenAsMeiElements() {
         LinkedList<Element> elements = Helper.getAllChildElements(this.element);
@@ -74,8 +74,8 @@ public class MeiElement extends RichElement {
 
     /**
      * returns all children with the given name as MeiElements
-     * @param name
-     * @return
+     * @param name name of the entry
+     * @return wrapped child elements in document order
      */
     public ArrayList<MeiElement> getChildrenAsMeiElements(String name) {
         LinkedList<Element> elements = Helper.getAllChildElements(name, this.element);

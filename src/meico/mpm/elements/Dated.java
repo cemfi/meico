@@ -20,7 +20,7 @@ public class Dated extends AbstractXmlSubtree {
 
     /**
      * constructor
-     * @throws Exception
+     * @throws Exception if the XML element is null
      */
     private Dated() throws Exception {
         this.parseData(new Element("dated", Mpm.MPM_NAMESPACE));
@@ -28,8 +28,8 @@ public class Dated extends AbstractXmlSubtree {
 
     /**
      * this constructor instantiates the Dated environment object from an existing xml source handed over as XOM Element
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the XML element is null
      */
     private Dated(Element xml) throws Exception {
         this.parseData(xml);
@@ -37,7 +37,7 @@ public class Dated extends AbstractXmlSubtree {
 
     /**
      * dated environment factory
-     * @return
+     * @return new Dated, or null if creation fails
      */
     public static Dated createDated() {
         Dated dated;
@@ -52,8 +52,8 @@ public class Dated extends AbstractXmlSubtree {
 
     /**
      * this factory instantiates the Dated environment object from an existing xml source handed over as XOM Element
-     * @param xml
-     * @return
+     * @param xml XML element defining the Dated
+     * @return new Dated, or null if creation fails
      */
     public static Dated createDated(Element xml) {
         Dated dated;
@@ -68,7 +68,7 @@ public class Dated extends AbstractXmlSubtree {
 
     /**
      * set the data of this object, this parses the xml element and generates the according data structure
-     * @param xml
+     * @param xml source XML element
      */
     @Override
     protected void parseData(Element xml) throws Exception {
@@ -140,8 +140,8 @@ public class Dated extends AbstractXmlSubtree {
     /**
      * Generate a new empty map with the specified local name and add it to the dated environment.
      * If such a map is already present it will be replaced by the new one.
-     * @param type
-     * @return
+     * @param type identifier of the requested type
+     * @return map attached to the environment, or null if it could not be added
      */
     public GenericMap addMap(String type) {
         if (type.isEmpty())
@@ -195,8 +195,8 @@ public class Dated extends AbstractXmlSubtree {
     /**
      * Add the specified map to the dated environment.
      * If such a map is already present it will be replaced by the new one.
-     * @param map the map to be added
-     * @return
+     * @param map map to be added
+     * @return map attached to the environment, or null if it could not be added
      */
     public GenericMap addMap(GenericMap map) {
         if (map == null)
@@ -224,7 +224,7 @@ public class Dated extends AbstractXmlSubtree {
 
     /**
      * remove the map of the specified type from the dated environment
-     * @param type
+     * @param type identifier of the requested type
      */
     public void removeMap(String type) {
         GenericMap m = this.maps.remove(type);
@@ -244,8 +244,8 @@ public class Dated extends AbstractXmlSubtree {
 
     /**
      * access the map of the specified type
-     * @param type
-     * @return
+     * @param type identifier of the requested type
+     * @return map of the given type, or null if none is present
      */
     public GenericMap getMap(String type) {
         return this.maps.get(type);
@@ -253,7 +253,7 @@ public class Dated extends AbstractXmlSubtree {
 
     /**
      * access the whole hashmap with all the maps in it
-     * @return
+     * @return maps keyed by their local names
      */
     public HashMap<String, GenericMap> getAllMaps() {
         return this.maps;
@@ -261,8 +261,8 @@ public class Dated extends AbstractXmlSubtree {
 
     /**
      * this is used to set the global and part environment of the dated data
-     * @param global
-     * @param part
+     * @param global global MPM environment
+     * @param part musical part to process
      */
     protected void setEnvironment(Global global, Part part) {
         this.global = global;
@@ -278,7 +278,7 @@ public class Dated extends AbstractXmlSubtree {
 
     /**
      * get this dated's link to the global environment
-     * @return
+     * @return associated global environment
      */
     public Global getGlobal() {
         return this.global;
@@ -286,7 +286,7 @@ public class Dated extends AbstractXmlSubtree {
 
     /**
      * get this dated's link to the local environment
-     * @return
+     * @return associated part, or null in the global environment
      */
     public Part getPart() {
         return this.part;
@@ -304,7 +304,7 @@ public class Dated extends AbstractXmlSubtree {
 
     /**
      * merge the contents of the provided object into this
-     * @param dated the object to be merged into this one
+     * @param dated object to be merged into this one
      */
     public void merge(Dated dated) {
         for (Map.Entry<String, GenericMap> map : dated.getAllMaps().entrySet()) {   // for each map to be merged into this

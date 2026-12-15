@@ -48,7 +48,7 @@ public class Audio {
     /**
      * constructor with AudioInputStream
      *
-     * @param inputStream
+     * @param inputStream stream to read
      */
     public Audio(AudioInputStream inputStream) {
         this.audio = convertAudioInputStream2ByteArray(inputStream);
@@ -58,7 +58,9 @@ public class Audio {
     /**
      * constructor; use this one to load and decode MP3 files
      *
-     * @param file
+     * @param file input file
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws UnsupportedAudioFileException if the input uses an unsupported audio format
      */
     public Audio(File file) throws IOException, UnsupportedAudioFileException {
         String fileExtension = file.getName().substring(file.getName().lastIndexOf(".") + 1);   // get the file extension
@@ -89,8 +91,8 @@ public class Audio {
      * this constructor reads audio data from the AudioInputStream and associates the file with it;
      * the file may differ from the input stream
      *
-     * @param inputStream
-     * @param file
+     * @param inputStream stream to read
+     * @param file input file
      */
     public Audio(AudioInputStream inputStream, File file) {
         this.audio = convertAudioInputStream2ByteArray(inputStream);
@@ -102,9 +104,9 @@ public class Audio {
     /**
      * with this constructor all data is given explicitly
      *
-     * @param audioData
-     * @param format
-     * @param file
+     * @param audioData audio sample data
+     * @param format audio sample format
+     * @param file input file
      */
     public Audio(byte[] audioData, AudioFormat format, File file) {
         this.audio = audioData;
@@ -116,9 +118,10 @@ public class Audio {
     /**
      * loads the audio file into an AudioInputStream
      *
-     * @param file
-     * @throws IOException
-     * @throws UnsupportedAudioFileException
+     * @param file input file
+     * @return a stream of audio samples from the file
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws UnsupportedAudioFileException if the input uses an unsupported audio format
      */
     public static AudioInputStream loadWavFileToAudioInputStream(File file) throws IOException, UnsupportedAudioFileException {
         return AudioSystem.getAudioInputStream(file);
@@ -127,8 +130,9 @@ public class Audio {
     /**
      * this method decodes an mp3 file to pcm
      *
-     * @param file
+     * @param file input file
      * @return tuplet with (AudioFormat, pcm byte array)
+     * @throws IOException if an I/O error occurs while reading the input
      */
     private static KeyValue<AudioFormat, byte[]> decodeMp3ToPcm(File file) throws IOException {
         LameDecoder decoder = new LameDecoder(file.getCanonicalPath());
@@ -149,8 +153,8 @@ public class Audio {
     /**
      * convert an AudioInputStream to a byte array
      *
-     * @param stream
-     * @return
+     * @param stream stream to read
+     * @return sample bytes, or an empty array if reading fails
      */
     public static byte[] convertAudioInputStream2ByteArray(AudioInputStream stream) {
         byte[] array;
@@ -167,9 +171,9 @@ public class Audio {
     /**
      * convert a byte array (without audio file header, just pure audio data) into an AudioInputStream in a given AudioFormat
      *
-     * @param array
-     * @param format
-     * @return
+     * @param array input array
+     * @param format audio sample format
+     * @return a stream of samples in the specified format
      */
     public static AudioInputStream convertByteArray2AudioInputStream(byte[] array, AudioFormat format) {
         ByteArrayInputStream bis = new ByteArrayInputStream(array);                 // byte array to ByteArrayInputStream
@@ -181,8 +185,8 @@ public class Audio {
      * This can be used to convert the byte array of an Audio object into an array of doubles between -1.0 and 1.0
      * which is far more convenient for audio analyses.
      *
-     * @param array
-     * @param format
+     * @param array input array
+     * @param format audio sample format
      * @return an ArrayList of double arrays, each is an audio channel (stereo sequence is [left, right])
      */
     public static ArrayList<double[]> convertByteArray2DoubleArray(byte[] array, AudioFormat format) {
@@ -232,9 +236,9 @@ public class Audio {
     /**
      * This method converts an input double array into a byte array.
      *
-     * @param array
+     * @param array input array
      * @param sampleSizeInBits this will mostly be 16; the value can be retrieved from an Audio object via audio.getFormat().getSampleSizeInBits()
-     * @return
+     * @return encoded PCM samples
      */
     public static byte[] convertDoubleArray2ByteArray(double[] array, int sampleSizeInBits) {
         double maxVal = Math.pow(2, sampleSizeInBits) / 2.0;
@@ -251,8 +255,8 @@ public class Audio {
 
     /**
      * Make a waveform image from the audio data.
-     * @param width the width of the image in pixels
-     * @param height the height of the image in pixels
+     * @param width width of the image in pixels
+     * @param height height of the image in pixels
      * @return a BufferedImage instance
      */
     public BufferedImage exportWaveformImage(int width, int height) {
@@ -286,12 +290,12 @@ public class Audio {
 
     /**
      * Make a waveform image from the input audio date.
-     * @param audio the audio amplitude data normalized to [-1.0, 1.0]
+     * @param audio audio amplitude data normalized to [-1.0, 1.0]
      * @param leftmostSample where in the audio data should we start
      * @param rightmostSample where in the audio will we end
-     * @param width the width of the image in pixels
-     * @param height the height of the image in pixels
-     * @return the waveform image or null
+     * @param width width of the image in pixels
+     * @param height height of the image in pixels
+     * @return waveform image or null
      */
     public static BufferedImage convertWaveform2Image(double[] audio, int leftmostSample, int rightmostSample, int width, int height) {
         int sampleCount = rightmostSample - leftmostSample;     // how many samples are to be displayed in the panel frame
@@ -335,7 +339,8 @@ public class Audio {
     /**
      * Compute the CQT spectrogram with default values.
      *
-     * @return
+     * @return constant-Q spectra in time-frame order
+     * @throws IOException if reading or processing the audio stream fails
      */
     public synchronized ArrayList<LogFrequencySpectrum> exportConstantQTransformSpectrogram() throws IOException {
         return this.exportConstantQTransformSpectrogram(new WindowFunction.Hamming(2048), 1024, 20.0f, 10000.0f, 6);
@@ -344,13 +349,13 @@ public class Audio {
     /**
      * This computes a Contant Q Transform spectrogram and returns it as array of CQT slices.
      *
-     * @param windowFunction
-     * @param hopSize
-     * @param minFrequency
-     * @param maxFrequency
-     * @param binsPerSemitone
-     * @return
-     * @throws IOException
+     * @param windowFunction function that weights the samples in each analysis frame
+     * @param hopSize number of samples between adjacent analysis frames
+     * @param minFrequency lowest frequency to analyze, in hertz
+     * @param maxFrequency highest frequency to analyze, in hertz
+     * @param binsPerSemitone number of frequency bins per semitone
+     * @return constant-Q spectra in time-frame order
+     * @throws IOException if reading or processing the audio stream fails
      */
     public synchronized ArrayList<LogFrequencySpectrum> exportConstantQTransformSpectrogram(WindowFunction windowFunction, int hopSize, float minFrequency, float maxFrequency, int binsPerSemitone) throws IOException {
         return this.exportConstantQTransformSpectrogram(windowFunction, hopSize, minFrequency, maxFrequency, binsPerSemitone, new SignalPump<>());
@@ -364,13 +369,14 @@ public class Audio {
      * (Hann for Hann/Hamming/Welch/Triangle, Blackman-Harris otherwise). The hop size is approximated
      * by MuRS' integer frame rate (bins per second).
      *
-     * @param windowFunction
-     * @param hopSize
-     * @param minFrequency
+     * @param windowFunction function that weights the samples in each analysis frame
+     * @param hopSize number of samples between adjacent analysis frames
+     * @param minFrequency lowest frequency to analyze, in hertz
      * @param maxFrequency upper bound, clipped to Nyquist
-     * @param binsPerSemitone
+     * @param binsPerSemitone number of frequency bins per semitone
      * @param pump In other dsp frameworks the pump might be called dispatcher, it delivers the audio frames. The application can provide its own pump. Via the pump the application can cancel the processing which is useful in multithreaded environments.
-     * @return the spectrogram or null if the pump has been cancelled
+     * @return spectrogram or null if the pump has been cancelled
+     * @throws IOException if reading or processing the audio stream fails
      */
     public synchronized ArrayList<LogFrequencySpectrum> exportConstantQTransformSpectrogram(WindowFunction windowFunction, int hopSize, float minFrequency, float maxFrequency, int binsPerSemitone, SignalPump<AudioBuffer> pump) throws IOException {
         long startTime = System.currentTimeMillis();                    // we measure the time that the conversion consumes
@@ -440,10 +446,10 @@ public class Audio {
 
     /**
      * convert a MuRS spectrogram into a sequence of Jipes CQT slices (linear magnitudes)
-     * @param spectrogram
-     * @param sampleRate
-     * @param binsPerSemitone
-     * @return
+     * @param spectrogram time-frequency values to render
+     * @param sampleRate sample rate in hertz
+     * @param binsPerSemitone number of frequency bins per semitone
+     * @return converted spectra in their original time order
      */
     private static ArrayList<LogFrequencySpectrum> toLogFrequencySpectra(MultiResolutionConstantQSpectrogram spectrogram, float sampleRate, int binsPerSemitone) {
         int bins = spectrogram.getBinCount();
@@ -467,8 +473,8 @@ public class Audio {
 
     /**
      * A convenient helper method to convert a spectrogram (as obtained by, e.g., method exportConstantQTransformSpectrogram()) into a BufferedImage.
-     * @param spectrogram
-     * @return
+     * @param spectrogram time-frequency values to render
+     * @return an image with time on the horizontal axis and frequency on the vertical axis
      */
     public static BufferedImage convertSpectrogramToImage(ArrayList<LogFrequencySpectrum> spectrogram) {
         return convertSpectrogramToImage(spectrogram, true, 0.1f, new ColorCoding(ColorCoding.INFERNO));
@@ -477,11 +483,11 @@ public class Audio {
     /**
      * A convenient helper method to convert a spectrogram (as obtained by, e.g., method exportConstantQTransformSpectrogram()) into a BufferedImage.
      * Input values are normalized.
-     * @param spectrogram
+     * @param spectrogram time-frequency values to render
      * @param normalize set true to normalize the spectrogram values for image rendering (the spectrogram remains unaltered)
      * @param gamma 1.0f corresponds to the normalized input values with no gamma changes
      * @param colorCoding class ColorCoding offers some constants for easy instantiation, e.g. new ColorCoding(ColorCoding.INFERNO)
-     * @return
+     * @return an image with time on the horizontal axis and frequency on the vertical axis
      */
     public static BufferedImage convertSpectrogramToImage(ArrayList<LogFrequencySpectrum> spectrogram, boolean normalize, float gamma, ColorCoding colorCoding) {
         if (spectrogram.isEmpty())                                              // make sure we have a non-empty spectrogram
@@ -579,7 +585,7 @@ public class Audio {
 
     /**
      * check if there is data in the audio byte array
-     * @return
+     * @return true if there are no audio samples
      */
     public synchronized boolean isEmpty() {
         return ((this.audio == null) || (this.audio.length == 0));
@@ -587,7 +593,7 @@ public class Audio {
 
     /**
      * a setter for the file object
-     * @param file
+     * @param file file to associate with this audio
      */
     public synchronized void setFile(File file) {
         this.file = file;
@@ -597,7 +603,7 @@ public class Audio {
 
     /**
      * a getter for the file
-     * @return
+     * @return associated file, or null if no path has been set
      */
     public synchronized File getFile() {
         return this.file;
@@ -605,7 +611,7 @@ public class Audio {
 
     /**
      * a getter for the audio data
-     * @return
+     * @return raw audio sample bytes
      */
     public synchronized byte[] getAudio() {
         return this.audio;
@@ -613,7 +619,7 @@ public class Audio {
 
     /**
      * Returns the audio format.
-     * @return
+     * @return format of the raw audio samples
      */
     public synchronized AudioFormat getFormat() {
         return this.format;
@@ -621,7 +627,7 @@ public class Audio {
 
     /**
      * a getter for the sample rate
-     * @return
+     * @return sample rate in hertz
      */
     public synchronized float getSampleRate() {
         return this.format.getSampleRate();
@@ -629,7 +635,7 @@ public class Audio {
 
     /**
      * a getter for the sample size in bits
-     * @return
+     * @return number of bits per sample
      */
     public synchronized int getSampleSizeInBits() {
         return this.format.getSampleSizeInBits();
@@ -637,7 +643,7 @@ public class Audio {
 
     /**
      * a getter for the frame size
-     * @return
+     * @return number of bytes per sample frame
      */
     public synchronized int getFrameSize() {
         return this.format.getFrameSize();
@@ -645,7 +651,7 @@ public class Audio {
 
     /**
      * a getter for the frame rate
-     * @return
+     * @return number of sample frames per second
      */
     public synchronized float getFrameRate() {
         return this.format.getFrameRate();
@@ -653,7 +659,7 @@ public class Audio {
 
     /**
      * a getter for the number of channels
-     * @return
+     * @return number of audio channels
      */
     public synchronized int getChannels() {
         return this.format.getChannels();
@@ -661,7 +667,7 @@ public class Audio {
 
     /**
      * a getter for the encoding
-     * @return
+     * @return encoding of the audio samples
      */
     public synchronized AudioFormat.Encoding getEncoding() {
         return this.format.getEncoding();
@@ -669,7 +675,7 @@ public class Audio {
 
     /**
      * a getter for the bigEndian
-     * @return
+     * @return true if the format stores the most significant byte first
      */
     public synchronized boolean isBigEndian() {
         return this.format.isBigEndian();
@@ -697,7 +703,7 @@ public class Audio {
     /**
      * writes the audioStream into a file,
      * this will generate a wave file even if you give it another extension
-     * @param filename
+     * @param filename path and filename
      * @return true if success, false if an error occurred
      */
     public synchronized boolean writeAudio(String filename) {
@@ -709,7 +715,7 @@ public class Audio {
     /**
      * write the audio data to the file system,
      * this will generate a wave file even if you give it another extension
-     * @param file
+     * @param file destination audio file
      * @return true if success, false if an error occurred
      */
     public synchronized boolean writeAudio(File file) {
@@ -763,7 +769,7 @@ public class Audio {
     /**
      * write audio data as MP3 to the file system with specified filename,
      * this will generate an mp3 file even if you give it another extension
-     * @param filename
+     * @param filename path and filename
      * @return true if success, false if an error occurred
      */
     public synchronized boolean writeMp3(String filename) {
@@ -775,7 +781,7 @@ public class Audio {
     /**
      * write audio data as MP3 to the file system to specified file,
      * this will generate an mp3 file even if you give it another extension
-     * @param file
+     * @param file destination MP3 file
      * @return true if success, false if an error occurred
      */
     public synchronized boolean writeMp3(File file) {

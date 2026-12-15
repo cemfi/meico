@@ -51,8 +51,8 @@ public class TemporalValue {
 
     /**
      * constructor, generates an instance with initial values
-     * @param value
-     * @param domain
+     * @param value initial numeric value
+     * @param domain unit in which the temporal value is expressed
      */
     private TemporalValue(double value, Domain domain) {
         setDomain(domain);
@@ -61,8 +61,8 @@ public class TemporalValue {
 
     /**
      * TemporalValue factory
-     * @param value
-     * @param domain
+     * @param value initial numeric value
+     * @param domain unit in which the temporal value is expressed
      * @return a new TemporalValue
      */
     public static TemporalValue create(double value, Domain domain) {
@@ -71,8 +71,8 @@ public class TemporalValue {
 
     /**
      * creates a new TemporalValue that is in relation to relativeTo
-     * @param relativeTo
-     * @return the relative TemporalValue to relativeTo
+     * @param relativeTo reference value used for the calculation
+     * @return relative TemporalValue to relativeTo
      */
     public static TemporalValue createInRelationTo(TemporalValue relativeTo) {
         TemporalValue temporal = new TemporalValue(relativeTo.value, Domain.Relative);
@@ -82,7 +82,7 @@ public class TemporalValue {
 
     /**
      * creates a new TemporalValue as clone of this
-     * @return the cloned TemporalValue
+     * @return cloned TemporalValue
      */
     public TemporalValue clone() {
         TemporalValue temporal = TemporalValue.create(this.value, this.domain);
@@ -101,14 +101,14 @@ public class TemporalValue {
 
     /**
      * sets value as new temporal value
-     * @param value
+     * @param value new numeric value
      */
     public void setValue(double value) {
         this.value = value;
     }
     /**
      * sets value of temporal as new temporal value
-     * @param temporal
+     * @param temporal temporal value to copy the number from
      */
     public void setValue(TemporalValue temporal) {
         setValue(temporal.getValue());
@@ -116,7 +116,7 @@ public class TemporalValue {
     }
     /**
      * tries to set value from string, if it contains domain string, domain is set as well!
-     * @param valueString
+     * @param valueString text representation of the value
      */
     public void setValue(String valueString) {
         fromString(valueString);
@@ -132,7 +132,7 @@ public class TemporalValue {
 
     /**
      * sets domain as new temporal domain, temporal value remains untouched
-     * @param domain
+     * @param domain unit in which the temporal value is expressed
      */
     public void setDomain(Domain domain) {
         if(domain == null)
@@ -142,7 +142,7 @@ public class TemporalValue {
 
     /**
      * tries to set domain from string
-     * @param domainString
+     * @param domainString text identifying the temporal unit
      */
     public void setDomain(String domainString) {
         setDomain(fromDomainString(domainString));
@@ -150,7 +150,7 @@ public class TemporalValue {
 
     /**
      * return the TempralValue to what this is in relation to
-     * @return the TemporalValue that this TemporalValue is in relation to
+     * @return TemporalValue that this TemporalValue is in relation to
      */
     public TemporalValue getRelation() {
         return relationTo;
@@ -158,7 +158,7 @@ public class TemporalValue {
 
     /**
      * sets relation to what this is relative to. relation stack cannot be pure relative, it needs somewhen an absolute value for calculation
-     * @param relation
+     * @param relation relationship to match
      */
     public void setRelation(TemporalValue relation) {
         if(!relation.hasAbsoluteRoot())
@@ -194,8 +194,8 @@ public class TemporalValue {
 
     /**
      * returns a TemporalValue object that is relative in its value to the given value.
-     * @param value
-     * @return
+     * @param value reference value in the same unit
+     * @return value relative to the reference, or null if it cannot be computed
      */
     public TemporalValue getRelativeTo(double value) {
         TemporalValue relative = create(value, Domain.Relative);
@@ -215,8 +215,8 @@ public class TemporalValue {
     }
     /**
      * returns a TemporalValue object that is relative regarding its value to temporal's value.
-     * @param temporal
-     * @return the relative TemporalValue
+     * @param temporal reference temporal value
+     * @return relative TemporalValue
      */
     public TemporalValue getRelativeTo(TemporalValue temporal) {
         if(temporal == null)
@@ -254,7 +254,7 @@ public class TemporalValue {
 
     /**
      * returns a TemporalValue object with absolute value derived from this and temporal where one is relative
-     * @param temporal
+     * @param temporal reference temporal value
      * @return absolute TemporalValue, it is this if this and temporal are both absolute
      */
     public TemporalValue getAbsoluteTo(TemporalValue temporal) {
@@ -301,8 +301,8 @@ public class TemporalValue {
 
     /**
      * set value after applying the relativValue to it
-     * @param relativValue
-     * @return the resulting value (in its domain)
+     * @param relativValue relative value to compare
+     * @return resulting value (in its domain)
      */
     public double applyRelative(double relativValue) {
         setValue(getValue() * (relativValue / 100));
@@ -310,8 +310,8 @@ public class TemporalValue {
     }
     /**
      * set value after applying the value of relativeTemporal to it
-     * @param relativeTemporal
-     * @return the resulting value (in its domain)
+     * @param relativeTemporal relative amount expressed as a temporal value
+     * @return resulting value (in its domain)
      */
     public double applyRelative(TemporalValue relativeTemporal) {
         if(!relativeTemporal.isRelative())
@@ -321,8 +321,8 @@ public class TemporalValue {
 
     /**
      * adds value to this value
-     * @param value
-     * @return the resulting value (in its domain)
+     * @param value amount to add
+     * @return resulting value (in its domain)
      */
     public double add(double value) {
         setValue(getValue() + value);
@@ -331,8 +331,8 @@ public class TemporalValue {
 
     /**
      * adds temporal's value to this value
-     * @param temporal
-     * @return the resulting value (in its domain)
+     * @param temporal temporal amount to add
+     * @return resulting value (in its domain)
      */
     public double add(TemporalValue temporal) {
         if(hasSameDomain(temporal))
@@ -342,8 +342,8 @@ public class TemporalValue {
 
     /**
      * substracts value from this value
-     * @param value
-     * @return the resulting value (in its domain)
+     * @param value amount to subtract
+     * @return resulting value (in its domain)
      */
     public double subtract(double value) {
         setValue(getValue() - value);
@@ -352,8 +352,8 @@ public class TemporalValue {
 
     /**
      * substracts temporal's value from this value
-     * @param temporal
-     * @return the resulting value (in its domain)
+     * @param temporal temporal amount to subtract
+     * @return resulting value (in its domain)
      */
     public double subtract(TemporalValue temporal) {
         if(hasSameDomain(temporal))
@@ -363,7 +363,7 @@ public class TemporalValue {
 
     /**
      * compares this value with the given value
-     * @param value
+     * @param value numeric value to compare against
      * @return true if this value is greater than the given value
      */
     public boolean isGreater(double value) {
@@ -371,7 +371,7 @@ public class TemporalValue {
     }
     /**
      * compares this value with the given value. If temporal is not in the same Domain the result is false
-     * @param temporal
+     * @param temporal temporal value to compare against
      * @return true if this value is greater than temporal's value
      */
     public boolean isGreater(TemporalValue temporal) {
@@ -381,7 +381,7 @@ public class TemporalValue {
     }
     /**
      * compares this value with the given value
-     * @param value
+     * @param value numeric value to compare against
      * @return true if this value is less than the given value
      */
     public boolean isLess(double value) {
@@ -389,7 +389,7 @@ public class TemporalValue {
     }
     /**
      * compares this value with the given value. If temporal is not in the same Domain the result is false
-     * @param temporal
+     * @param temporal temporal value to compare against
      * @return true if this value is less than temporal's value
      */
     public boolean isLess(TemporalValue temporal) {
@@ -400,8 +400,8 @@ public class TemporalValue {
 
     /**
      * returns the TemporalValue with greater value of a and b. If equal, a is returned.
-     * @param a
-     * @param b
+     * @param a first value to compare
+     * @param b second value to compare
      * @return TemporalValue that is greater
      */
     public static TemporalValue getGreater(TemporalValue a, TemporalValue b) {
@@ -411,8 +411,8 @@ public class TemporalValue {
     }
     /**
      * returns the TemporalValue a or b which is less in value. If equal, b is returned.
-     * @param a
-     * @param b
+     * @param a first value to compare
+     * @param b second value to compare
      * @return TemporalValue that is less
      */
     public static TemporalValue getLess(TemporalValue a, TemporalValue b) {
@@ -423,7 +423,7 @@ public class TemporalValue {
 
     /**
      * returns if this domain is equal to temporal's domain
-     * @param temporal
+     * @param temporal temporal value whose unit is compared
      * @return true if same domain
      */
     public boolean hasSameDomain(TemporalValue temporal) {
@@ -432,7 +432,7 @@ public class TemporalValue {
 
     /**
      * returns if this value is equal to temporsl's value
-     * @param temporal
+     * @param temporal temporal value whose number is compared
      * @return true if same value
      */
     public boolean hasSameValue(TemporalValue temporal) {
@@ -441,7 +441,7 @@ public class TemporalValue {
 
     /**
      * returns if equal, both value and domain
-     * @param temporal
+     * @param temporal temporal value to compare with this one
      * @return true if domain and value is equal
      */
     public boolean equals(TemporalValue temporal) {
@@ -490,7 +490,7 @@ public class TemporalValue {
 
     /**
      * Sets value and domain from a string with an optional unit. Without a unit, the domain is unchanged.
-     * @param valueDomain
+     * @param valueDomain unit of the value
      * @throws IllegalArgumentException if the value or unit is invalid
      */
     public void fromString(String valueDomain) {
@@ -519,7 +519,7 @@ public class TemporalValue {
 
     /**
      * return the unit string of domain
-     * @param domain
+     * @param domain unit in which the temporal value is expressed
      * @return domain as string
      */
     public static String toDomainString(Domain domain) {
@@ -528,7 +528,7 @@ public class TemporalValue {
 
     /**
      * returns the Domain regarding the unit in domainString
-     * @param domainString
+     * @param domainString text identifying the temporal unit
      * @return domain
      */
     public static Domain fromDomainString(String domainString) {
@@ -542,7 +542,7 @@ public class TemporalValue {
 
     /**
      * returns the name of domain, e.g. for displaying
-     * @param domain
+     * @param domain unit in which the temporal value is expressed
      * @return domain name
      */
     public static String toDomainName(Domain domain) {
@@ -551,7 +551,7 @@ public class TemporalValue {
 
     /**
      * returns the Domain regarding the corresponding domainName
-     * @param domainName
+     * @param domainName name of the temporal unit
      * @return domain
      */
     public static Domain fromDomainName(String domainName) {

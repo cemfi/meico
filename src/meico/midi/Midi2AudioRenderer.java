@@ -51,7 +51,7 @@ public class Midi2AudioRenderer {
     /**
      * constuctor
      *
-     * @throws MidiUnavailableException
+     * @throws MidiUnavailableException if the requested MIDI device cannot be opened
      */
     public Midi2AudioRenderer() throws MidiUnavailableException {
         this.synth = MidiSystem.getSynthesizer();
@@ -59,9 +59,9 @@ public class Midi2AudioRenderer {
 
     /**
      * load a soundbank into a synthesizer for midi playback and audio rendering from a url
-     * @param soundbankUrl
-     * @param synth
-     * @return the soundbank from the url or (if something went wrong with it) the default soundbank
+     * @param soundbankUrl URL of the soundbank
+     * @param synth synthesizer used to render MIDI
+     * @return soundbank from the url or (if something went wrong with it) the default soundbank
      */
     public static Soundbank loadSoundbank(URL soundbankUrl, Synthesizer synth) {
         if (soundbankUrl == null)
@@ -80,9 +80,9 @@ public class Midi2AudioRenderer {
     /**
      * load a soundbank into a synthesizer for midi playback and audio rendering from a file
      *
-     * @param soundbankFile
-     * @param synth
-     * @return the soundbank from the file or (if something went wrong with it) the default soundbank
+     * @param soundbankFile file containing the soundbank
+     * @param synth synthesizer used to render MIDI
+     * @return soundbank from the file or (if something went wrong with it) the default soundbank
      */
     public static Soundbank loadSoundbank(File soundbankFile, Synthesizer synth) {
         if (soundbankFile == null)
@@ -107,8 +107,9 @@ public class Midi2AudioRenderer {
     /**
      * creates an AudioInputStream based on the sequence and uses the standard soundbank for synthesis
      *
-     * @param sequence
-     * @throws MidiUnavailableException
+     * @param sequence sequence to play or process
+     * @return rendered sample stream, or null if no audio synthesizer is available
+     * @throws MidiUnavailableException if the audio synthesizer cannot be opened
      */
     public AudioInputStream renderMidi2Audio(Sequence sequence) throws MidiUnavailableException {
         return this.renderMidi2Audio(sequence, null, 44100, 16, 2);
@@ -117,10 +118,10 @@ public class Midi2AudioRenderer {
     /**
      * creates an AudioInputStream based on the sequence and uses the given soundbank for synthesis
      *
-     * @param sequence
-     * @param soundbankURL
-     * @return
-     * @throws MidiUnavailableException
+     * @param sequence sequence to play or process
+     * @param soundbankURL URL of the soundbank
+     * @return rendered sample stream, or null if no audio synthesizer is available
+     * @throws MidiUnavailableException if the audio synthesizer cannot be opened
      */
     public AudioInputStream renderMidi2Audio(Sequence sequence, URL soundbankURL) throws MidiUnavailableException {
         Soundbank soundbank = loadSoundbank(soundbankURL, this.synth);
@@ -130,10 +131,10 @@ public class Midi2AudioRenderer {
     /**
      * creates an AudioInputStream based on the sequence and uses the given soundbank for synthesis
      *
-     * @param sequence
-     * @param soundbankFile
-     * @return
-     * @throws MidiUnavailableException
+     * @param sequence sequence to play or process
+     * @param soundbankFile file containing the soundbank
+     * @return rendered sample stream, or null if no audio synthesizer is available
+     * @throws MidiUnavailableException if the audio synthesizer cannot be opened
      */
     public AudioInputStream renderMidi2Audio(Sequence sequence, File soundbankFile) throws MidiUnavailableException {
         Soundbank soundbank = loadSoundbank(soundbankFile, this.synth);
@@ -143,13 +144,13 @@ public class Midi2AudioRenderer {
     /**
      * creates an AudioInputStream based on the sequence
      *
-     * @param sequence
-     * @param soundbank
-     * @param sampleRate
-     * @param sampleSizeInBits
-     * @param channels
-     * @return
-     * @throws MidiUnavailableException
+     * @param sequence sequence to play or process
+     * @param soundbank soundbank to load
+     * @param sampleRate sample rate in hertz
+     * @param sampleSizeInBits number of bits per audio sample
+     * @param channels number of audio channels
+     * @return rendered sample stream, or null if no audio synthesizer is available
+     * @throws MidiUnavailableException if the audio synthesizer cannot be opened
      */
     public AudioInputStream renderMidi2Audio(Sequence sequence, Soundbank soundbank, float sampleRate, int sampleSizeInBits, int channels) throws MidiUnavailableException {
 //        AudioSynthesizer synth = this.findAudioSynthesizer();
@@ -186,8 +187,8 @@ public class Midi2AudioRenderer {
 
     /**
      * Find available AudioSynthesizer.
-     * @return
-     * @throws MidiUnavailableException
+     * @return an available audio synthesizer, or null if none is found
+     * @throws MidiUnavailableException if a MIDI device cannot be accessed
      */
     private AudioSynthesizer findAudioSynthesizer() throws MidiUnavailableException {
         // First check if default synthesizer is AudioSynthesizer.
@@ -210,6 +211,9 @@ public class Midi2AudioRenderer {
 
     /**
      * Send entry MIDI Sequence into Receiver using timestamps.
+     * @param seq sequence whose messages are sent
+     * @param recv receiver that gets the timed MIDI messages
+     * @return time of the last MIDI event in seconds
      */
     private double send(Sequence seq, Receiver recv) {
         float divtype = seq.getDivisionType();

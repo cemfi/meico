@@ -55,7 +55,7 @@ public class MetricalAccentuationData {
 
     /**
      * create a copy of this object
-     * @return
+     * @return a deep copy of this MetricalAccentuationData
      */
     @Override
     public MetricalAccentuationData clone() {

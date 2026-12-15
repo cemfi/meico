@@ -20,7 +20,7 @@ import java.util.Map;
 public class ArticulationMap extends GenericMap {
     /**
      * constructor, generates an empty ArticulationMap
-     * @throws Exception
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private ArticulationMap() throws Exception {
         super("articulationMap");
@@ -28,8 +28,8 @@ public class ArticulationMap extends GenericMap {
 
     /**
      * constructor, generates an instance from xml code
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private ArticulationMap(Element xml) throws Exception {
         super(xml);
@@ -37,7 +37,7 @@ public class ArticulationMap extends GenericMap {
 
     /**
      * ArticulationMap factory
-     * @return
+     * @return new ArticulationMap, or null if creation fails
      */
     public static ArticulationMap createArticulationMap() {
         ArticulationMap d;
@@ -52,8 +52,8 @@ public class ArticulationMap extends GenericMap {
 
     /**
      * ArticulationMap factory
-     * @param xml
-     * @return
+     * @param xml XML element defining the ArticulationMap
+     * @return new ArticulationMap, or null if creation fails
      */
     public static ArticulationMap createArticulationMap(Element xml) {
         ArticulationMap d;
@@ -68,7 +68,7 @@ public class ArticulationMap extends GenericMap {
 
     /**
      * set the data of this object, this parses the xml element and generates the according data structure
-     * @param xml
+     * @param xml source XML element
      */
     protected void parseData(Element xml) throws Exception {
         super.parseData(xml);
@@ -77,11 +77,11 @@ public class ArticulationMap extends GenericMap {
 
     /**
      * add an articulation element to the map
-     * @param date
+     * @param date position on the musical timeline, in ticks
      * @param articulationDefName a reference to an articulationDef
-     * @param noteid the xml:id reference to the note (should start with #), it is optional an can be set null
-     * @param id the articulations ID
-     * @return the index at which it has been inserted
+     * @param noteid xml:id reference to the note (should start with #), it is optional an can be set null
+     * @param id articulations ID
+     * @return index at which it has been inserted
      */
     public int addArticulation(double date, String articulationDefName, String noteid, String id) {
         Element e = new Element("articulation", Mpm.MPM_NAMESPACE);
@@ -103,7 +103,7 @@ public class ArticulationMap extends GenericMap {
 
     /**
      * add an articulation element to the map, despite the date all attributes can be set null so they are not added to the element
-     * @param date
+     * @param date position on the musical timeline, in ticks
      * @param absoluteDuration numeric value or null
      * @param absoluteDurationChange numeric value or null
      * @param relativeDuration numeric value or null
@@ -116,9 +116,9 @@ public class ArticulationMap extends GenericMap {
      * @param absoluteDelay numeric value or null
      * @param detuneCents numeric value or null
      * @param detuneHz numeric value or null
-     * @param noteid the xml:id reference to the note (should start with #), it is optional an can be set null
-     * @param id the articulations ID
-     * @return the index at which it has been inserted
+     * @param noteid xml:id reference to the note (should start with #), it is optional an can be set null
+     * @param id articulations ID
+     * @return index at which it has been inserted
      */
     public int addArticulation(double date, Double absoluteDuration, Double absoluteDurationChange, Double relativeDuration, Double absoluteDurationMs, Double absoluteDurationChangeMs, Double absoluteVelocityChange, Double absoluteVelocity, Double relativeVelocity, Double absoluteDelayMs, Double absoluteDelay, Double detuneCents, Double detuneHz, String noteid, String id) {
         Element e = new Element("articulation", Mpm.MPM_NAMESPACE);
@@ -160,7 +160,7 @@ public class ArticulationMap extends GenericMap {
     /**
      * add an articulation element to the articulationMap
      * @param data xml data will be ignored (use addElement() instead to add an xml representation)
-     * @return
+     * @return index of the new articulation in the map
      */
     public int addArticulation(ArticulationData data) {
         Element e = new Element("articulation", Mpm.MPM_NAMESPACE);
@@ -205,11 +205,11 @@ public class ArticulationMap extends GenericMap {
 
     /**
      * this method generates a style switch (an MPM style element) and adds it to the map
-     * @param date
+     * @param date position on the musical timeline, in ticks
      * @param styleName a reference to a styleDef
      * @param defaultArticulation a reference to an articulationDef
-     * @param id the XML ID of the style switch or null
-     * @return the index at which it has been inserted
+     * @param id XML ID of the style switch or null
+     * @return index at which it has been inserted
      */
     public int addStyleSwitch(double date, String styleName, String defaultArticulation, String id) {
         Element e = new Element("style", Mpm.MPM_NAMESPACE);
@@ -228,10 +228,10 @@ public class ArticulationMap extends GenericMap {
 
     /**
      * this method generates a style switch (an MPM style element) and adds it to the map
-     * @param date
+     * @param date position on the musical timeline, in ticks
      * @param styleName a reference to a styleDef
      * @param defaultArticulation a reference to an articulationDef
-     * @return the index at which it has been inserted
+     * @return index at which it has been inserted
      */
     public int addStyleSwitch(double date, String styleName, String defaultArticulation) {
         Element e = new Element("style", Mpm.MPM_NAMESPACE);
@@ -247,7 +247,7 @@ public class ArticulationMap extends GenericMap {
 
     /**
      * collect all data that is needed to compute the articulation at the specified date
-     * @param date
+     * @param date position on the musical timeline, in ticks
      * @return an ArrayList of all articulations at the specific date
      */
     private ArrayList<ArticulationData> getArticulationDataAt(double date) {
@@ -275,8 +275,8 @@ public class ArticulationMap extends GenericMap {
 
     /**
      * This collects all data of the articulation at the specified map position. If it is no articulation (e.g. a style switch instead) the return value is null.
-     * @param index
-     * @return
+     * @param index zero-based index
+     * @return articulation at the index, or null if the entry is not an articulation
      */
     public ArticulationData getArticulationDataOf(int index) {
         if (this.elements.isEmpty() || (index < 0))
@@ -363,7 +363,7 @@ public class ArticulationMap extends GenericMap {
 
     /**
      * get the style that applies to the articulation at the specified index
-     * @param index the index for which the style data is needed (could be a &lt;style/&gt; element itself)
+     * @param index index for which the style data is needed (could be a &lt;style/&gt; element itself)
      * @param ad style and defaultArticulation will be stored in this ArticulationData object
      */
     private void findStyle(int index, ArticulationData ad) {
@@ -391,7 +391,7 @@ public class ArticulationMap extends GenericMap {
      * On the basis of this articulationMap, edit the map (preferably an MSM score).
      * This method is meant to be applied BEFORE the other timing transformations and AFTER dynamics rendering.
      * Changes in the millisecond domain are added to the notes as attributes and need to be applied later via method renderArticulationToMap_millisecondModifiers()!
-     * @param map
+     * @param map map to read or update
      */
     public void renderArticulationToMap_noMillisecondModifiers(GenericMap map) {
         if (map == null)
@@ -486,8 +486,8 @@ public class ArticulationMap extends GenericMap {
      * On the basis of the specified articulationMap, edit the map (preferably an MSM score).
      * This method is meant to be applied BEFORE the other timing transformations and AFTER dynamics rendering.
      * Changes in the millisecond domain are added to the notes as attributes and need to be applied later!
-     * @param map
-     * @param articulationMap
+     * @param map map to read or update
+     * @param articulationMap articulation map to apply or populate
      */
     public static void renderArticulationToMap_noMillisecondModifiers(GenericMap map, ArticulationMap articulationMap) {
         if (articulationMap != null)
@@ -500,7 +500,7 @@ public class ArticulationMap extends GenericMap {
      * Also, renderArticulationToMap_noMillisecondModifiers() must have been applied to the map BEFORE this method is invoked
      * as this method expecting the attributes (articulation.absoluteDelayMs, articulation.absoluteDurationMs, articulation.absoluteDurationChangeMs)
      * that have been generated there.
-     * @param map
+     * @param map map to read or update
      */
     public void renderArticulationToMap_millisecondModifiers(GenericMap map) {
         if (map == null)
@@ -576,8 +576,8 @@ public class ArticulationMap extends GenericMap {
      * Also, renderArticulationToMap_noMillisecondModifiers() must have been applied to the map BEFORE this method is invoked
      * as this method expecting the attributes (articulation.absoluteDelayMs, articulation.absoluteDurationMs, articulation.absoluteDurationChangeMs)
      * that have been generated there.
-     * @param map
-     * @param articulationMap
+     * @param map map to read or update
+     * @param articulationMap articulation map to apply or populate
      */
     public static void renderArticulationToMap_millisecondModifiers(GenericMap map, ArticulationMap articulationMap) {
         if (articulationMap != null)
@@ -586,8 +586,8 @@ public class ArticulationMap extends GenericMap {
 
     /**
      * returns all articulations that are applied to noteid
-     * @param noteid the MSM note's reference (without "#")
-     * @return
+     * @param noteid MSM note's reference (without "#")
+     * @return articulations that refer to the given note ID
      */
     public  ArrayList<Element> getArticulationsByNoteId(String noteid) {
         ArrayList<Element> articulations = new ArrayList<>();
@@ -603,7 +603,7 @@ public class ArticulationMap extends GenericMap {
     /**
      * copies and adds for all notes in addedNotes the articulations of the original note to the new notes
      * @param addedNotes Map from original note id to a list of new note ids
-     * @param articulationMap
+     * @param articulationMap articulation map to apply or populate
      */
     public static void copyArticulations(Map<String, ArrayList<String>> addedNotes, ArticulationMap articulationMap) {
         if (addedNotes == null || articulationMap == null)

@@ -78,8 +78,8 @@ public class Mei2MusicXmlConverter {
     /**
      * start the conversion process
      *
-     * @param mei the Mei object to be converted
-     * @return
+     * @param mei Mei object to be converted
+     * @return converted MusicXML scores
      */
     public List<MusicXml> convert(Mei mei) {
         try {
@@ -150,7 +150,7 @@ public class Mei2MusicXmlConverter {
 
     /**
      * Apply convert method by flag (convert in Header or in Music).
-     * @param e
+     * @param e XML element to process
      * @param convertInHeader true: use convertHead, false: use convertMusic
      */
     private void convert(Element e, boolean convertInHeader){
@@ -789,7 +789,7 @@ public class Mei2MusicXmlConverter {
     /**
      * recursively traverse the mei tree (depth first) starting at the root element and return the list of Msm instances; root indicates the root of the subtree,
      * the resulting Msm objects are stored in this.movements
-     * @param root the root of the subtree to be processed
+     * @param root root of the subtree to be processed
      */
     private void convertMusic(Element root) {
         Elements es = root.getChildElements();                                  // all child elements of root
@@ -1266,7 +1266,7 @@ public class Mei2MusicXmlConverter {
     /**
      * Process Pers Name Element. In header most of the time it is a part of creator and credit information combined.
      * Exceptions may apply.
-     * @param persName
+     * @param persName MEI personal-name element
      */
     private void processPersName(Element persName) {
         Attribute role = persName.getAttribute("role");
@@ -1466,8 +1466,8 @@ public class Mei2MusicXmlConverter {
     /**
      * Process a mei app element (critical apparatus),
      * in this run the method also processes lem and rdg elements (the two kinds of child elements of app)
-     * @param app
-     * @param processInHeader
+     * @param app MEI apparatus element
+     * @param processInHeader whether to process the element in the header context
      */
     private void processApp(Element app, boolean processInHeader) {
         Element takeThisReading = Helper.getFirstChildElement(app, "lem");  // get the first (and hopefully only) lem element, this is the desired reading
@@ -1495,7 +1495,7 @@ public class Mei2MusicXmlConverter {
 
     /**
      * Process address line and add to source builder.
-     * @param addrLine
+     * @param addrLine address line to process
      */
     private void processAddrLine(Element addrLine){
         String val = addrLine.getValue();
@@ -1508,7 +1508,8 @@ public class Mei2MusicXmlConverter {
      * it has to choose one the alternative subtrees to process further,
      * in here we can find the elements abbr, choice, corr, expan, orig, reg, sic, subst, unclear,
      * TODO: this implementation does not take the cert attribute (certainty rating) into account
-     * @param choice
+     * @param choice MEI choice element
+     * @param processInHeader whether to process the element in the header context
      */
     private void processChoice(Element choice, boolean processInHeader) {
         String[] prefOrder = {"corr", "reg", "expan", "subst", "choice", "orig", "unclear", "sic", "abbr"};   // define the order of preference of elements to choose in this environment
@@ -1536,7 +1537,7 @@ public class Mei2MusicXmlConverter {
 
     /**
      * Add publisher to sourceBuilder.
-     * @param publisher
+     * @param publisher MEI publisher element
      */
     public void processPublisher(Element publisher) {
         String val = publisher.getValue();
@@ -1565,7 +1566,7 @@ public class Mei2MusicXmlConverter {
     /**
      * Process work instances. Each work is part of a worklist.
      * Set this work as new header to be processed further recursively.
-     * @param work
+     * @param work MEI work element
      */
     private void processWork(Element work) {
         this.checkAndSetOriginalHeader();
@@ -1580,8 +1581,8 @@ public class Mei2MusicXmlConverter {
     /**
      * Clone any ScorePartwise Object.
      * ScoreTimewise is not supported as by proxymusic 3.0.1.
-     * @param score
-     * @return
+     * @param score score to process
+     * @return a deep copy of this Mei2MusicXmlConverter
      */
     private ScorePartwise clone(ScorePartwise score)  {
         try {
@@ -1669,7 +1670,7 @@ public class Mei2MusicXmlConverter {
     /**
      * Map element to miscellaneous field, if Element is important but has not a clear mapping in MusicXML.
      * Warning: ManifestationList might appear after Worklist and should be applied to all Header in Worklist (See: updateHeaderMisc()).
-     * @param e
+     * @param e XML element to process
      * @param readValue true: use getValue Method to get Element string; false: copy entire XML tree down of e
      */
     private void processMisc(Element e, boolean readValue){
@@ -1692,8 +1693,8 @@ public class Mei2MusicXmlConverter {
     /**
      * Map element to miscellaneous field, if Element is important but has not a clear mapping in MusicXML.
      * Fieldname and value can be set arbitrarily.
-     * @param fieldName
-     * @param val
+     * @param fieldName name of the metadata field
+     * @param val value to store for the metadata field
      */
     private void processMisc(String fieldName, String val){
         if(fieldName == null || val == null){return;}
@@ -1710,7 +1711,7 @@ public class Mei2MusicXmlConverter {
 
     /**
      * Update the miscellaneous field for all headers.
-     * @param e
+     * @param e XML element to process
      * @param readValue true: use getValue Method to get Element string; false: copy entire XML tree down of e
      */
     public void updateHeaderMisc(Element e, boolean readValue){
@@ -1725,8 +1726,8 @@ public class Mei2MusicXmlConverter {
 
     /**
      * Update the miscelleanous field for all headers with arbitrary fieldName and values.
-     * @param fieldName
-     * @param val
+     * @param fieldName name of the metadata field
+     * @param val value to store for the metadata field
      */
     public void updateHeaderMisc(String fieldName, String val){
         this.checkAndSetOriginalHeader();
@@ -1788,7 +1789,7 @@ public class Mei2MusicXmlConverter {
     /**
      * If the mDiv has a "n" attribute, write it ot the movement number in the corresponding header.
      * mdivs children will be considered to be separate scores.
-     * @param mdiv
+     * @param mdiv MEI movement division
      */
     private void processMdiv(Element mdiv) {
         String movementN = mdiv.getAttributeValue("n");
@@ -1799,7 +1800,7 @@ public class Mei2MusicXmlConverter {
 
     /**
      * For now find potential worktitle or composer
-     * @param pgHead
+     * @param pgHead MEI page header
      */
     private void processPgHead(Element pgHead) {
         Nodes title = pgHead.query("//mei:rend[@type='title']", this.xPathContext);
@@ -1881,7 +1882,7 @@ public class Mei2MusicXmlConverter {
      * Read Information from `staffDef`.
      * Is used to create //part-list (including //part-groups and //score-parts).
      * Saves partListIds to retrieve //score-parts from score.partList later.
-     * @param staffDef
+     * @param staffDef MEI staff definition
      */
     private void processStaffDef(Element staffDef) {
         ScorePart scorePart = new ScorePart();
@@ -1912,7 +1913,7 @@ public class Mei2MusicXmlConverter {
 
     /**
      * DEclare currentPartTW and add it to the currentMeasure
-     * @param staff
+     * @param staff MEI staff element
      */
     public void processStaffTW(Element staff){
         String staffN = staff.getAttributeValue("n");
@@ -1985,7 +1986,7 @@ public class Mei2MusicXmlConverter {
 
     /**
      * Write a new measure to the current score-timewise.
-     * @param measure
+     * @param measure measure element to process
      */
     private void createMeasureListTW(Element measure){
         ScoreTimewise.Measure m =  new ScoreTimewise.Measure();
@@ -2007,7 +2008,7 @@ public class Mei2MusicXmlConverter {
     /**
      *  Write a new measure to the current score-partwise.
      *  Preprocess tielist and barline repetitions and store for later use.
-     * @param measure
+     * @param measure measure element to process
      */
     private void processMeasurePW(Element measure){
         ScorePartwise.Part.Measure m =  new ScorePartwise.Part.Measure();
@@ -2048,7 +2049,7 @@ public class Mei2MusicXmlConverter {
      * This element is closely linked to the determination of `//voice` in `//part`. The transition to a set of `//note` with a new voice value is marked by a `//measure/backup` element.
      * That uses the accumulated durations of the previous `~/note` elements to determine its `//duration`. For this the convertMusic() recursion continues in this method.
      *
-     * @param layer
+     * @param layer MEI layer element
      */
     private void processLayer(Element layer){
         String voice = layer.getAttributeValue("n");
@@ -2085,7 +2086,7 @@ public class Mei2MusicXmlConverter {
      * A `keySig` always corresponds as a `~/measure/attributes/key` just before the first `~/measure/note`.
      * This puts the key at the beginning of a measure (left to the left bar line or beginning of first measure).
      * Occurrences in `staffDef` or as a descendant of `layer` are processed the same.
-     * @param keySig
+     * @param keySig key signature element
      */
     private void processKeySig(Element keySig){
         String keySigVal = keySig.getAttributeValue("sig");
@@ -2109,7 +2110,7 @@ public class Mei2MusicXmlConverter {
      * May include shape, line dis and dis.place to determine the actual clef. No defaults.
      * The clef is written to an attribue element which is placed at beginning of part or measure.
      * Clef will be placed at position of occurrence.
-     * @param clefElement
+     * @param clefElement MEI clef element
      */
     private void processClef(Element clefElement) {
         Clef clef = new Clef();
@@ -2162,7 +2163,7 @@ public class Mei2MusicXmlConverter {
      * Has first priority to be mapped. `@count` and `@unit` do not have to be present.
      * The attribute is directly mapped to `//time//symbol`.
      *
-     * @param meterSig
+     * @param meterSig MEI meter signature
      */
     private void processMeterSig(Element meterSig){
         Time time = new Time();
@@ -2201,7 +2202,7 @@ public class Mei2MusicXmlConverter {
      * Add Object to current part or current measure depending on the current processed score (timewise or partwise).
      * Is useful, if there are attribute changes in the middle of the measure.
      * Accepts Note.class, Backup.class, Forward.class, Direction.class, Attributes.class, Harmony.class, FiguredBass.class, Print.class, Sound.class, Barline.class, Grouping.class, Link.class, Bookmark.class.
-     * @param o
+     * @param o MusicXML object to add
      */
     private void addObjectToMeasureOrPart(Object o){
         Class<?>[] allowedClasses = new Class<?>[]{ Note.class, Backup.class, Forward.class, Direction.class, Attributes.class, Harmony.class, FiguredBass.class, Print.class, Sound.class, Barline.class, Grouping.class, Link.class, Bookmark.class};
@@ -2219,7 +2220,7 @@ public class Mei2MusicXmlConverter {
 
     /**
      * Find if previous definition is different from current one, set new this.currentDefinition anf this.diffDef.
-     * @param e
+     * @param e XML element to process
      * @return true: previous definition is different; false: previous definition is the same
      */
     private boolean isPrevAttributeDifferent(Element e){
@@ -2342,7 +2343,7 @@ public class Mei2MusicXmlConverter {
 
     /**
      * Process note Element and add it to the given part or measure, depending on partwise or timewise score.
-     * @param note
+     * @param note note to process
      */
     private void processNote(Element note){
         this.currentNote = this.createNote(note);
@@ -2358,7 +2359,7 @@ public class Mei2MusicXmlConverter {
     /**
      * Map the value of accid element to accidental and alteration.
      * If accid.ges attribute is present, neglect the accidental.
-     * @param accid
+     * @param accid accidental
      */
     private void processAccid(Element accid){
         String accidVal = accid.getAttributeValue("accid");
@@ -2379,7 +2380,7 @@ public class Mei2MusicXmlConverter {
      * The value of a `dot` element corresponds to the number of `~/note/dot` elements,
      * i.e. a value of "2" in `dot` results in two separate `~/dot` elements within a `~/note` in MusicXML.
      * May occur as a child of `note` and `rest`.
-     * @param dot
+     * @param dot MEI dot element
      */
     private void processDot(Element dot){
         String dotVal = dot.getValue();
@@ -2399,7 +2400,7 @@ public class Mei2MusicXmlConverter {
     }
 
     /**
-     * @param stem
+     * @param stem MEI stem element
      */
     private void processStem(Element stem){
         String stemVal = stem.getAttributeValue("dir");
@@ -2413,8 +2414,8 @@ public class Mei2MusicXmlConverter {
     /**
      * Accumulated durations of given notes.
      * Can be used to determine durations for //forward or //backup Elements
-     * @param oList
-     * @return
+     * @param oList ordered ornament notes
+     * @return running totals of the input durations
      */
     private BigDecimal accumulate(List<Object> oList){
         BigDecimal accumulatedDurs = BigDecimal.ZERO;
@@ -2429,7 +2430,7 @@ public class Mei2MusicXmlConverter {
     /**
      * Returns map that has a "num" and a "element" key.
      * num: Index + 1 in the sequence of similar children of its parent.
-     * @param e
+     * @param e XML element to process
      * @return i
      */
     private Map<String, Object> findElementInParent(Element e){
@@ -2450,8 +2451,8 @@ public class Mei2MusicXmlConverter {
     /**
      * Map `scoreDef[@music.name]` maps to `//defaults/music-font`
      * Map `scoreDef[@text.name]` maps to `//defaults/muisc-font`
-     * @param fontname
-     * @param targetElement
+     * @param fontname name of the music font
+     * @param targetElement XML element to update
      */
     private void addEmptyFontDefaults(String fontname, String targetElement){
         if(fontname == null || fontname.isEmpty()) return;
@@ -2466,7 +2467,7 @@ public class Mei2MusicXmlConverter {
     /**
      * Maps `scoreDef[@lyric.name]` maps to `//defaults/lyric-font`.
      * Has own method, sice it does not use Emptyfont.class to set value.
-     * @param fontname
+     * @param fontname name of the music font
      */
     private void addLyricFontDefaults(String fontname){
         if(fontname == null || fontname.isEmpty()) return;
@@ -2479,9 +2480,9 @@ public class Mei2MusicXmlConverter {
 
     /**
      * Process layout information to be set //defaults: /page-layout, /system-layout, /staff-layout.
-     * @param value
-     * @param targetElement
-     * @param layoutPrefix
+     * @param value text of the MusicXML layout setting
+     * @param targetElement name of the MusicXML layout setting
+     * @param layoutPrefix prefix to use for the layout data
      */
     private void addLayoutDefault(String value, String targetElement, String layoutPrefix){
         ArrayList<String> acceptedPrefix = new ArrayList<>(Arrays.asList("page", "system", "staff"));
@@ -2568,7 +2569,7 @@ public class Mei2MusicXmlConverter {
     /**
      * Process layout information, if found.
      * Attributes that may contribute to staff information, are processed in findCorrespondingDefintion().
-     * @param scoreDef
+     * @param scoreDef MEI score definition
      */
     private void processScoreDef(Element scoreDef) {
         String textName = scoreDef.getAttributeValue("text.name"); // /defaults/word-font
@@ -2688,7 +2689,7 @@ public class Mei2MusicXmlConverter {
     /**
      * Keep track of the current parts.
      *
-     * @param section
+     * @param section MEI section element
      */
     private void processSectionPW (Element section){
         if(Helper.getFirstChildElement("measure", section) == null) return; // no measures = no musical information to be processed, and can't be mapped to part-list
@@ -2712,7 +2713,7 @@ public class Mei2MusicXmlConverter {
     /**
      * Find ScorePart by ID.
      *
-     * @param id
+     * @param id XML ID of the element
      * @return if there is no PartList , return null;
      */
     private ScorePart findScorePartById(String id){
@@ -2737,8 +2738,8 @@ public class Mei2MusicXmlConverter {
     /**
      * Find ScorePart by N-Attribute (or any number, if known).
      * ID of ScorePart is a combination of "s" + n ("s1", "s2", etc.).
-     * @param n
-     * @return
+     * @param n MEI numbering value to match
+     * @return MusicXML score part for the MEI number, or null if not found
      */
     private ScorePart findScorePartByN(String n){
         PartList pList = null;
@@ -2762,7 +2763,7 @@ public class Mei2MusicXmlConverter {
 
     /**
      * For each measure, go through all parts and process following staffs, layers, etc.
-     * @param measure
+     * @param measure measure element to process
      */
     private void processMeasureTW(Element measure){
 
@@ -2791,7 +2792,7 @@ public class Mei2MusicXmlConverter {
 
     /**
      * Create repetitions form measure attribute right and left (can be extended for any process which
-     * @param measure
+     * @param measure measure element to process
      */
     private void createRepeatFromMeasure(Element measure){
         // right and left can occur both with values "rpstart", "rpend", "rptBoth"
@@ -2844,8 +2845,9 @@ public class Mei2MusicXmlConverter {
     }
     /**
      * Find the index number of the current mdiv.
-     * @param mdiv
+     * @param mdiv MEI movement division
      * @return any i, if way
+     * @throws Exception declared but not thrown when looking up the index
      */
     private int getInnerMdivIdx(Element mdiv) throws Exception {
         return this.mei.getAllMdivs().indexOf(mdiv);
@@ -2891,8 +2893,8 @@ public class Mei2MusicXmlConverter {
 
     /**
      * Clean all unnecessary white space.
-     * @param s
-     * @return
+     * @param s string to sanitize
+     * @return sanitized string
      */
     private String sanitize(String s){
         s = s.trim();
@@ -2903,7 +2905,7 @@ public class Mei2MusicXmlConverter {
 
     /**
      * create Attributes from this.currentDefinition
-     * @return
+     * @return attributes for the current definition, or null if none are needed
      */
     private Attributes createAttributesFromCurrentDefinition(){
         if(this.currentDefinition == null) return null;
@@ -2922,7 +2924,7 @@ public class Mei2MusicXmlConverter {
 
     /**
      * create Attributes from this.defDiff
-     * @return
+     * @return changed MusicXML attributes, or null if there are no changes
      */
     private Attributes createAttributesFromDiffDefinition(){
         if(this.defDiff == null) return null;
@@ -2941,8 +2943,8 @@ public class Mei2MusicXmlConverter {
     /**
      * Map element contents to Attributes Element.
      * Currently used to extract information from staffDef (such as clef, meter and key).
-     * @param e
-     * @return
+     * @param e XML element to process
+     * @return MusicXML attributes derived from the MEI element
      */
     public Attributes createAttributesFromElement(Element e){
         String clefLine = e.getLocalName().equals("clef") ? e.getAttributeValue("line") : e.getAttributeValue("clef.line");
@@ -2959,15 +2961,15 @@ public class Mei2MusicXmlConverter {
 
     /**
      * Create a new //attributes element to be inserted into the current measure.
-     * @param clefLine
-     * @param clefShape
-     * @param dis
-     * @param disPlace
-     * @param meterSym
-     * @param meterCount
-     * @param meterUnit
-     * @param keySig
-     * @return
+     * @param clefLine staff line of the clef
+     * @param clefShape shape of the clef
+     * @param dis octave displacement
+     * @param disPlace direction of the octave displacement
+     * @param meterSym symbolic form of the meter
+     * @param meterCount number of beats in a measure
+     * @param meterUnit denominator of the meter
+     * @param keySig key signature element
+     * @return generated MusicXML attributes, or null if none are set
      */
     private Attributes createAttributes(String clefLine, String clefShape, String dis, String disPlace, String meterSym, String meterCount, String meterUnit, String keySig) {
         Attributes attributes = new Attributes();
@@ -3056,7 +3058,8 @@ public class Mei2MusicXmlConverter {
     /**
      * Process Element which has attributes which can be mapped to //note,
      * such as 'note', 'rest', 'mRest', 'space', 'mSpace'
-     * @param e
+     * @param e XML element to process
+     * @return converted MusicXML note, or null if the input cannot be converted
      */
     private Note createNote(Element e){
         Note n = new Note();
@@ -3196,8 +3199,8 @@ public class Mei2MusicXmlConverter {
     /**
      * Tuplets can be a parent element of the note or an attribute of the note.
      * Process num and numbase if the parent is present. Otherwise, map the tuplet attribute to their respective note.
-     * @param note
-     * @param e
+     * @param note note to process
+     * @param e XML element to process
      */
     private void processTuplet(Note note, Element e){
         Element parentTuplet = Helper.getClosestParent("tuplet", e);
@@ -3242,7 +3245,7 @@ public class Mei2MusicXmlConverter {
     /**
      * Add Timemodification and corresponding Notations to a note.
      * Will be used while processing tuplets
-     * @param note
+     * @param note note to process
      * @param num actual-notes
      * @param numbase normal-notes
      * @param isFirst is first element of tuplet
@@ -3275,8 +3278,8 @@ public class Mei2MusicXmlConverter {
      * Process ties for a note element.
      * Always prefer the latest tie declaration (even if it occurs after the actual note).
      * If start and stop attributes are not set yet, use note[@tie].
-     * @param note
-     * @param noteElement
+     * @param note note to process
+     * @param noteElement XML element for the note
      */
     private void processTies(Note note, Element noteElement){
         LinkedList<Element> combinedList = new LinkedList<>(); // combine list to find out whether there are also ties in the previous measure that apply to the current measure (might happen with measure boundaries)
@@ -3426,7 +3429,7 @@ public class Mei2MusicXmlConverter {
      * Find corresponding definition to given Element (probably a note, rest, etc... something that is held within a layer).
      * Follow all possible nodes up to the root,
      * Check regularly if all attributes are set, to get sure that all closest attributes can be applied and stop the function.
-     * @param e
+     * @param e XML element to process
      * @return dType
      */
     private DefinitionType findCorrespondingDefinition(Element e){
@@ -3552,7 +3555,7 @@ public class Mei2MusicXmlConverter {
      * StaffDef is identified through n Attribute of staff.
      * StaffDefs are expected in staffGrp.
      * @param staffN n Attribute of staff
-     * @param scoreDef
+     * @param scoreDef MEI score definition
      * @return staffDef
      */
     private Element findStaffDefInScoreDef(String staffN, Element scoreDef){
@@ -3573,7 +3576,7 @@ public class Mei2MusicXmlConverter {
 
     /**
      * Find all staffDefs recursively to make flat List of staffDefs in nested staffGrp.
-     * @param staffGrp
+     * @param staffGrp MEI staff group
      * @return staffDefs
      */
     private List<Element> getStaffDefsInStaffGrp(Element staffGrp){
@@ -3591,8 +3594,8 @@ public class Mei2MusicXmlConverter {
 
     /**
      * Fill DefinitionType with scoreDef, staffDef or layerDef information (layerDef info has priority)
-     * @param dType
-     * @param targetElement
+     * @param dType distribution type
+     * @param targetElement XML element to update
      */
     private void setStaffDefOrLayerDefToDtype(DefinitionType dType, Element targetElement) {
         Element staffDef = targetElement;
@@ -3626,8 +3629,8 @@ public class Mei2MusicXmlConverter {
      * Find duration
      * For mRest: based on unit and count
      * For all other: based on @dur and @dots
-     * @param e
-     * @return
+     * @param e XML element to process
+     * @return duration in MusicXML divisions
      */
     private BigDecimal getDuration(Element e){
         if(e.getLocalName().equals("mRest")){
@@ -3685,9 +3688,9 @@ public class Mei2MusicXmlConverter {
     /**
      * Compute the duration of a whole measure (in MusicXML) from given meterCount and meterUnit.
      * Is mainly used for defining mRest duration.
-     * @param meterCount
-     * @param meterUnit
-     * @return
+     * @param meterCount number of beats in a measure
+     * @param meterUnit denominator of the meter
+     * @return measure duration in MusicXML divisions, or zero without a meter
      */
     public BigDecimal computeMeasureDuration(String meterCount, String meterUnit){
         if(meterUnit != null && !meterUnit.isEmpty() && meterCount != null && !meterCount.isEmpty()){
@@ -3726,7 +3729,7 @@ public class Mei2MusicXmlConverter {
 
         /**
          * Compute ratio duration from numbase.default aund num.default
-         * @return
+         * @return ratio expressed as an integer string, or null if unavailable
          */
         public String getNumRatio(){
             if(this.numDefault != null && !this.numDefault.isEmpty() && this.numBaseDefault != null && !this.numBaseDefault.isEmpty()){
@@ -3906,7 +3909,7 @@ public class Mei2MusicXmlConverter {
          * Set all attributes from a given element.
          * May be scoreDef or children of scoreDef such as clef, meterSig and keySig
          * Each attribute can only be set once.
-         * @param e
+         * @param e XML element to process
          */
         public void setAttributes(Element e){
             this.setClefLine(e.getAttributeValue("line")); // will apply for clef Element
@@ -3937,8 +3940,8 @@ public class Mei2MusicXmlConverter {
 
         /**
          * Set Attributes for give element, but allow overwriting values.
-         * @param e
-         * @param overwrite
+         * @param e XML element to process
+         * @param overwrite whether to replace existing values
          */
         public void setAttributes(Element e, boolean overwrite){
             this.overwrite = overwrite;
@@ -3947,7 +3950,7 @@ public class Mei2MusicXmlConverter {
 
         /**
          * Check if all fields have some kind of value in them (not null)
-         * @return
+         * @return true if all required definition fields are set
          */
         public boolean isFull() {
             boolean b = false;
@@ -3982,8 +3985,8 @@ public class Mei2MusicXmlConverter {
 
         /**
          * Compare if each String field has the same conentent.
-         * @param o
-         * @return
+         * @param o object to compare with this one
+         * @return true if the compared definition fields are equal
          */
         @Override
         public boolean equals(Object o) {
@@ -4103,8 +4106,8 @@ public class Mei2MusicXmlConverter {
         /**
          * Check if B is fully contained in A.
          * True if elements of B are equal to Elements of A, or null.
-         * @param ofThis
-         * @return
+         * @param ofThis XML element to inspect
+         * @return true if the other definition is a subset of this one
          */
         public boolean hasSubset(DefinitionType ofThis) {
             if (ofThis == null) return false;
@@ -4134,11 +4137,11 @@ public class Mei2MusicXmlConverter {
 
         /**
          * Helper to apply functions and variables to reflections.
-         * @param thisField
-         * @param otherField
-         * @param currentStatus
-         * @param setter
-         * @return
+         * @param thisField field in this object
+         * @param otherField field in the other object
+         * @param currentStatus whether the fields compared so far match
+         * @param setter function that receives the computed value
+         * @return comparison status after checking the field
          */
         private boolean checkAndSetDifference(Object thisField, String otherField, boolean currentStatus, Consumer<String> setter) {
 //            if(currentStatus) {
@@ -4170,8 +4173,8 @@ public class Mei2MusicXmlConverter {
 
         /**
          * Check if dType is contained by this. If yes, then return diff, else return null.
-         * @param dType
-         * @return
+         * @param dType distribution type
+         * @return fields that differ on the right, or null if unavailable
          */
         public DefinitionType getDiffRight(DefinitionType dType){
             boolean b = this.hasSubset(dType);

@@ -30,7 +30,7 @@ public abstract class AbstractDef extends AbstractXmlSubtree {
 
     /**
      * get the name of the rubatoDef
-     * @return
+     * @return name used to refer to the definition
      */
     public String getName() {
         return this.name.getValue();
@@ -38,7 +38,7 @@ public abstract class AbstractDef extends AbstractXmlSubtree {
 
     /**
      * set the name of the rubatoDef
-     * @param name
+     * @param name name of the entry
      */
     protected void setName(String name) {
         this.name.setValue(name);
@@ -80,8 +80,8 @@ public abstract class AbstractDef extends AbstractXmlSubtree {
 
     /**
      * Compare the provided Def with this one. This implementation excludes XML IDs from the comparison!
-     * @param obj
-     * @return
+     * @param obj object to compare with this one
+     * @return true if both definitions are equal apart from their XML IDs
      */
     @Override
     public boolean equals(Object obj) {

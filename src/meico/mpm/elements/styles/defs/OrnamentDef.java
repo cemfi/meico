@@ -20,8 +20,8 @@ public class OrnamentDef extends AbstractDef {
 
     /**
      * constructor, creates an empty/initial OrnamentDef
-     * @param name
-     * @throws Exception
+     * @param name name of the entry
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private OrnamentDef(String name) throws Exception {
         Element e = new Element("ornamentDef", Mpm.MPM_NAMESPACE);
@@ -31,8 +31,8 @@ public class OrnamentDef extends AbstractDef {
 
     /**
      * contructor to create a OrnamentDef instance from xml
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private OrnamentDef(Element xml) throws Exception {
         this.parseData(xml);
@@ -40,8 +40,8 @@ public class OrnamentDef extends AbstractDef {
 
     /**
      * OrnamentDef factory
-     * @param name
-     * @return
+     * @param name name of the entry
+     * @return new OrnamentDef, or null if creation fails
      */
     public static OrnamentDef createOrnamentDef(String name) {
         OrnamentDef ornamentDef;
@@ -56,8 +56,8 @@ public class OrnamentDef extends AbstractDef {
 
     /**
      * OrnamentDef factory
-     * @param xml
-     * @return
+     * @param xml XML element defining the OrnamentDef
+     * @return new OrnamentDef, or null if creation fails
      */
     public static OrnamentDef createOrnamentDef(Element xml) {
         OrnamentDef ornamentDef;
@@ -72,7 +72,7 @@ public class OrnamentDef extends AbstractDef {
 
     /**
      * set the data of this object, this parses the xml element and generates the according data structure
-     * @param xml
+     * @param xml source XML element
      */
     protected void parseData(Element xml) throws Exception {
         super.parseData(xml);
@@ -100,7 +100,7 @@ public class OrnamentDef extends AbstractDef {
 
     /**
      * create a deep copy of this
-     * @return
+     * @return a deep copy of this OrnamentDef
      */
     @Override
     public OrnamentDef clone() {
@@ -110,7 +110,7 @@ public class OrnamentDef extends AbstractDef {
 
     /**
      * access the temporalSpread transformer
-     * @return
+     * @return timing spread of the ornament notes
      */
     public TemporalSpread getTemporalSpread() {
         return temporalSpread;
@@ -135,21 +135,21 @@ public class OrnamentDef extends AbstractDef {
 
     /**
      * set the temporalSpread transformer
-     * @param frameStart
+     * @param frameStart position where the frame starts
      * @param frameLength must be greater or equal to 0.0
-     * @param frameDomain
-     * @param intensity
-     * @param noteOffShift
+     * @param frameDomain unit of the frame length
+     * @param intensity strength of the timing or accent change
+     * @param noteOffShift shift applied to the note end
      */
     public void setTemporalSpread(double frameStart, double frameLength, TemporalValue.Domain frameDomain, double intensity, TemporalSpread.NoteOffShift noteOffShift) {
        setTemporalSpread(TemporalValue.create(frameStart, frameDomain), TemporalValue.create(frameLength, frameDomain), intensity, noteOffShift, false);
     }
     /**
      * Sets the ornament's temporal spread and alignment.
-     * @param frameStart the ornament frame start
-     * @param frameLength the ornament frame length
-     * @param frameDomain the time domain for frame start and length
-     * @param intensity the ornament intensity
+     * @param frameStart ornament frame start
+     * @param frameLength ornament frame length
+     * @param frameDomain time domain for frame start and length
+     * @param intensity ornament intensity
      * @param noteOffShift how note-off times shift during expansion
      * @param atEnd whether the temporal spread aligns to the frame end
      */
@@ -158,9 +158,9 @@ public class OrnamentDef extends AbstractDef {
     }
     /**
      * Sets the ornament's temporal spread and alignment.
-     * @param frameStart the ornament frame start
-     * @param frameLength the ornament frame length
-     * @param intensity the ornament intensity
+     * @param frameStart ornament frame start
+     * @param frameLength ornament frame length
+     * @param intensity ornament intensity
      * @param noteOffShift how note-off times shift during expansion
      */
     public void setTemporalSpread(TemporalValue frameStart, TemporalValue frameLength, double intensity, TemporalSpread.NoteOffShift noteOffShift) {
@@ -168,9 +168,9 @@ public class OrnamentDef extends AbstractDef {
     }
     /**
      * Sets the ornament's temporal spread and alignment.
-     * @param frameStart the ornament frame start
-     * @param frameLength the ornament frame length
-     * @param intensity the ornament intensity
+     * @param frameStart ornament frame start
+     * @param frameLength ornament frame length
+     * @param intensity ornament intensity
      * @param noteOffShift how note-off times shift during expansion
      * @param atEnd whether the temporal spread aligns to the frame end
      */
@@ -186,7 +186,7 @@ public class OrnamentDef extends AbstractDef {
 
     /**
      * access the dynamicsGradient transformer
-     * @return
+     * @return dynamics gradient of the ornament
      */
     public DynamicsGradient getDynamicsGradient() {
         return dynamicsGradient;
@@ -211,8 +211,8 @@ public class OrnamentDef extends AbstractDef {
 
     /**
      * set the dynamicsGradient transformer
-     * @param transitionFrom
-     * @param transitionTo
+     * @param transitionFrom value at the start of the transition
+     * @param transitionTo value at the end of the transition
      */
     public void setDynamicsGradient(double transitionFrom, double transitionTo) {
         DynamicsGradient dynamicsGradient = new DynamicsGradient();
@@ -223,8 +223,8 @@ public class OrnamentDef extends AbstractDef {
 
     /**
      * generate a default ornament definition for the given name string
-     * @param name
-     * @return
+     * @param name name of the entry
+     * @return new OrnamentDef, or null if creation fails
      */
     public static OrnamentDef createDefaultOrnamentDef(String name) {
         OrnamentDef def = OrnamentDef.createOrnamentDef(name);
@@ -309,7 +309,7 @@ public class OrnamentDef extends AbstractDef {
 
         /**
          * constructor
-         * @param xml
+         * @param xml source XML element
          */
         public TemporalSpread(Element xml) {
             this.xml = xml;
@@ -390,14 +390,14 @@ public class OrnamentDef extends AbstractDef {
 
         /**
          * Sets the time domain used for the ornament frame length.
-         * @param domain the time domain to apply
+         * @param domain time domain to apply
          */
         public void setFrameLengthDomain(TemporalValue.Domain domain) {
             this.frameLength.setDomain(domain);
         }
         /**
          * get the frame length
-         * @return
+         * @return numeric length of the ornament frame
          */
         public double getFrameLength() {
             return this.frameLength.getValue();
@@ -411,7 +411,7 @@ public class OrnamentDef extends AbstractDef {
          * apply the temporal spread to the chord/note sequence;
          * the notes get new attributes ornament.date.offset or ornament.date.offset.milliseconds,
          * and ornament.duration.offset or ornament.duration.milliseconds
-         * @param chordSequence the sequence of the chords/notes in which the temporal spread is applied
+         * @param chordSequence sequence of the chords/notes in which the temporal spread is applied
          */
         public void apply(ArrayList<ArrayList<Element>> chordSequence) {
             apply(chordSequence, null, null, null);
@@ -421,7 +421,7 @@ public class OrnamentDef extends AbstractDef {
          * apply the temporal spread with optional effective frameStart/frameLength overrides (in ticks).
          * These overrides are used when multiple ornaments share the same principal note
          * and their frameLengths need proportional distribution.
-         * @param chordSequence the sequence of the chords/notes in which the temporal spread is applied
+         * @param chordSequence sequence of the chords/notes in which the temporal spread is applied
          * @param effectiveFrameStart if non-null, overrides the computed frame start (in ticks)
          * @param effectiveFrameLength if non-null, overrides the computed frame length (in ticks)
          * @param lastNote of latest ornament in which we might render into
@@ -535,11 +535,11 @@ public class OrnamentDef extends AbstractDef {
          *      - ornament.date.offset, ornament.milliseconds.date.offset, or ornament.relative.date.offset (an offset),
          *      - ornament.duration, ornament.milliseconds.duration (absolute duration), or ornament.relative.duration)
          *      - ornament.noteoff.shift (true/false)
-         * @param dateOffset the offset to the date/milliseconds.date of the chord/notes
-         * @param duration
-         * @param chord
-         * @param previous the previous chord, so we can treat its duration according to the chords offset, or null
-         * @return the chord, if its duration needs treatment along the processing of the next chord (then as previous); otherwise null
+         * @param dateOffset offset to the date/milliseconds.date of the chord/notes
+         * @param duration duration to assign to the preceding notes
+         * @param chord chord element to process
+         * @param previous previous chord, so we can treat its duration according to the chords offset, or null
+         * @return chord, if its duration needs treatment along the processing of the next chord (then as previous); otherwise null
          */
         private ArrayList<Element> setOrnamentDateAtts(double dateOffset, double duration, ArrayList<Element> chord, ArrayList<Element> previous) {
             String dateAttName, durAttName;
@@ -609,7 +609,7 @@ public class OrnamentDef extends AbstractDef {
 
         /**
          * a setter for the XML representation
-         * @param xml
+         * @param xml source XML element
          */
         public void setXml(Element xml) {
             this.xml = xml;
@@ -617,7 +617,7 @@ public class OrnamentDef extends AbstractDef {
 
         /**
          * a getter for the XML representation
-         * @return
+         * @return XML for this definition, generated if necessary
          */
         public Element getXml() {
             if (this.xml == null)
@@ -627,7 +627,7 @@ public class OrnamentDef extends AbstractDef {
 
         /**
          * newly generate the XML code for this temporal spread and overwrite the XML data stored in this.xml so far
-         * @return
+         * @return generated XML element for the ornament definition
          */
         public Element generateXML() {
             Element ts = new Element("temporalSpread", Mpm.MPM_NAMESPACE);
@@ -667,7 +667,7 @@ public class OrnamentDef extends AbstractDef {
 
         /**
          * get the XML string
-         * @return
+         * @return serialized definition, or an empty string if there is no XML
          */
         public String toXml() {
             if (this.xml == null)
@@ -736,7 +736,7 @@ public class OrnamentDef extends AbstractDef {
 
         /**
          * constructor
-         * @param xml
+         * @param xml source XML element
          */
         public DynamicsGradient(Element xml) {
             this.xml = xml;
@@ -759,8 +759,8 @@ public class OrnamentDef extends AbstractDef {
         /**
          * apply the dynamics gradient and scale to the given chord/note sequence;
          * the notes get a new attribute ornament.dynamics, or, if it is already present, it will be edited accordingly
-         * @param chordSequence the sequence of the chords/notes in which the dynamics gradient is applied
-         * @param scale
+         * @param chordSequence sequence of the chords/notes in which the dynamics gradient is applied
+         * @param scale multiplier to apply
          */
         public void apply(ArrayList<ArrayList<Element>> chordSequence, double scale) {
             if (chordSequence.size() > 1) {                                     // if we have more than one note in the chordSequence
@@ -778,8 +778,8 @@ public class OrnamentDef extends AbstractDef {
 
         /**
          * helper method for method apply() to set the ornament.dynamics attribute on each note in the given chord
-         * @param ornamentDynamics
-         * @param chord
+         * @param ornamentDynamics dynamic change applied to the ornament
+         * @param chord chord element to process
          */
         private void setOrnamentDynamicsAtt(double ornamentDynamics, ArrayList<Element> chord) {
             for (Element note : chord) {
@@ -795,7 +795,7 @@ public class OrnamentDef extends AbstractDef {
 
         /**
          * a setter for the XML representation
-         * @param xml
+         * @param xml source XML element
          */
         public void setXml(Element xml) {
             this.xml = xml;
@@ -803,7 +803,7 @@ public class OrnamentDef extends AbstractDef {
 
         /**
          * a getter for the XML representation
-         * @return
+         * @return XML for this definition, generated if necessary
          */
         public Element getXml() {
             if (this.xml == null)
@@ -813,7 +813,7 @@ public class OrnamentDef extends AbstractDef {
 
         /**
          * newly generate the XML code for this temporal spread and overwrite the XML data stored in this.xml so far
-         * @return
+         * @return generated XML element for the ornament definition
          */
         public Element generateXML() {
             Element dg = new Element("dynamicsGradient", Mpm.MPM_NAMESPACE);
@@ -836,7 +836,7 @@ public class OrnamentDef extends AbstractDef {
 
         /**
          * get the XML string
-         * @return
+         * @return serialized definition, or an empty string if there is no XML
          */
         public String toXml() {
             if (this.xml == null)

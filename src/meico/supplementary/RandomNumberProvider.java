@@ -36,7 +36,7 @@ public class RandomNumberProvider {
     /**
      * constructor
      *
-     * @param distributionType the distribution type
+     * @param distributionType distribution type
      */
     private RandomNumberProvider(int distributionType) {
         this.random = new Random();
@@ -46,9 +46,9 @@ public class RandomNumberProvider {
     /**
      * a factory for a uniform distribution RandomNumberProvider
      *
-     * @param lowerLimit
-     * @param upperLimit
-     * @return
+     * @param lowerLimit lower bound of the distribution
+     * @param upperLimit upper bound of the distribution
+     * @return new RandomNumberProvider
      */
     public static RandomNumberProvider createRandomNumberProvider_uniformDistribution(double lowerLimit, double upperLimit) {
         RandomNumberProvider rand = new RandomNumberProvider(RandomNumberProvider.DISTRIBUTION_UNIFORM);
@@ -59,10 +59,10 @@ public class RandomNumberProvider {
 
     /**
      * a factory for a Gaussian distribution RandomNumberProvider
-     * @param standardDeviation
-     * @param lowerLimit
-     * @param upperLimit
-     * @return
+     * @param standardDeviation standard deviation of the distribution
+     * @param lowerLimit lower bound of the distribution
+     * @param upperLimit upper bound of the distribution
+     * @return new RandomNumberProvider
      */
     public static RandomNumberProvider createRandomNumberProvider_gaussianDistribution(double standardDeviation, double lowerLimit, double upperLimit) {
         RandomNumberProvider rand = new RandomNumberProvider(RandomNumberProvider.DISTRIBUTION_GAUSSIAN);
@@ -74,12 +74,12 @@ public class RandomNumberProvider {
 
     /**
      * a factory for a triangular distribution RandomNumberProvider
-     * @param lowerLimit
-     * @param upperLimit
-     * @param mode
-     * @param lowCut
-     * @param highCut
-     * @return
+     * @param lowerLimit lower bound of the distribution
+     * @param upperLimit upper bound of the distribution
+     * @param mode most likely value of the triangular distribution
+     * @param lowCut lower clipping threshold
+     * @param highCut upper clipping threshold
+     * @return new RandomNumberProvider
      */
     public static RandomNumberProvider createRandomNumberProvider_triangularDistribution(double lowerLimit, double upperLimit, double mode, double lowCut, double highCut) {
         RandomNumberProvider rand = new RandomNumberProvider(RandomNumberProvider.DISTRIBUTION_TRIANGULAR);
@@ -93,10 +93,10 @@ public class RandomNumberProvider {
 
     /**
      * a factory for a Brownian noise distribution RandomNumberProvider
-     * @param maxStepWidth
-     * @param lowerLimit
-     * @param upperLimit
-     * @return
+     * @param maxStepWidth largest allowed change between successive values
+     * @param lowerLimit lower bound of the distribution
+     * @param upperLimit upper bound of the distribution
+     * @return new RandomNumberProvider
      */
     public static RandomNumberProvider createRandomNumberProvider_brownianNoiseDistribution(double maxStepWidth, double lowerLimit, double upperLimit) {
         RandomNumberProvider rand = new RandomNumberProvider(RandomNumberProvider.DISTRIBUTION_CORRELATED_BROWNIANNOISE);
@@ -114,12 +114,12 @@ public class RandomNumberProvider {
 
     /**
      * a factory for a compensating triangle distribution RandomNumberProvider
-     * @param degreeOfCorrelation
-     * @param lowerLimit
-     * @param upperLimit
-     * @param lowCut
-     * @param highCut
-     * @return
+     * @param degreeOfCorrelation amount of dependence on the previous sample
+     * @param lowerLimit lower bound of the distribution
+     * @param upperLimit upper bound of the distribution
+     * @param lowCut lower clipping threshold
+     * @param highCut upper clipping threshold
+     * @return new RandomNumberProvider
      */
     public static RandomNumberProvider createRandomNumberProvider_compensatingTriangleDistribution(double degreeOfCorrelation, double lowerLimit, double upperLimit, double lowCut, double highCut) {
         RandomNumberProvider rand = new RandomNumberProvider(RandomNumberProvider.DISTRIBUTION_CORRELATED_COMPENSATING_TRIANGLE);
@@ -139,8 +139,8 @@ public class RandomNumberProvider {
 
     /**
      * a factory for a RandomNumberProvider with a predefined list of values
-     * @param list
-     * @return
+     * @param list samples to repeat in order
+     * @return new RandomNumberProvider
      */
     public static RandomNumberProvider createRandomNumberProvider_distributionList(ArrayList<Double> list) {
         RandomNumberProvider rand = new RandomNumberProvider(RandomNumberProvider.DISTRIBUTION_LIST);
@@ -150,7 +150,7 @@ public class RandomNumberProvider {
 
     /**
      * query the distribution type with which this random number provider works
-     * @return
+     * @return identifier of the configured distribution
      */
     public int getDistributionType() {
         return this.distributionType;
@@ -158,7 +158,7 @@ public class RandomNumberProvider {
 
     /**
      * this can be used to set a specific seed, the series of random numbers so far will be rewritten
-     * @param seed
+     * @param seed new seed for the random sequence
      */
     public void setSeed(long seed) {
         this.random.setSeed(seed);
@@ -168,7 +168,7 @@ public class RandomNumberProvider {
 
     /**
      * read the lowCut value
-     * @return
+     * @return lower clipping threshold
      */
     public double getLowCut() {
         return lowCut;
@@ -176,7 +176,7 @@ public class RandomNumberProvider {
 
     /**
      * read the highCut value
-     * @return
+     * @return upper clipping threshold
      */
     public double getHighCut() {
         return highCut;
@@ -184,7 +184,7 @@ public class RandomNumberProvider {
 
     /**
      * read the standardDeviation value
-     * @return
+     * @return standard deviation of the Gaussian distribution
      */
     public double getStandardDeviation() {
         return standardDeviation;
@@ -192,7 +192,7 @@ public class RandomNumberProvider {
 
     /**
      * read the lowerLimit value
-     * @return
+     * @return lower bound of the distribution
      */
     public double getLowerLimit() {
         return lowerLimit;
@@ -200,7 +200,7 @@ public class RandomNumberProvider {
 
     /**
      * read the upperLimit value
-     * @return
+     * @return upper bound of the distribution
      */
     public double getUpperLimit() {
         return upperLimit;
@@ -208,7 +208,7 @@ public class RandomNumberProvider {
 
     /**
      * read the maxStepWidth value
-     * @return
+     * @return largest allowed change between samples
      */
     public double getMaxStepWidth() {
         return maxStepWidth;
@@ -216,7 +216,7 @@ public class RandomNumberProvider {
 
     /**
      * read the mode value (triangular distribution)
-     * @return
+     * @return most likely value of the triangular distribution
      */
     public double getMode() {
         return mode;
@@ -224,7 +224,7 @@ public class RandomNumberProvider {
 
     /**
      * read the degreeOfCorrelation value (Compensating Triangular distribution)
-     * @return
+     * @return amount of dependence on the previous sample
      */
     public double getDegreeOfCorrelation() {
         return degreeOfCorrelation;
@@ -234,7 +234,7 @@ public class RandomNumberProvider {
      * This method reinitializes the random number series with a specific first value.
      * It works only for the correlated distribution types, i.e. Brownian or Compensating Triangular.
      * All other distribution types ignore this method invocation.
-     * @param value
+     * @param value first sample before clipping to the configured bounds
      */
     public void setInitialValue(double value) {
         switch (this.distributionType) {
@@ -257,8 +257,8 @@ public class RandomNumberProvider {
 
     /**
      * query a value from the random number series
-     * @param index
-     * @return
+     * @param index position in the sample series
+     * @return sample at the requested position, interpolated for a fractional index
      */
     public double getValue(int index) {
         index = Math.max(0, index);             // ensure a positive index value
@@ -274,8 +274,8 @@ public class RandomNumberProvider {
 
     /**
      * query a value from the random number series, if that value is non-integer the two neighboring values of the series will be interpolated linearly
-     * @param index
-     * @return
+     * @param index position in the sample series
+     * @return sample at the requested position, interpolated for a fractional index
      */
     public double getValue(double index) {
         int intex = (int)index;
@@ -292,7 +292,7 @@ public class RandomNumberProvider {
 
     /**
      * on the basis of the current distribution, generate the next random value and add it to the series
-     * @return
+     * @return sample added to the series
      */
     private double nextDouble() {
         // get the next random value
@@ -327,8 +327,8 @@ public class RandomNumberProvider {
 
     /**
      * clip the input value at lowCut and highCut, respectively
-     * @param d
-     * @return
+     * @param d value to constrain to the cutoffs
+     * @return input constrained to the clipping thresholds
      */
     private double clip(double d) {
         if (d > this.highCut)
@@ -340,8 +340,8 @@ public class RandomNumberProvider {
 
     /**
      * check whether the input value holds the specified limits
-     * @param d
-     * @return
+     * @param d value to test
+     * @return true if the value is within the inclusive distribution bounds
      */
     private boolean withinLimits(double d) {
         return (d <= this.upperLimit) && (d >= this.lowerLimit);
@@ -350,7 +350,10 @@ public class RandomNumberProvider {
     /**
      * this method implements triangular distribution;
      * explanation: https://en.wikipedia.org/wiki/Triangular_distribution#Generating_Triangular-distributed_random_variates
-     * @return
+     * @param lowerLimit lower bound of the distribution
+     * @param upperLimit upper bound of the distribution
+     * @param mode most likely value of the triangular distribution
+     * @return a sample from the specified triangular distribution
      */
     private double triangularDistribution(double lowerLimit, double upperLimit, double mode) {
         if (upperLimit == lowerLimit)               // avoid division by 0.0
@@ -366,7 +369,7 @@ public class RandomNumberProvider {
 
     /**
      * this method implements the compensating triangle distribution
-     * @return
+     * @return a sample based on the previous value, constrained to the distribution bounds
      */
     private double compensatingTriangleDistribution() {
         double prevRandomNum = this.series.get(this.series.size() - 1);
@@ -385,7 +388,7 @@ public class RandomNumberProvider {
 
     /**
      * this method implements the Brownian noise distribution via a random walk algorithm
-     * @return
+     * @return next step of the random walk within the configured bounds
      */
     private double brownianNoiseDistribution() {
         double result;
@@ -401,8 +404,8 @@ public class RandomNumberProvider {
     /**
      * This method can be used to generate audio data of the specified length from this RandomNumberProvider's distribution.
      * Be aware that the lower limit should not be lower than -1.0 an dthe upper limit should not be greater than 1.0! Set lowerLimit and upperLimit or lowCut and highCut accordingly!
-     * @param seconds
-     * @return
+     * @param seconds desired duration in seconds
+     * @return 16-bit mono audio sampled at 44100 Hz
      */
     public Audio generateAudio(double seconds) {
         int length = (int)(44100.0 * seconds);                              // compute array length, we assume that the audio should be at 44100 sample rate

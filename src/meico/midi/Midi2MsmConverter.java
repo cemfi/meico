@@ -35,8 +35,8 @@ public class Midi2MsmConverter {
 
     /**
      * constructor
-     * @param midiFileFormat
-     * @param sequence
+     * @param midiFileFormat MIDI file type to write
+     * @param sequence sequence to play or process
      * @param msm a minimal Msm instance to be filled with data, this will be the result
      * @param useDefaultInstrumentNames whether to use default instrument names.
      */
@@ -97,7 +97,7 @@ public class Midi2MsmConverter {
 
     /**
      * this converts midi meta events (midi event with a MetaMessage) to msm
-     * @param event the event to be converted
+     * @param event event to be converted
      * @return true if the event is a meta event, otherwise false as it cannot be converted by this method
      */
     private boolean processMetaEvent(MidiEvent event) {
@@ -243,7 +243,7 @@ public class Midi2MsmConverter {
 
     /**
      * this converts midi short events (midi event with a ShortMesage) to msm
-     * @param event the event to be converted
+     * @param event event to be converted
      * @return true if the event is a short event, otherwise false as it cannot be converted by this method
      */
     private boolean processShortEvent(MidiEvent event) {
@@ -366,7 +366,7 @@ public class Midi2MsmConverter {
     /**
      * this converts midi sysex events (midi event with a SysexMesage) to msm;
      * actually, this method does nothing as there is no msm representation of sysex messages right now
-     * @param event the event to be converted
+     * @param event event to be converted
      * @return true if the event is a sysex event, otherwise false as it cannot be converted by this method
      */
     private boolean processSysexEvent(MidiEvent event) {
@@ -378,10 +378,10 @@ public class Midi2MsmConverter {
 
     /**
      * this is a shortcut for creating an msm part
-     * @param partName
-     * @param port
-     * @param channel
-     * @return
+     * @param partName name of the musical part
+     * @param port MIDI port number
+     * @param channel MIDI channel number
+     * @return new MSM part for the given MIDI port and channel
      */
     private Element makePart(String partName, int port, int channel) {
         return Msm.makePart(partName, (port * 16) + channel, channel, port);
