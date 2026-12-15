@@ -23,11 +23,11 @@ public class Part extends AbstractXmlSubtree {
 
     /**
      * constructor for a plain/empty Part object
-     * @param name the name of the part, can be "" (empty string)
-     * @param number
-     * @param midiChannel
-     * @param midiPort
-     * @throws Exception
+     * @param name name of the part, can be "" (empty string)
+     * @param number identifying number
+     * @param midiChannel MIDI channel number
+     * @param midiPort MIDI port number
+     * @throws Exception if the XML or required part attributes are missing, or the dated environment cannot be created
      */
     private Part(String name, int number, int midiChannel, int midiPort) throws Exception {
         Element part = new Element("part", Mpm.MPM_NAMESPACE);
@@ -40,7 +40,8 @@ public class Part extends AbstractXmlSubtree {
 
     /**
      * this constructor instantiates the MpmGlobal object from an existing xml source handed over as XOM Element
-     * @param xml
+     * @param xml source XML element
+     * @throws Exception if the XML or required part attributes are missing, or the dated environment cannot be created
      */
     private Part(Element xml) throws Exception {
         this.parseData(xml);
@@ -48,11 +49,11 @@ public class Part extends AbstractXmlSubtree {
 
     /**
      * part factory
-     * @param name the name of the part, can be "" (empty string)
-     * @param number
-     * @param midiChannel
-     * @param midiPort
-     * @return
+     * @param name name of the part, can be "" (empty string)
+     * @param number part number
+     * @param midiChannel instrument's midi channel
+     * @param midiPort port number of the midi device
+     * @return Part or null
      */
     public static Part createPart(String name, int number, int midiChannel, int midiPort) {
         Part part;
@@ -67,12 +68,12 @@ public class Part extends AbstractXmlSubtree {
 
     /**
      * part factory
-     * @param name the name of the part, can be "" (empty string)
-     * @param number
-     * @param midiChannel
-     * @param midiPort
-     * @param id
-     * @return
+     * @param name name of the part, can be "" (empty string)
+     * @param number identifying number
+     * @param midiChannel MIDI channel number
+     * @param midiPort MIDI port number
+     * @param id XML ID of the element
+     * @return new Part, or null if creation fails
      */
     public static Part createPart(String name, int number, int midiChannel, int midiPort, String id) {
         Part part;
@@ -88,8 +89,8 @@ public class Part extends AbstractXmlSubtree {
 
     /**
      * part factory
-     * @param xml
-     * @return
+     * @param xml XML element defining the Part
+     * @return new Part, or null if creation fails
      */
     public static Part createPart(Element xml) {
         Part part;
@@ -104,7 +105,7 @@ public class Part extends AbstractXmlSubtree {
 
     /**
      * set the data of this object, this parses the xml element and generates the according data structure
-     * @param xml
+     * @param xml source XML element
      */
     @Override
     protected void parseData(Element xml) throws Exception {
@@ -170,7 +171,7 @@ public class Part extends AbstractXmlSubtree {
 
     /**
      * access the header environment
-     * @return
+     * @return header containing style definitions
      */
     public Header getHeader() {
         return this.header;
@@ -178,7 +179,7 @@ public class Part extends AbstractXmlSubtree {
 
     /**
      * access the dated environment
-     * @return
+     * @return environment containing the dated maps
      */
     public Dated getDated() {
         return this.dated;
@@ -186,7 +187,7 @@ public class Part extends AbstractXmlSubtree {
 
     /**
      * read the name of the part
-     * @return
+     * @return name stored for the part
      */
     public String getName() {
         return this.name.getValue();
@@ -194,7 +195,7 @@ public class Part extends AbstractXmlSubtree {
 
     /**
      * edit the part's name
-     * @param name
+     * @param name name of the entry
      */
     public void setName(String name) {
         this.name.setValue(name);
@@ -202,7 +203,7 @@ public class Part extends AbstractXmlSubtree {
 
     /**
      * get the part's number
-     * @return
+     * @return number assigned to the part
      */
     public int getNumber() {
         return this.number;
@@ -210,7 +211,7 @@ public class Part extends AbstractXmlSubtree {
 
     /**
      * set the part's number
-     * @param number
+     * @param number identifying number
      */
     public void setNumber(int number) {
         this.number = number;
@@ -219,7 +220,7 @@ public class Part extends AbstractXmlSubtree {
 
     /**
      * get the part's midi.channel value
-     * @return
+     * @return MIDI channel assigned to the part
      */
     public int getMidiChannel() {
         return this.midiChannel;
@@ -227,7 +228,7 @@ public class Part extends AbstractXmlSubtree {
 
     /**
      * set the part's midi.channel value
-     * @param midiChannel
+     * @param midiChannel MIDI channel number
      */
     public void setMidiChannel(int midiChannel) {
         this.midiChannel = midiChannel;
@@ -236,7 +237,7 @@ public class Part extends AbstractXmlSubtree {
 
     /**
      * get the part's midi.port value
-     * @return
+     * @return MIDI port assigned to the part
      */
     public int getMidiPort() {
         return this.midiPort;
@@ -244,7 +245,7 @@ public class Part extends AbstractXmlSubtree {
 
     /**
      * set the part's midi.port value
-     * @param midiPort
+     * @param midiPort MIDI port number
      */
     public void setMidiPort(int midiPort) {
         this.midiPort = midiChannel;
@@ -253,7 +254,7 @@ public class Part extends AbstractXmlSubtree {
 
     /**
      * set the link to the global environment
-     * @param global
+     * @param global global MPM environment
      */
     public void setGlobal(Global global) {
         this.global = global;
@@ -262,7 +263,7 @@ public class Part extends AbstractXmlSubtree {
 
     /**
      * access the global environment that this part links to
-     * @return
+     * @return global environment associated with this part
      */
     public Global getGlobal() {
         return this.global;
@@ -312,7 +313,7 @@ public class Part extends AbstractXmlSubtree {
 
     /**
      * merge the contents of the provided part into this one
-     * @param part the part to be merged into this one
+     * @param part part to be merged into this one
      */
     public void merge(Part part) {
         this.getHeader().merge(part.getHeader());

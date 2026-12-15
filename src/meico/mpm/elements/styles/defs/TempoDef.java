@@ -14,9 +14,9 @@ public class TempoDef extends AbstractDef {
 
     /**
      * constructor to create a TempoDef from its name and value
-     * @param name
-     * @param value
-     * @throws Exception
+     * @param name name of the entry
+     * @param value tempo in beats per minute
+     * @throws Exception if the XML, name, or tempo value is missing
      */
     private TempoDef(String name, double value) throws Exception {
         Element e = new Element("tempoDef", Mpm.MPM_NAMESPACE);
@@ -27,8 +27,8 @@ public class TempoDef extends AbstractDef {
 
     /**
      * contructor to create a TempoDef instance from the xml
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the XML, name, or tempo value is missing
      */
     private TempoDef(Element xml) throws Exception {
         this.parseData(xml);
@@ -36,9 +36,9 @@ public class TempoDef extends AbstractDef {
 
     /**
      * TempoDef factory
-     * @param name
-     * @param value
-     * @return
+     * @param name name of the entry
+     * @param value tempo in beats per minute
+     * @return new TempoDef, or null if creation fails
      */
     public static TempoDef createTempoDef(String name, double value) {
         TempoDef tempoDef;
@@ -53,8 +53,8 @@ public class TempoDef extends AbstractDef {
 
     /**
      * TempoDef factory
-     * @param xml
-     * @return
+     * @param xml XML element defining the TempoDef
+     * @return new TempoDef, or null if creation fails
      */
     public static TempoDef createTempoDef(Element xml) {
         TempoDef tempoDef;
@@ -69,7 +69,7 @@ public class TempoDef extends AbstractDef {
 
     /**
      * set the data of this object, this parses the xml element and generates the according data structure
-     * @param xml
+     * @param xml source XML element
      */
     protected void parseData(Element xml) throws Exception {
         super.parseData(xml);
@@ -90,7 +90,7 @@ public class TempoDef extends AbstractDef {
 
     /**
      * create a deep copy of this
-     * @return
+     * @return a deep copy of this TempoDef
      */
     @Override
     public TempoDef clone() {
@@ -100,7 +100,7 @@ public class TempoDef extends AbstractDef {
 
     /**
      * get the TempoDef's value
-     * @return
+     * @return tempo in beats per minute
      */
     public double getValue() {
         return this.value;
@@ -108,7 +108,7 @@ public class TempoDef extends AbstractDef {
 
     /**
      * set the TempoDef's value
-     * @param value
+     * @param value tempo in beats per minute
      */
     public void setValue(double value) {
         this.value = value;
@@ -117,8 +117,8 @@ public class TempoDef extends AbstractDef {
 
     /**
      * based on a tempo name create a default tempoDef
-     * @param name
-     * @return
+     * @param name name of the entry
+     * @return new TempoDef
      */
     public static TempoDef createDefaultTempoDef(String name) {
         return TempoDef.createTempoDef(name, TempoDef.getDefaultTempo(name));
@@ -127,8 +127,8 @@ public class TempoDef extends AbstractDef {
     /**
      * a convenient getter for some default tempo descriptor strings,
      * all values are averages from https://de.wikipedia.org/wiki/Tempo_(Musik)
-     * @param descriptor
-     * @return
+     * @param descriptor descriptor of the MIDI device
+     * @return default beats per minute for the tempo marking
      */
     public static double getDefaultTempo(String descriptor) {
         String des = descriptor.trim().toLowerCase();

@@ -29,8 +29,8 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * constructor, creates an empty/initial ArticulationDef
-     * @param name
-     * @throws Exception
+     * @param name name of the entry
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private ArticulationDef(String name) throws Exception {
         Element e = new Element("articulationDef", Mpm.MPM_NAMESPACE);
@@ -40,8 +40,8 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * contructor to create a ArticulationDef instance from xml
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private ArticulationDef(Element xml) throws Exception {
         this.parseData(xml);
@@ -49,8 +49,8 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * ArticulationDef factory
-     * @param name
-     * @return
+     * @param name name of the entry
+     * @return new ArticulationDef, or null if creation fails
      */
     public static ArticulationDef createArticulationDef(String name) {
         ArticulationDef articulationDef;
@@ -65,8 +65,8 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * ArticulationDef factory
-     * @param xml
-     * @return
+     * @param xml XML element defining the ArticulationDef
+     * @return new ArticulationDef, or null if creation fails
      */
     public static ArticulationDef createArticulationDef(Element xml) {
         ArticulationDef articulationDef;
@@ -81,7 +81,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * set the data of this object, this parses the xml element and generates the according data structure
-     * @param xml
+     * @param xml source XML element
      */
     @Override
     protected void parseData(Element xml) throws Exception {
@@ -140,7 +140,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * create a deep copy of this
-     * @return
+     * @return a deep copy of this ArticulationDef
      */
     @Override
     public ArticulationDef clone() {
@@ -150,7 +150,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * this sets the specified articulationDef attribute to a default value and removes it from the xml (because redundant)
-     * @param name
+     * @param name name of the entry
      */
     public void resetAttribute(String name) {
         Attribute a = Helper.getAttribute(name, this.getXml());
@@ -202,7 +202,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * Returns the absolute duration in quarter notes.
-     * @return the absolute duration.
+     * @return absolute duration.
      */
     public Double getAbsoluteDuration() {
         return absoluteDuration;
@@ -210,7 +210,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * Sets the absolute duration in quarter notes.
-     * @param absoluteDuration the duration in quarter notes.
+     * @param absoluteDuration duration in quarter notes.
      */
     public void setAbsoluteDuration(double absoluteDuration) {
         this.absoluteDuration = absoluteDuration;
@@ -219,7 +219,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * Returns the absolute duration change in quarter notes.
-     * @return the absolute duration change.
+     * @return absolute duration change.
      */
     public double getAbsoluteDurationChange() {
         return absoluteDurationChange;
@@ -227,7 +227,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * Sets the absolute duration change in quarter notes.
-     * @param absoluteDurationChange the duration change in quarter notes.
+     * @param absoluteDurationChange duration change in quarter notes.
      */
     public void setAbsoluteDurationChange(double absoluteDurationChange) {
         this.absoluteDurationChange = absoluteDurationChange;
@@ -236,7 +236,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * Returns the absolute duration in milliseconds.
-     * @return the absolute duration ms.
+     * @return absolute duration ms.
      */
     public Double getAbsoluteDurationMs() {
         return absoluteDurationMs;
@@ -244,7 +244,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * Sets the absolute duration in milliseconds.
-     * @param absoluteDurationMs the duration in milliseconds.
+     * @param absoluteDurationMs duration in milliseconds.
      */
     public void setAbsoluteDurationMs(double absoluteDurationMs) {
         this.absoluteDurationMs = absoluteDurationMs;
@@ -253,7 +253,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * Returns the absolute duration change in milliseconds.
-     * @return the absolute duration change ms.
+     * @return absolute duration change ms.
      */
     public double getAbsoluteDurationChangeMs() {
         return absoluteDurationChangeMs;
@@ -261,7 +261,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * Sets the absolute duration change in milliseconds.
-     * @param absoluteDurationChangeMs the duration change in milliseconds.
+     * @param absoluteDurationChangeMs duration change in milliseconds.
      */
     public void setAbsoluteDurationChangeMs(double absoluteDurationChangeMs) {
         this.absoluteDurationChangeMs = absoluteDurationChangeMs;
@@ -270,7 +270,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * Returns the relative duration.
-     * @return the relative duration.
+     * @return relative duration.
      */
     public double getRelativeDuration() {
         return relativeDuration;
@@ -278,7 +278,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * Sets the relative duration.
-     * @param relativeDuration the relative duration factor.
+     * @param relativeDuration relative duration factor.
      */
     public void setRelativeDuration(double relativeDuration) {
         this.relativeDuration = relativeDuration;
@@ -287,7 +287,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * Returns the absolute delay in quarter notes.
-     * @return the absolute delay.
+     * @return absolute delay.
      */
     public double getAbsoluteDelay() {
         return absoluteDelay;
@@ -295,7 +295,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * Sets the absolute delay in quarter notes.
-     * @param absoluteDelay the delay in quarter notes.
+     * @param absoluteDelay delay in quarter notes.
      */
     public void setAbsoluteDelay(double absoluteDelay) {
         this.absoluteDelay = absoluteDelay;
@@ -304,7 +304,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * Returns the absolute delay in milliseconds.
-     * @return the absolute delay ms.
+     * @return absolute delay ms.
      */
     public double getAbsoluteDelayMs() {
         return absoluteDelayMs;
@@ -312,7 +312,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * Sets the absolute delay in milliseconds.
-     * @param absoluteDelayMs the delay in milliseconds.
+     * @param absoluteDelayMs delay in milliseconds.
      */
     public void setAbsoluteDelayMs(double absoluteDelayMs) {
         this.absoluteDelayMs = absoluteDelayMs;
@@ -321,7 +321,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * Returns the absolute MIDI velocity.
-     * @return the absolute velocity.
+     * @return absolute velocity.
      */
     public Double getAbsoluteVelocity() {
         return absoluteVelocity;
@@ -329,7 +329,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * Sets the absolute MIDI velocity.
-     * @param absoluteVelocity the MIDI velocity.
+     * @param absoluteVelocity MIDI velocity.
      */
     public void setAbsoluteVelocity(double absoluteVelocity) {
         this.absoluteVelocity = absoluteVelocity;
@@ -338,7 +338,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * Returns the relative velocity.
-     * @return the relative velocity.
+     * @return relative velocity.
      */
     public double getRelativeVelocity() {
         return this.relativeVelocity;
@@ -346,7 +346,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * Sets the relative velocity.
-     * @param relativeVelocity the relative velocity factor.
+     * @param relativeVelocity relative velocity factor.
      */
     public void setRelativeVelocity(double relativeVelocity) {
         this.relativeVelocity = relativeVelocity;
@@ -355,7 +355,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * Returns the absolute velocity change.
-     * @return the absolute velocity change.
+     * @return absolute velocity change.
      */
     public double getAbsoluteVelocityChange() {
         return absoluteVelocityChange;
@@ -363,7 +363,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * Sets the absolute velocity change.
-     * @param absoluteVelocityChange the change in MIDI velocity.
+     * @param absoluteVelocityChange change in MIDI velocity.
      */
     public void setAbsoluteVelocityChange(double absoluteVelocityChange) {
         this.absoluteVelocityChange = absoluteVelocityChange;
@@ -372,7 +372,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * Returns the detuning in cents.
-     * @return the detune cents.
+     * @return detune cents.
      */
     public double getDetuneCents() {
         return detuneCents;
@@ -380,7 +380,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * Sets the detuning in cents.
-     * @param detuneCents the pitch offset in cents.
+     * @param detuneCents pitch offset in cents.
      */
     public void setDetuneCents(double detuneCents) {
         this.detuneCents = detuneCents;
@@ -389,7 +389,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * Returns the detuning in hertz.
-     * @return the detune hz.
+     * @return detune hz.
      */
     public double getDetuneHz() {
         return detuneHz;
@@ -397,7 +397,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * Sets the detuning in hertz.
-     * @param detuneHz the pitch offset in hertz.
+     * @param detuneHz pitch offset in hertz.
      */
     public void setDetuneHz(double detuneHz) {
         this.detuneHz = detuneHz;
@@ -406,8 +406,8 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * based on an articulation name (staccato, legato, etc.) generate a default atriculationDef
-     * @param name
-     * @return
+     * @param name name of the entry
+     * @return new ArticulationDef, or null if creation fails
      */
     public static ArticulationDef createDefaultArticulationDef(String name) {
         ArticulationDef d = ArticulationDef.createArticulationDef(name);
@@ -502,7 +502,7 @@ public class ArticulationDef extends AbstractDef {
 
     /**
      * apply this articulationDef to the specified MSM note element
-     * @param note
+     * @param note note to process
      * @return true if the date changed, as this might require the map to be reordered
      */
     public boolean articulateNote(Element note) {

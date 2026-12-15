@@ -27,8 +27,8 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * constructor
-     * @param type
-     * @throws Exception
+     * @param type identifier of the requested type
+     * @throws Exception if the map type is invalid or the XML element is missing
      */
     protected GenericMap(String type) throws Exception {
         if (!type.contains("Map") && !type.equals("score"))
@@ -42,8 +42,8 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * constructor, generates an instance from xml code
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the map type is invalid or the XML element is missing
      */
     protected GenericMap(Element xml) throws Exception {
         this.parseData(xml);
@@ -51,8 +51,8 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * GenericMap factory
-     * @param name
-     * @return
+     * @param name name of the entry
+     * @return new GenericMap, or null if creation fails
      */
     public static GenericMap createGenericMap(String name) {
         GenericMap genericMap;
@@ -67,8 +67,8 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * GenericMap factory
-     * @param xml
-     * @return
+     * @param xml XML element defining the GenericMap
+     * @return new GenericMap, or null if creation fails
      */
     public static GenericMap createGenericMap(Element xml) {
         GenericMap genericMap;
@@ -83,7 +83,7 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * set the data of this object, this parses the xml element and generates the according data structure
-     * @param xml
+     * @param xml source XML element
      */
     @Override
     protected void parseData(Element xml) throws Exception {
@@ -164,7 +164,7 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * get the type of the map
-     * @return
+     * @return local name of the map element
      */
     public String getType() {
         return this.getXml().getLocalName();
@@ -172,7 +172,7 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * set the type of the map
-     * @param type
+     * @param type identifier of the requested type
      */
     protected void setType(String type) {
         if (!type.contains("Map") && !type.equals("score")) {
@@ -220,7 +220,7 @@ public class GenericMap extends AbstractXmlSubtree {
      * Link the global and local header environment for later reference (styleDefs).
      * Applications should not be required to edit these links. They are maintained
      * automatically once the map is added to a Dated object.
-     * @param globalHeader the global header environment
+     * @param globalHeader global header environment
      * @param localHeader this part's header environment
      */
     public void setHeaders(Header globalHeader, Header localHeader) {
@@ -230,7 +230,7 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * access the global header environment
-     * @return the global header or null
+     * @return global header or null
      */
     public Header getGlobalHeader() {
         return this.globalHeader;
@@ -238,7 +238,7 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * access this part's header environment
-     * @return the local header or null
+     * @return local header or null
      */
     public Header getLocalHeader() {
         return this.localHeader;
@@ -254,8 +254,8 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * get all elements of a specific type
-     * @param type
-     * @return
+     * @param type identifier of the requested type
+     * @return entries with the given local name
      */
     public ArrayList<KeyValue<Double, Element>> getAllElementsOfType(String type) {
         ArrayList<KeyValue<Double, Element>> list = new ArrayList<>();
@@ -268,8 +268,8 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * access all elements at the specified date
-     * @param date
-     * @return
+     * @param date position on the musical timeline, in ticks
+     * @return entries at the specified date
      */
     public ArrayList<KeyValue<Double, Element>> getAllElementsAt(double date) {
         ArrayList<KeyValue<Double, Element>> results = new ArrayList<>();
@@ -285,7 +285,7 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * access the first element in the map
-     * @return the first element or null if the map is empty
+     * @return first element or null if the map is empty
      */
     public Element getFirstElement() {
         if (this.elements.isEmpty())
@@ -295,7 +295,7 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * access the last element in the map
-     * @return the last element or null if the map is empty
+     * @return last element or null if the map is empty
      */
     public Element getLastElement() {
         if (this.elements.isEmpty())
@@ -305,8 +305,8 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * access an element's xml representation
-     * @param index
-     * @return
+     * @param index zero-based index
+     * @return XML entry at the index, or null if the index is out of bounds
      */
     public Element getElement(int index) {
         if ((index >= this.elements.size()) || (index < 0))
@@ -317,8 +317,8 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * access an element via its xml:id string
-     * @param id
-     * @return
+     * @param id XML ID of the element
+     * @return entry with the given XML ID, or null if there is no match
      */
     public Element getElementByID(String id) {
         int index = this.getElementIndexByID(id);
@@ -329,8 +329,8 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * get the index of an element in the map via its xml:id string
-     * @param id
-     * @return the index of the element or -1 if there not in the map
+     * @param id XML ID of the element
+     * @return index of the element or -1 if there not in the map
      */
     public int getElementIndexByID(String id) {
         for (int i = 0; i < this.size(); ++i) {
@@ -344,8 +344,8 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * access the element that is before or at the specified date
-     * @param date
-     * @return the element or null if none can be found before the date
+     * @param date position on the musical timeline, in ticks
+     * @return element or null if none can be found before the date
      */
     public Element getElementBeforeAt(double date) {
         int index = this.getElementIndexBeforeAt(date);
@@ -361,8 +361,8 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * access the first element that comes after the specified date
-     * @param date
-     * @return the element or null if none can be found after the date
+     * @param date position on the musical timeline, in ticks
+     * @return element or null if none can be found after the date
      */
     public Element getElementAfter(double date) {
         int index = this.getElementIndexAfter(date);
@@ -378,8 +378,8 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * get the index of the last element before or at the specified date (binary search)
-     * @param date
-     * @return the index or null if there is no element before or at the date
+     * @param date position on the musical timeline, in ticks
+     * @return index or null if there is no element before or at the date
      */
     public int getElementIndexBeforeAt(double date) {
         if (this.elements.isEmpty() || (this.elements.get(0).getKey() > date))  // if there is nothing or it starts after the date
@@ -406,8 +406,8 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * get the index of the last element before (not at!) the specified date (binary search)
-     * @param date
-     * @return
+     * @param date position on the musical timeline, in ticks
+     * @return index of the last entry strictly before the date, or -1 if none exists
      */
     public int getElementIndexBefore(double date) {
         if (this.elements.isEmpty() || (this.elements.get(0).getKey() >= date)) // if there is nothing or it starts at or after the date
@@ -434,8 +434,8 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * get the index of the first element after the specified date (binary search)
-     * @param date
-     * @return the index or null if there is no element after the date
+     * @param date position on the musical timeline, in ticks
+     * @return index or null if there is no element after the date
      */
     public int getElementIndexAfter(double date) {
         if (this.elements.isEmpty() || (this.elements.get(this.elements.size()-1).getKey() <= date))    // if there is nothing after the date
@@ -462,8 +462,8 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * get the index of the first element at or after the specified date (binary search)
-     * @param date
-     * @return the index or null if there is no element at or after the date
+     * @param date position on the musical timeline, in ticks
+     * @return index or null if there is no element at or after the date
      */
     public int getElementIndexAtAfter(double date) {
         if (this.elements.isEmpty() || (this.elements.get(this.elements.size()-1).getKey() < date))     // if there is nothing at or after the date
@@ -490,8 +490,8 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * determine the index of the given element in this map
-     * @param element
-     * @return the index or -1 if the element is null or not in the map
+     * @param element XML element to inspect or process
+     * @return index or -1 if the element is null or not in the map
      */
     public int getElementIndexOf(Element element) {
         if ((element == null) || (element.getParent() != this.getXml()))    // if no element is given, or it's XML representation is not a child of this map's XML element
@@ -507,7 +507,7 @@ public class GenericMap extends AbstractXmlSubtree {
     /**
      * insert the element in the map
      * @param xml it must be non-null and contain an attribute date
-     * @return the index at which it has been inserted or -1 if insertion failed
+     * @return index at which it has been inserted or -1 if insertion failed
      */
     public int addElement(Element xml) {
         if (xml == null) {
@@ -535,7 +535,7 @@ public class GenericMap extends AbstractXmlSubtree {
      * insert the specified map element at the right position, the element should be constructed in method addElement()
      * @param element a key value pair
      * @param firstAtDate set this true so the element will be placed before all other elements at the same date, false to be added as the last element at this date
-     * @return the index at which it has been inserted
+     * @return index at which it has been inserted
      */
     protected int insertElement(KeyValue<Double, Element> element, boolean firstAtDate) {
         if (firstAtDate) {
@@ -565,7 +565,7 @@ public class GenericMap extends AbstractXmlSubtree {
      * insert the specified map element at the right position, the element should be constructed in method addElement(),
      * the element will be added after other elements at the same date
      * @param element a key value pair
-     * @return the index at which it has been inserted
+     * @return index at which it has been inserted
      */
     protected int insertElement(KeyValue<Double, Element> element) {
         return this.insertElement(element, false);
@@ -573,7 +573,7 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * merge the specified map into this one
-     * @param map the map to be merged; the map elements get copied into this one, not moved, hence the original remains unaltered
+     * @param map map to be merged; the map elements get copied into this one, not moved, hence the original remains unaltered
      */
     public void merge(GenericMap map) {
         if (map == null)
@@ -590,7 +590,7 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * remove the map entry at the specified index
-     * @param index
+     * @param index zero-based index
      */
     public void removeElement(int index) {
         if (index >= this.elements.size())
@@ -604,7 +604,7 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * remove the map entry that holds the specified xml element
-     * @param xml
+     * @param xml source XML element
      */
     public void removeElement(Element xml) {
         for (KeyValue<Double, Element> e : this.elements) {
@@ -619,7 +619,7 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * remove the map entry with the specific xml:id
-     * @param id
+     * @param id XML ID of the element
      */
     public void removeElement(String id) {
         for (KeyValue<Double, Element> e : this.elements) {
@@ -639,10 +639,10 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * this method generates a style switch (an MPM style element) and adds it to the map
-     * @param date
+     * @param date position on the musical timeline, in ticks
      * @param styleName a reference to a styleDef
-     * @param id the XML ID of the switch or null
-     * @return the index at which it has been inserted
+     * @param id XML ID of the switch or null
+     * @return index at which it has been inserted
      */
     public int addStyleSwitch(double date, String styleName, String id) {
         Element e = new Element("style", Mpm.MPM_NAMESPACE);
@@ -658,9 +658,9 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * this method generates a style switch (an MPM style element) and adds it to the map
-     * @param date
+     * @param date position on the musical timeline, in ticks
      * @param styleName a reference to a styleDef
-     * @return the index at which it has been inserted
+     * @return index at which it has been inserted
      */
     public int addStyleSwitch(double date, String styleName) {
         Element e = new Element("style", Mpm.MPM_NAMESPACE);
@@ -673,8 +673,8 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * get the style name for the specified date
-     * @param date
-     * @return
+     * @param date position on the musical timeline, in ticks
+     * @return style name active at the date, or null if none is set
      */
     public String getStyleNameAt(double date) {
         ArrayList<KeyValue<Double, Element>> list = this.getAllElementsOfType("style");
@@ -688,9 +688,9 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * this method retrieves the styleDef from the local or global header, and returns the result
-     * @param styleType
-     * @param styleName
-     * @return the style or null
+     * @param styleType type of style to use
+     * @param styleName name of the style
+     * @return style or null
      */
     public GenericStyle getStyle(String styleType, String styleName) {
         if ((styleName == null) || styleName.isEmpty())
@@ -707,8 +707,8 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * retrieve the style definition of a specific type that applies to a specific time position
-     * @param date
-     * @param styleType
+     * @param date position on the musical timeline, in ticks
+     * @param styleType type of style to use
      * @return a GenericStyle object or null
      */
     public GenericStyle getStyleAt(double date, String styleType) {
@@ -718,7 +718,7 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * get the number of entries in the map
-     * @return
+     * @return number of entries in the map
      */
     public int size() {
         return this.elements.size();
@@ -726,7 +726,7 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * Is the map empty?
-     * @return
+     * @return true if the map contains no entries
      */
     public boolean isEmpty() {
         return this.elements.isEmpty();
@@ -734,8 +734,8 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * Check if element is an entry in this map.
-     * @param element
-     * @return
+     * @param element XML element to inspect or process
+     * @return true if the XML element is a direct child of this map
      */
     public boolean contains(Element element) {
         return element.getParent() == this.getXml();
@@ -774,8 +774,8 @@ public class GenericMap extends AbstractXmlSubtree {
 
     /**
      * This method iterates through all elements of the map. If they have an attribute of the specified name, its value will be replaced according to the hashmap's mappings (current value -&gt; new value). If the current value does not appear in the hashmap it is left unaltered.
-     * @param attributeName
-     * @param valueMappings
+     * @param attributeName name of the XML attribute
+     * @param valueMappings mapping from source values to replacements
      */
     public void updateAttributeValues(String attributeName, HashMap<String, String> valueMappings) {
         for (KeyValue<Double, Element> e : this.elements) {                 // iterate through all elements

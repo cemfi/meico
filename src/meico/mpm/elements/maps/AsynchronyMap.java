@@ -15,7 +15,7 @@ import java.util.ArrayList;
 public class AsynchronyMap extends GenericMap {
     /**
      * constructor, generates an empty AsynchronyMap
-     * @throws Exception
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private AsynchronyMap() throws Exception {
         super("asynchronyMap");
@@ -23,8 +23,8 @@ public class AsynchronyMap extends GenericMap {
 
     /**
      * constructor, generates an instance from xml code
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private AsynchronyMap(Element xml) throws Exception {
         super(xml);
@@ -32,7 +32,7 @@ public class AsynchronyMap extends GenericMap {
 
     /**
      * AsynchronyMap factory
-     * @return
+     * @return new AsynchronyMap, or null if creation fails
      */
     public static AsynchronyMap createAsynchronyMap() {
         AsynchronyMap d;
@@ -47,8 +47,8 @@ public class AsynchronyMap extends GenericMap {
 
     /**
      * AsynchronyMap factory
-     * @param xml
-     * @return
+     * @param xml XML element defining the AsynchronyMap
+     * @return new AsynchronyMap, or null if creation fails
      */
     public static AsynchronyMap createAsynchronyMap(Element xml) {
         AsynchronyMap d;
@@ -63,7 +63,7 @@ public class AsynchronyMap extends GenericMap {
 
     /**
      * set the data of this object, this parses the xml element and generates the according data structure
-     * @param xml
+     * @param xml source XML element
      */
     protected void parseData(Element xml) throws Exception {
         super.parseData(xml);
@@ -72,9 +72,9 @@ public class AsynchronyMap extends GenericMap {
 
     /**
      * add an asynchrony element to the map
-     * @param date
-     * @param millisecondsOffset
-     * @return
+     * @param date position on the musical timeline, in ticks
+     * @param millisecondsOffset timing shift in milliseconds
+     * @return index of the new timing offset in the map
      */
     public int addAsynchrony(double date, double millisecondsOffset) {
         Element e = new Element("asynchrony", Mpm.MPM_NAMESPACE);
@@ -87,8 +87,8 @@ public class AsynchronyMap extends GenericMap {
 
     /**
      * get the asynchrony, i.e. thie milliseconds offset, at the specified date
-     * @param date
-     * @return
+     * @param date position on the musical timeline, in ticks
+     * @return active timing offset in milliseconds, or zero if none applies
      */
     public double getAsynchronyAt(double date) {
         int i = this.getElementIndexBeforeAt(date);
@@ -174,7 +174,7 @@ public class AsynchronyMap extends GenericMap {
     /**
      * on the basis of the specified asynchronyMap, add the corresponding offsets to the millisecond.date and millisecond.date.end attributes of each map element
      * @param map This map's elements must have attributes millisecond.date and millisecond.date.end! This means, it must have been processed by TempoMap.addMillisecondsToMap() before it can be processed here.
-     * @param asynchronyMap
+     * @param asynchronyMap map of timing offsets
      */
     public static void renderAsynchronyToMap(GenericMap map, AsynchronyMap asynchronyMap) {
         if (asynchronyMap != null)

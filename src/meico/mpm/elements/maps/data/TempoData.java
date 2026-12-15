@@ -75,7 +75,7 @@ public class TempoData {
 
     /**
      * create a copy of this object
-     * @return
+     * @return a deep copy of this TempoData
      */
     @Override
     public TempoData clone() {
@@ -99,7 +99,7 @@ public class TempoData {
 
     /**
      * check whether this represents a constant tempo instruction
-     * @return
+     * @return true if the instruction does not change the tempo
      */
     public boolean isConstantTempo() {
         return (this.transitionTo == null) || (this.bpm == null)  || this.transitionTo.equals(this.bpm);

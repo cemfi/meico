@@ -16,8 +16,8 @@ import java.util.LinkedList;
 public class RubatoStyle extends GenericStyle<RubatoDef> {
     /**
      * this constructor generates an empty styleDef for rubatoDefs to be added subsequently
-     * @param name
-     * @throws Exception
+     * @param name name of the entry
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private RubatoStyle(String name) throws Exception {
         super(name);
@@ -25,8 +25,8 @@ public class RubatoStyle extends GenericStyle<RubatoDef> {
 
     /**
      * this constructor generates the object from xml input
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private RubatoStyle(Element xml) throws Exception {
         super(xml);
@@ -34,8 +34,8 @@ public class RubatoStyle extends GenericStyle<RubatoDef> {
 
     /**
      * RubatoStyle factory
-     * @param name
-     * @return
+     * @param name name of the entry
+     * @return new RubatoStyle, or null if creation fails
      */
     public static RubatoStyle createRubatoStyle(String name) {
         RubatoStyle rubatoStyle;
@@ -50,9 +50,9 @@ public class RubatoStyle extends GenericStyle<RubatoDef> {
 
     /**
      * RubatoStyle factory
-     * @param name
-     * @param id
-     * @return
+     * @param name name of the entry
+     * @param id XML ID of the element
+     * @return new RubatoStyle, or null if creation fails
      */
     public static RubatoStyle createRubatoStyle(String name, String id) {
         RubatoStyle rubatoStyle;
@@ -68,8 +68,8 @@ public class RubatoStyle extends GenericStyle<RubatoDef> {
 
     /**
      * RubatoStyle factory
-     * @param xml
-     * @return
+     * @param xml XML element defining the RubatoStyle
+     * @return new RubatoStyle, or null if creation fails
      */
     public static RubatoStyle createRubatoStyle(Element xml) {
         RubatoStyle rubatoStyle;
@@ -84,7 +84,7 @@ public class RubatoStyle extends GenericStyle<RubatoDef> {
 
     /**
      * set the data of this object, this parses the xml element and generates the according data structure
-     * @param xml
+     * @param xml source XML element
      */
     protected void parseData(Element xml) throws Exception {
         super.parseData(xml);

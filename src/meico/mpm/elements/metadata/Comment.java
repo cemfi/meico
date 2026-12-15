@@ -17,8 +17,8 @@ public class Comment extends AbstractXmlSubtree {
 
     /**
      * this constructor instantiates the Comment object from an existing xml source handed over as XOM Element
-     * @param xml
-     * @throws Exception
+     * @param xml comment data
+     * @throws Exception if the XML element is null
      */
     private Comment(Element xml) throws Exception {
         this.parseData(xml);
@@ -26,8 +26,8 @@ public class Comment extends AbstractXmlSubtree {
 
     /**
      * comment factory
-     * @param xml
-     * @return
+     * @param xml comment data
+     * @return Comment or null
      */
     public static Comment createComment(Element xml) {
         Comment comment;
@@ -44,7 +44,7 @@ public class Comment extends AbstractXmlSubtree {
      * This factory generates a comment object from raw data.
      * @param text a string or null (for an empty comment)
      * @param id an id string or null
-     * @return
+     * @return Comment or null if the comment could not be generated
      */
     public static Comment createComment(String text, String id) {
         Element commentElt = new Element("comment", Mpm.MPM_NAMESPACE);
@@ -61,8 +61,8 @@ public class Comment extends AbstractXmlSubtree {
 
     /**
      * parse the comment element and set the according class variables
-     * @param xml
-     * @throws Exception
+     * @param xml comment data
+     * @throws Exception if the XML element is null
      */
     @Override
     protected void parseData(Element xml) throws Exception {
@@ -82,7 +82,7 @@ public class Comment extends AbstractXmlSubtree {
 
     /**
      * set the comment's text
-     * @param text
+     * @param text comment text
      */
     public void setText(String text) {
         this.text.setValue(text);
@@ -90,7 +90,7 @@ public class Comment extends AbstractXmlSubtree {
 
     /**
      * get the comment's text
-     * @return
+     * @return comment text
      */
     public String getText() {
         return this.text.getValue();
@@ -132,8 +132,8 @@ public class Comment extends AbstractXmlSubtree {
 
     /**
      * comparison of a Comment object with another object
-     * @param obj
-     * @return
+     * @param obj comment object to compare with
+     * @return true if the objects are equal, false otherwise
      */
     @Override
     public boolean equals(Object obj) {

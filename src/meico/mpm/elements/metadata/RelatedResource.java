@@ -16,8 +16,8 @@ public class RelatedResource extends AbstractXmlSubtree {
 
     /**
      * this constructor instantiates the RelatedResource object from an existing xml source handed over as XOM Element
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the XML element is null
      */
     private RelatedResource(Element xml) throws Exception {
         this.parseData(xml);
@@ -25,8 +25,8 @@ public class RelatedResource extends AbstractXmlSubtree {
 
     /**
      * RelatedResource factory
-     * @param xml
-     * @return
+     * @param xml XML element defining the RelatedResource
+     * @return a RelatedResource object or null if the XML is invalid
      */
     public static RelatedResource createRelatedResource(Element xml) {
         RelatedResource relatedResource;
@@ -43,7 +43,7 @@ public class RelatedResource extends AbstractXmlSubtree {
      * This factory generates a RelatedResource object from raw data.
      * @param uri a non-null string
      * @param type a non-null string
-     * @return
+     * @return a RelatedResource object or null if the parameters are invalid
      */
     public static RelatedResource createRelatedResource(String uri, String type) {
         if ((uri == null) || (type == null))
@@ -63,8 +63,8 @@ public class RelatedResource extends AbstractXmlSubtree {
 
     /**
      * parse the xml data and set the according class variables
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the XML element is null
      */
     @Override
     protected void parseData(Element xml) throws Exception {
@@ -88,7 +88,7 @@ public class RelatedResource extends AbstractXmlSubtree {
 
     /**
      * set the related resource's uri
-     * @param uri
+     * @param uri URI of the related resource
      */
     public void setUri(String uri) {
         this.uri.setValue(uri);
@@ -96,7 +96,7 @@ public class RelatedResource extends AbstractXmlSubtree {
 
     /**
      * get the uri of the related resource
-     * @return
+     * @return URI of the related resource
      */
     public String getUri() {
         return this.uri.getValue();
@@ -112,7 +112,7 @@ public class RelatedResource extends AbstractXmlSubtree {
 
     /**
      * get the related resource's type
-     * @return
+     * @return resource type stored in the XML
      */
     public String getType() {
         return this.type.getValue();
@@ -120,8 +120,8 @@ public class RelatedResource extends AbstractXmlSubtree {
 
     /**
      * comparison of a RelatedResource object with another object
-     * @param obj
-     * @return
+     * @param obj object to compare with this one
+     * @return true if the URI and type are equal
      */
     @Override
     public boolean equals(Object obj) {

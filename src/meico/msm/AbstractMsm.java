@@ -24,7 +24,7 @@ public abstract class AbstractMsm extends meico.xml.XmlBase {
     /**
      * constructor
      *
-     * @param document the data as XOM Document
+     * @param document data as XOM Document
      */
     public AbstractMsm(Document document) {
         super(document);
@@ -33,9 +33,11 @@ public abstract class AbstractMsm extends meico.xml.XmlBase {
     /**
      * constructor
      *
-     * @param file the data file to be read
-     * @throws IOException
-     * @throws ParsingException
+     * @param file data file to be read
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
+     * @throws SAXException if a SAX parser cannot be initialized
+     * @throws ParserConfigurationException if a parser with the required settings cannot be created
      */
     public AbstractMsm(File file) throws IOException, ParsingException, SAXException, ParserConfigurationException {
         super(file);
@@ -43,10 +45,13 @@ public abstract class AbstractMsm extends meico.xml.XmlBase {
 
     /**
      * constructor
-     * @param file
-     * @param validate
-     * @throws IOException
-     * @throws ParsingException
+     * @param file input file
+     * @param validate whether to validate the XML against the schema
+     * @param schema URL of the validation schema
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
+     * @throws SAXException if a SAX parser cannot be initialized
+     * @throws ParserConfigurationException if a parser with the required settings cannot be created
      */
     public AbstractMsm(File file, boolean validate, URL schema) throws IOException, ParsingException, SAXException, ParserConfigurationException {
         super(file, validate, schema);
@@ -55,8 +60,10 @@ public abstract class AbstractMsm extends meico.xml.XmlBase {
     /**
      * constructor
      * @param xml xml code as UTF8 String
-     * @throws IOException
-     * @throws ParsingException
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
+     * @throws ParserConfigurationException if a parser with the required settings cannot be created
+     * @throws SAXException if a SAX parser cannot be initialized
      */
     public AbstractMsm(String xml) throws IOException, ParsingException, ParserConfigurationException, SAXException {
         super(xml);
@@ -67,8 +74,10 @@ public abstract class AbstractMsm extends meico.xml.XmlBase {
      * @param xml xml code as UTF8 String
      * @param validate validate the code?
      * @param schema can be null
-     * @throws IOException
-     * @throws ParsingException
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
+     * @throws ParserConfigurationException if a parser with the required settings cannot be created
+     * @throws SAXException if a SAX parser cannot be initialized
      */
     public AbstractMsm(String xml, boolean validate, URL schema) throws IOException, ParsingException, ParserConfigurationException, SAXException {
         super(xml, validate, schema);
@@ -77,8 +86,8 @@ public abstract class AbstractMsm extends meico.xml.XmlBase {
     /**
      * constructor
      * @param inputStream read from this input stream
-     * @throws IOException
-     * @throws ParsingException
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
      */
     public AbstractMsm(InputStream inputStream) throws IOException, ParsingException {
         super(inputStream);
@@ -87,10 +96,10 @@ public abstract class AbstractMsm extends meico.xml.XmlBase {
     /**
      * constructor
      * @param inputStream read from this input stream
-     * @param validate
+     * @param validate whether to validate the XML against the schema
      * @param schema can be null
-     * @throws IOException
-     * @throws ParsingException
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
      */
     public AbstractMsm(InputStream inputStream, boolean validate, URL schema) throws IOException, ParsingException {
         super(inputStream, validate, schema);
@@ -99,11 +108,11 @@ public abstract class AbstractMsm extends meico.xml.XmlBase {
     /**
      * Generate a "raw" part element with its corresponding attributes and empty "header" and "dated" environments.
      * This element is not added to the document! It is up to the application to do this.
-     * @param name
-     * @param number
-     * @param midiChannel
-     * @param midiPort
-     * @return the part element just generated
+     * @param name name of the entry
+     * @param number identifying number
+     * @param midiChannel MIDI channel number
+     * @param midiPort MIDI port number
+     * @return part element just generated
      */
     protected static Element makePart(String name, String number, int midiChannel, int midiPort) {
         Element part = new Element("part");
@@ -121,11 +130,11 @@ public abstract class AbstractMsm extends meico.xml.XmlBase {
     /**
      * Generate a "raw" part element with its corresponding attributes and empty "header" and "dated" environments.
      * This element is not added to the document! It is up to the application to do this.
-     * @param name
-     * @param number
-     * @param midiChannel
-     * @param midiPort
-     * @return the part element just generated
+     * @param name name of the entry
+     * @param number identifying number
+     * @param midiChannel MIDI channel number
+     * @param midiPort MIDI port number
+     * @return part element just generated
      */
     public static Element makePart(String name, int number, int midiChannel, int midiPort) {
         return AbstractMsm.makePart(name, String.valueOf(number), midiChannel, midiPort);
@@ -133,10 +142,10 @@ public abstract class AbstractMsm extends meico.xml.XmlBase {
 
     /**
      * search the given map for the first element with local-name name at or after the given date
-     * @param name
-     * @param date
-     * @param map
-     * @return
+     * @param name name of the entry
+     * @param date position on the musical timeline, in ticks
+     * @param map map to read or update
+     * @return first matching element at or after the date, or null if none exists
      */
     public static Element getElementAtAfter(String name, double date, Element map) {
         Elements es;
@@ -155,9 +164,9 @@ public abstract class AbstractMsm extends meico.xml.XmlBase {
 
     /**
      * search the given map and find the first element at or after the given date
-     * @param date
-     * @param map
-     * @return
+     * @param date position on the musical timeline, in ticks
+     * @param map map to read or update
+     * @return first matching element at or after the date, or null if none exists
      */
     public static Element getElementAtAfter(double date, Element map) {
         return Msm.getElementAtAfter("", date, map);
@@ -165,10 +174,10 @@ public abstract class AbstractMsm extends meico.xml.XmlBase {
 
     /**
      * search the given map and find the last element with the given local-name name before or at the given date
-     * @param name
-     * @param date
-     * @param map
-     * @return
+     * @param name name of the entry
+     * @param date position on the musical timeline, in ticks
+     * @param map map to read or update
+     * @return last matching element at or before the date, or null if none exists
      */
     public static Element getElementBeforeAt(String name, double date, Element map) {
         Elements es;
@@ -188,9 +197,9 @@ public abstract class AbstractMsm extends meico.xml.XmlBase {
 
     /**
      * search the given map and find the last element before or at the given date
-     * @param date
-     * @param map
-     * @return
+     * @param date position on the musical timeline, in ticks
+     * @param map map to read or update
+     * @return last matching element at or before the date, or null if none exists
      */
     public static Element getElementBeforeAt(double date, Element map) {
         return Msm.getElementBeforeAt("", date, map);

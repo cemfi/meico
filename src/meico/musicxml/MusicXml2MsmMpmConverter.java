@@ -47,7 +47,7 @@ public class MusicXml2MsmMpmConverter {
 
     /**
      * start the conversion process
-     * @param musicXml
+     * @param musicXml MusicXML score to convert
      * @return a pair of Msm and Mpm instances; these can be null if an error occurs
      */
     public KeyValue<Msm, Mpm> convert(MusicXml musicXml) {

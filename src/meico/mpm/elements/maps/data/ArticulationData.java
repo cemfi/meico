@@ -39,7 +39,7 @@ public class ArticulationData {
 
     /**
      * create a copy of this object
-     * @return
+     * @return a deep copy of this ArticulationData
      */
     @Override
     public ArticulationData clone() {
@@ -151,7 +151,7 @@ public class ArticulationData {
 
     /**
      * apply this articulationData to the specified MSM note element
-     * @param note
+     * @param note note to process
      * @return true if the date changed, as this might require the map to be reordered
      */
     public boolean articulateNote(Element note) {

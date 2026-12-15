@@ -23,7 +23,7 @@ public class SvgCollection {
 
     /**
      * constructor
-     * @param svgs
+     * @param svgs pages in score order
      */
     public SvgCollection(ArrayList<Svg> svgs) {
         this.svgs = svgs;
@@ -31,7 +31,7 @@ public class SvgCollection {
 
     /**
      * set a title for this collection
-     * @param title
+     * @param title title of the score
      */
     public void setTitle(String title) {
         this.title = title;
@@ -39,7 +39,7 @@ public class SvgCollection {
 
     /**
      * get the title of this collection
-     * @return
+     * @return title of the collection
      */
     public String getTitle() {
         return this.title;
@@ -47,7 +47,7 @@ public class SvgCollection {
 
     /**
      * returns the number of SVGs in this collection
-     * @return
+     * @return number of SVG pages
      */
     public int size() {
         return this.svgs.size();
@@ -55,7 +55,7 @@ public class SvgCollection {
 
     /**
      * add an SVG to the collection
-     * @param svg
+     * @param svg SVG page
      */
     public void add(Svg svg) {
         this.svgs.add(svg);
@@ -63,8 +63,8 @@ public class SvgCollection {
 
     /**
      * remove an SVG from the collection
-     * @param index
-     * @return the Svg that was removed from the list
+     * @param index zero-based index
+     * @return Svg that was removed from the list
      */
     public Svg removeSvg(int index) {
         return this.svgs.remove(index);
@@ -72,7 +72,7 @@ public class SvgCollection {
 
     /**
      * remove an SVG from the collection
-     * @param svg
+     * @param svg SVG page
      * @return true if this list contained the specified element
      */
     public boolean removeSvg(Svg svg) {
@@ -81,7 +81,7 @@ public class SvgCollection {
 
     /**
      * is there some data in this collection?
-     * @return
+     * @return true if there are no SVG pages
      */
     public boolean isEmpty() {
         return this.svgs.size() == 0;
@@ -89,8 +89,8 @@ public class SvgCollection {
 
     /**
      * access the element at the specified index
-     * @param index
-     * @return
+     * @param index zero-based index
+     * @return SVG page at the specified index
      */
     public Svg get(int index) {
         return this.svgs.get(index);
@@ -98,7 +98,7 @@ public class SvgCollection {
 
     /**
      * a getter to access the collection of SVGs
-     * @return
+     * @return live list of SVG pages
      */
     public ArrayList<Svg> getSvgs() {
         return this.svgs;
@@ -122,8 +122,8 @@ public class SvgCollection {
     /**
      * writes the SVGs to files (filename should include the path and the extension, page numbers will be added automatically)
      *
-     * @param filename the filename string; it should include the path and the extension, page numbers will be added automatically
-     * @return
+     * @param filename filename string; it should include the path and the extension, page numbers will be added automatically
+     * @return true if all pages were written successfully
      */
     public boolean writeSvgs(String filename) {
         String name = Helper.getFilenameWithoutExtension(filename);

@@ -19,7 +19,7 @@ import java.util.ArrayList;
 public class MetricalAccentuationMap extends GenericMap {
     /**
      * constructor, generates an empty MetricalAccentuationMap
-     * @throws Exception
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private MetricalAccentuationMap() throws Exception {
         super("metricalAccentuationMap");
@@ -27,8 +27,8 @@ public class MetricalAccentuationMap extends GenericMap {
 
     /**
      * constructor, generates an instance from xml code
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private MetricalAccentuationMap(Element xml) throws Exception {
         super(xml);
@@ -36,7 +36,7 @@ public class MetricalAccentuationMap extends GenericMap {
 
     /**
      * MetricalAccentuationMap factory
-     * @return
+     * @return new MetricalAccentuationMap, or null if creation fails
      */
     public static MetricalAccentuationMap createMetricalAccentuationMap() {
         MetricalAccentuationMap d;
@@ -51,8 +51,8 @@ public class MetricalAccentuationMap extends GenericMap {
 
     /**
      * MetricalAccentuationMap factory
-     * @param xml
-     * @return
+     * @param xml XML element defining the MetricalAccentuationMap
+     * @return new MetricalAccentuationMap, or null if creation fails
      */
     public static MetricalAccentuationMap createMetricalAccentuationMap(Element xml) {
         MetricalAccentuationMap d;
@@ -67,7 +67,7 @@ public class MetricalAccentuationMap extends GenericMap {
 
     /**
      * set the data of this object, this parses the xml element and generates the according data structure
-     * @param xml
+     * @param xml source XML element
      */
     protected void parseData(Element xml) throws Exception {
         super.parseData(xml);
@@ -76,12 +76,12 @@ public class MetricalAccentuationMap extends GenericMap {
 
     /**
      * add an accentuationPattern element to the map
-     * @param date
+     * @param date position on the musical timeline, in ticks
      * @param accentuationPatternDefName a reference to an accentuationPatternDef
-     * @param scale
-     * @param loop
+     * @param scale multiplier to apply
+     * @param loop whether to repeat the pattern
      * @param stickToMeasures restart the pattern with every measure when this is set true (default behavior even if it is not specified)
-     * @return
+     * @return index of the new accentuation pattern, or -1 if it cannot be added
      */
     public int addAccentuationPattern(double date, String accentuationPatternDefName, double scale, boolean loop, boolean stickToMeasures) {
         Element e = new Element("accentuationPattern", Mpm.MPM_NAMESPACE);
@@ -97,11 +97,11 @@ public class MetricalAccentuationMap extends GenericMap {
 
     /**
      * add an accentuationPattern element to the map
-     * @param date
+     * @param date position on the musical timeline, in ticks
      * @param accentuationPatternDefName a reference to an accentuationPatternDef
-     * @param scale
-     * @param loop
-     * @return
+     * @param scale multiplier to apply
+     * @param loop whether to repeat the pattern
+     * @return index of the new accentuation pattern, or -1 if it cannot be added
      */
     public int addAccentuationPattern(double date, String accentuationPatternDefName, double scale, boolean loop) {
         Element e = new Element("accentuationPattern", Mpm.MPM_NAMESPACE);
@@ -116,10 +116,10 @@ public class MetricalAccentuationMap extends GenericMap {
 
     /**
      * add an accentuationPattern element to the map
-     * @param date
+     * @param date position on the musical timeline, in ticks
      * @param accentuationPatternDefName a reference to an accentuationPatternDef
-     * @param scale
-     * @return
+     * @param scale multiplier to apply
+     * @return index of the new accentuation pattern, or -1 if it cannot be added
      */
     public int addAccentuationPattern(double date, String accentuationPatternDefName, double scale) {
         Element e = new Element("accentuationPattern", Mpm.MPM_NAMESPACE);
@@ -134,7 +134,7 @@ public class MetricalAccentuationMap extends GenericMap {
     /**
      * add an accentuationPattern element to the map
      * @param data xml data will be ignored (use addElement() instead to add an xml representation)
-     * @return
+     * @return index of the new accentuation pattern, or -1 if it cannot be added
      */
     public int addAccentuationPattern(MetricalAccentuationData data) {
         Element e = new Element("accentuationPattern", Mpm.MPM_NAMESPACE);
@@ -165,8 +165,8 @@ public class MetricalAccentuationMap extends GenericMap {
 
     /**
      * get the accentuation data for a specified date
-     * @param date
-     * @return
+     * @param date position on the musical timeline, in ticks
+     * @return metrical accentuation active at the date, or null if none applies
      */
     private MetricalAccentuationData getMetricalAccentuationDataAt(double date) {
         for (int i = this.getElementIndexBeforeAt(date); i >= 0; --i) {
@@ -179,8 +179,8 @@ public class MetricalAccentuationMap extends GenericMap {
 
     /**
      * this collects the metrical accentuation data of a specified element in this map, given via the index number
-     * @param index
-     * @return the metrical accentuation data or null if the indexed element is invalid (or a style switch)
+     * @param index zero-based index
+     * @return metrical accentuation data or null if the indexed element is invalid (or a style switch)
      */
     public MetricalAccentuationData getMetricalAccentuationDataOf(int index) {
         if (this.elements.isEmpty() || (index < 0))
@@ -242,7 +242,7 @@ public class MetricalAccentuationMap extends GenericMap {
     /**
      * a helper method to retrieve the date at which the indexed accentuationPattern instruction ends, which is either the date of the subsequent instruction or Double.MAX_VALUE
      * @param index index of the current accentuationPattern instruction for which the end date is needed
-     * @return
+     * @return date where the instruction ends
      */
     private double getEndDate(int index) {
         // get the date of the subsequent accentuationPattern element
@@ -258,9 +258,9 @@ public class MetricalAccentuationMap extends GenericMap {
 
     /**
      * on the basis of this metricalAccentuationMap, apply the accentuations to all velocity attributes of each map element
-     * @param map the map (preferably an MSM score) to which the metrical accentuations should be applied
-     * @param timeSignatureMap
-     * @param ppq
+     * @param map map (preferably an MSM score) to which the metrical accentuations should be applied
+     * @param timeSignatureMap map of time signature changes
+     * @param ppq timing resolution in pulses per quarter note
      */
     public void renderMetricalAccentuationToMap(GenericMap map, GenericMap timeSignatureMap, int ppq){
         if ((map == null) || this.elements.isEmpty())
@@ -341,10 +341,10 @@ public class MetricalAccentuationMap extends GenericMap {
 
     /**
      * on the basis of the specified metricalAccentuationMap, apply the accentuations to all velocity attributes of each map element;
-     * @param map
-     * @param metricalAccentuationMap
-     * @param timeSignatureMap
-     * @param ppq
+     * @param map map to read or update
+     * @param metricalAccentuationMap map of metrical accent patterns
+     * @param timeSignatureMap map of time signature changes
+     * @param ppq timing resolution in pulses per quarter note
      */
     public static void renderMetricalAccentuationToMap(GenericMap map, MetricalAccentuationMap metricalAccentuationMap, GenericMap timeSignatureMap, int ppq) {
         if (metricalAccentuationMap != null)

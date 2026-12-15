@@ -29,7 +29,7 @@ public class OrnamentDictionary {
 
     /**
      * returns the ornamentLookup with ornamentName to alterations
-     * @return
+     * @return lookup table mapping ornament names to alteration sequences
      */
     public HashMap<String, List<String>> getOrnamentLookup() {
         return ornamentLookup;
@@ -37,7 +37,7 @@ public class OrnamentDictionary {
 
     /**
      * checks if the lookUp has alterations for the given ornamentName
-     * @param ornamentName
+     * @param ornamentName name to check in the lookup table
      * @return true if ornamentName is in the lookUp, false otherwise
      */
     public Boolean has(String ornamentName) {
@@ -46,7 +46,7 @@ public class OrnamentDictionary {
 
     /**
      * return the alterations for the given ornamentName, null if no alterations are found
-     * @param ornamentName
+     * @param ornamentName name of the ornament whose alterations are requested
      * @return alterations of ornamentName, or null
      */
     public List<String> get(String ornamentName) {
@@ -58,6 +58,7 @@ public class OrnamentDictionary {
 
     /**
      * creates the lookUp table with ornament descriptions. Names for lookUp are identical to getOrnamentFullName results
+     * @throws IOException if reading or closing the ornament dictionary stream fails
      */
     private void createOrnamentLookUp() throws IOException, NullPointerException {
         this.ornamentLookup = new HashMap<String, List<String>>();

@@ -12,7 +12,7 @@ import java.util.*;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * This class adds ornamentExpansions for ornaments, by creating notes to be played within a <supplied></supplied> after the principal note.
+ * This class adds ornamentExpansions for ornaments, by creating notes to be played within a "supplied" addition after the principal note.
  * This is mainly for rendering via MPM.
  * These ornamentExpansions are inserted into the given MEI (the original MEI file stays untouched).
  * @author Lars Engeln
@@ -34,7 +34,7 @@ public class MeiOrnamentExpander {
 
     /**
      * constructor
-     * @param mei the MEI to be expanded
+     * @param mei MEI to be expanded
      */
     public MeiOrnamentExpander(Mei mei) {
         try {
@@ -57,8 +57,8 @@ public class MeiOrnamentExpander {
 
     /**
      * adds expanded readings for ornaments
-     * @param mei the MEI to be expanded
-     * @return the expanded ornaments.
+     * @param mei MEI to be expanded
+     * @return expanded ornaments.
      */
     public Mei expandOrnaments(Mei mei) {
         if (mei == null) {
@@ -94,7 +94,7 @@ public class MeiOrnamentExpander {
 
     /**
      * iterates the MEI XML tree to identify supported elements to get expanded
-     * @param root
+     * @param root root element to process
      */
     private void expandOrnaments(Element root) {
         Elements es = root.getChildElements();                                  // all child elements of root
@@ -167,9 +167,9 @@ public class MeiOrnamentExpander {
 
     /**
      * searches for the element with the given id in the list of elements
-     * @param elements
-     * @param id
-     * @return the element with the given id, or null if no such element is found
+     * @param elements XML elements to process
+     * @param id XML ID of the element
+     * @return element with the given id, or null if no such element is found
      */
     private MeiElement getElementWithId(ArrayList<MeiElement> elements, String id) {
         for(MeiElement element : elements) {
@@ -183,7 +183,7 @@ public class MeiOrnamentExpander {
      * searches for the corresponding principal note of a grace note, by searching for slurs and surrounding notes.
      * If no slur is found, the grace note is before the principal note if there is a following note,
      * and after if there is a previous note. If both are found, the grace note is places according to "unacc"/"acc"
-     * @param element
+     * @param element XML element to inspect or process
      * @param graceIsBefore true if grace is before corresponding, false if is after
      * @param graceNotes to expand.
      * @return true if grace is before corresponding, false if is after
@@ -297,7 +297,7 @@ public class MeiOrnamentExpander {
      * expands a grace note or a graceGrp to an OrnamentExpansion,
      * by searching for the corresponding principal note.
      * The OrnamentExpansion is inserted into the given MEI (the original MEI file stays untouched).
-     * @param element
+     * @param element XML element to inspect or process
      */
     private void expandGrace(MeiElement element) {
         Map<String, MeiElement> notes = this.collectAllNotes(element);
@@ -349,7 +349,7 @@ public class MeiOrnamentExpander {
     /**
      * Recursively collects all note and chord elements from the given MeiElement.
      * Traverses the entire element tree regardless of nesting depth.
-     * @param element the element to collect notes from
+     * @param element element to collect notes from
      * @return a list of all MeiElement notes and chords found
      */
     private Map<String, MeiElement> collectAllNotes(MeiElement element) {
@@ -372,8 +372,8 @@ public class MeiOrnamentExpander {
 
     /**
      * returns the element's "full"name, e.g. "upper mordent", "lower turn", "double cadence lower prefix"
-     * @param element
-     * @return
+     * @param element XML element to inspect or process
+     * @return resolved ornament name
      */
     private String getOrnamentFullName(MeiElement element) {
         String form = element.get("form");
@@ -391,8 +391,8 @@ public class MeiOrnamentExpander {
     }
     /**
      * returns the element's "full"name from the symbol's glyphName, e.g. "double cadence lower prefix"
-     * @param symbol
-     * @return
+     * @param symbol notation symbol to process
+     * @return ornament name derived from the glyph, or null if it is unrecognized
      */
     private String getOrnamentFullNameFromSymbol(MeiElement symbol) {
         if(symbol == null)
@@ -410,7 +410,7 @@ public class MeiOrnamentExpander {
 
     /**
      * checks and prepares the OrnamentExpansion creation, and calls (if sufficient) createOrnamentExpansion
-     * @param element
+     * @param element XML element to inspect or process
      */
     private void expandOrnamentsElement(Element element) {
         MeiElement ornament = new MeiElement(element);
@@ -450,12 +450,12 @@ public class MeiOrnamentExpander {
     }
 
     /**
-     * creates an OrnamentExpansion with ornamentName for the ornament, by creating notes to be played within a <supplied></supplied> addition after the principal note.
+     * creates an OrnamentExpansion with ornamentName for the ornament, by creating notes to be played within a "supplied" addition after the principal note.
      * This OrnamentExpansion is inserted into the given MEI (the original MEI file stays untouched).
-     * @param ornamentName
-     * @param principalNote
-     * @param ornament
-     * @return
+     * @param ornamentName name used to look up the ornament
+     * @param principalNote principal note to ornament
+     * @param ornament ornament to process
+     * @return expanded ornament notes and their group information
      */
     private OrnamentExpansion createOrnamentExpansion(String ornamentName, MeiElement principalNote, MeiElement ornament) {
         OrnamentExpansion ornamentExpansion = new OrnamentExpansion();
@@ -538,9 +538,9 @@ public class MeiOrnamentExpander {
 
     /**
      * returns the halfsteps between principalNote and auxiliryNote
-     * @param principalNote
-     * @param auxiliaryNote
-     * @return
+     * @param principalNote principal note to ornament
+     * @param auxiliaryNote auxiliary note of the ornament
+     * @return distance between the pitches in semitones
      */
     private double getHalfstepsBetween(MeiElement principalNote, MeiElement auxiliaryNote) {
         double halfsteps = 0.0;
@@ -559,8 +559,8 @@ public class MeiOrnamentExpander {
 
     /**
      * returns the current accid for the note. If note has no accid, the measure's accid (with fallback to the current key) will be returned.
-     * @param note
-     * @return the current accid as string.
+     * @param note note to process
+     * @return current accid as string.
      */
     private String getCurrentAccid(MeiElement note) {
         if(note.has("accid"))
@@ -579,9 +579,9 @@ public class MeiOrnamentExpander {
 
     /**
      * sets the accid(.ges) Attribute for having these information explicitly in the resulting ornaments ornamentExpansion notes. This simplifies OrnamentExpansion merging.
-     * @param note
-     * @param accid
-     * @param setAccidToo
+     * @param note note to process
+     * @param accid accidental
+     * @param setAccidToo whether to set the accidental as well
      */
     private static void setAccidGes(MeiElement note, String accid, boolean setAccidToo) {
         if(accid == null)
@@ -594,8 +594,8 @@ public class MeiOrnamentExpander {
 
     /**
      * flattens the XML tree of a graceGrp to a simple list of graceGrps. Elements like notes not being in a graceGrp will get grouped ("grp1 note1 note2 grp2 note3" will become "grp1 grp3 grp2 grp4").
-     * @param element
-     * @return
+     * @param element XML element to inspect or process
+     * @return grace groups after flattening nested groups
      */
     private ArrayList<MeiElement> flattenGraceGrp(MeiElement element) {
         ArrayList<MeiElement> children = element.getChildrenAsMeiElements();
@@ -624,9 +624,9 @@ public class MeiOrnamentExpander {
 
     /**
      * appends the ornamentExpansion directly after the principal Note in the MEI (the original MEI file stays untouched).
-     * @param principalNote
-     * @param ornamentExpansion
-     * @param atEnd
+     * @param principalNote principal note to ornament
+     * @param ornamentExpansion expanded notes and their ornament settings
+     * @param atEnd whether to insert after entries at the same date
      */
     private void appendOrnamentExpansion(MeiElement principalNote, OrnamentExpansion ornamentExpansion, boolean atEnd) {
         OrnamentExpansion existingOrnamentExpansion = ornamentExpansions.get(principalNote.getId());
@@ -650,8 +650,8 @@ public class MeiOrnamentExpander {
 
     /**
      * resolves combined ornaments (ornaments for the same principle note, that are written on top of each other) that refer with "prev"/"next" (hopefully) to each other
-     * @param ornament
-     * @return
+     * @param ornament ornament to process
+     * @return true if the ornament is part of a recognized combination
      */
     private boolean checkForCombinedOrnaments(MeiElement ornament) {
         if(prevOrnams.contains(ornament.getId())) // I found myself, so I have been expanded already
@@ -671,7 +671,7 @@ public class MeiOrnamentExpander {
 
     /**
      * checks and processes already occurred "next" ornament, if the just processed ornament has a "next".
-     * @param ornament
+     * @param ornament ornament to process
      */
     private void checkForNextOrnament(MeiElement ornament) {
         if(nextOrnams.get(ornament.getId()) != null)
@@ -686,6 +686,7 @@ public class MeiOrnamentExpander {
 
     /**
      * creates the lookUp table with ornament descriptions. Names for lookUp are identical to getOrnamentFullName results
+     * @throws IOException if reading the ornament dictionary fails
      */
     private void createOrnamentLookUp() throws IOException, NullPointerException {
         this.ornamentLookup = new HashMap<String, List<String>>();

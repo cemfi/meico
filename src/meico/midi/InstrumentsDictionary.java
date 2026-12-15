@@ -48,6 +48,7 @@ public class InstrumentsDictionary {
 
     /**
      * The constructor. It reads the dictionary file with all the instrument name strings.
+     * @throws IOException if reading the MIDI instrument dictionary fails
      */
     public InstrumentsDictionary() throws IOException, NullPointerException {
         this.dict = new HashMap<String, Short>();
@@ -88,7 +89,7 @@ public class InstrumentsDictionary {
     /**
      * This method parses the input string name and outputs its corresponding midi program change number. This is based on the Normalized Levenshtein distance between the input string and the strings in the instrument names dictionary.
      * @param name an instrument's name string
-     * @return the suggested midi program change number; if instrument unknown, output is 0 (Acoustic Grand Piano)
+     * @return suggested midi program change number; if instrument unknown, output is 0 (Acoustic Grand Piano)
      */
     public short getProgramChange(String name) {
         return this.getProgramChange(name, NormalizedLevenshtein);
@@ -97,8 +98,8 @@ public class InstrumentsDictionary {
     /**
      *
      * @param name an instrument's name string
-     * @param distanceMethod the distance method which the identification of the instrument in the dictionary is based on
-     * @return the suggested midi program change number; if instrument unknown, output is 0 (Acoustic Grand Piano)
+     * @param distanceMethod distance method which the identification of the instrument in the dictionary is based on
+     * @return suggested midi program change number; if instrument unknown, output is 0 (Acoustic Grand Piano)
      */
     public short getProgramChange(String name, byte distanceMethod) {
         if (name.isEmpty())                                         // if the name string is empty
@@ -205,8 +206,8 @@ public class InstrumentsDictionary {
 
     /**
      * given a program change number, return the instrument's name, i.e. the first string that is associated with this pc number in the dictionary
-     * @param programChangeNumber
-     * @return the instrument's name or an empty string if not found in the dictionary
+     * @param programChangeNumber MIDI program number to select
+     * @return instrument's name or an empty string if not found in the dictionary
      */
     public static String getInstrumentName(short programChangeNumber) {
         return InstrumentsDictionary.getInstrumentName(programChangeNumber, false);
@@ -214,9 +215,9 @@ public class InstrumentsDictionary {
 
     /**
      * given a program change number, return the instrument's name
-     * @param programChangeNumber
+     * @param programChangeNumber MIDI program number to select
      * @param useGmDefaultNames if false the names are taken from the instruments dictionary
-     * @return the instrument's name or an empty string if not found in the dictionary
+     * @return instrument's name or an empty string if not found in the dictionary
      */
     public static String getInstrumentName(short programChangeNumber, boolean useGmDefaultNames) {
         if (useGmDefaultNames)

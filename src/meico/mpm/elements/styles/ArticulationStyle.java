@@ -18,8 +18,8 @@ import java.util.UUID;
 public class ArticulationStyle extends GenericStyle<ArticulationDef> {
     /**
      * this constructor generates an empty styleDef for dynamicsDefs to be added subsequently
-     * @param name
-     * @throws Exception
+     * @param name name of the entry
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private ArticulationStyle(String name) throws Exception {
         super(name);
@@ -27,8 +27,8 @@ public class ArticulationStyle extends GenericStyle<ArticulationDef> {
 
     /**
      * this constructor generates the object from xml input
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private ArticulationStyle(Element xml) throws Exception {
         super(xml);
@@ -36,8 +36,8 @@ public class ArticulationStyle extends GenericStyle<ArticulationDef> {
 
     /**
      * ArticulationStyle factory
-     * @param name
-     * @return
+     * @param name name of the entry
+     * @return new ArticulationStyle, or null if creation fails
      */
     public static ArticulationStyle createArticulationStyle(String name) {
         ArticulationStyle articulationStyle;
@@ -52,9 +52,9 @@ public class ArticulationStyle extends GenericStyle<ArticulationDef> {
 
     /**
      * ArticulationStyle factory
-     * @param name
-     * @param id
-     * @return
+     * @param name name of the entry
+     * @param id XML ID of the element
+     * @return new ArticulationStyle, or null if creation fails
      */
     public static ArticulationStyle createArticulationStyle(String name, String id) {
         ArticulationStyle articulationStyle;
@@ -70,8 +70,8 @@ public class ArticulationStyle extends GenericStyle<ArticulationDef> {
 
     /**
      * ArticulationStyle factory
-     * @param xml
-     * @return
+     * @param xml XML element defining the ArticulationStyle
+     * @return new ArticulationStyle, or null if creation fails
      */
     public static ArticulationStyle createArticulationStyle(Element xml) {
         ArticulationStyle articulationStyle;
@@ -86,7 +86,7 @@ public class ArticulationStyle extends GenericStyle<ArticulationDef> {
 
     /**
      * set the data of this object, this parses the xml element and generates the according data structure
-     * @param xml
+     * @param xml source XML element
      */
     protected void parseData(Element xml) throws Exception {
         super.parseData(xml);

@@ -25,6 +25,7 @@ public class Midi {
 
     /**
      * the most primitive constructor creates an empty MIDI sequence with default PPQ of 720
+     * @throws InvalidMidiDataException if the MIDI data is invalid
      */
     public Midi() throws InvalidMidiDataException {
         this(720);
@@ -32,6 +33,8 @@ public class Midi {
 
     /**
      * constructor, creates an empty MIDI sequence with the given PPQ timing resolution
+     * @param ppq timing resolution in pulses per quarter note
+     * @throws InvalidMidiDataException if the MIDI data is invalid
      */
     public Midi(int ppq) throws InvalidMidiDataException {
         this.sequence = new Sequence(Sequence.PPQ, ppq);
@@ -40,7 +43,7 @@ public class Midi {
     /**
      * constructor, instantiates a Midi object from a sequence and sets the midi file (a possibly existing file is not loaded and writeMidi() will overwrite it)
      *
-     * @param sequence the sequence from which to instantiate the object
+     * @param sequence sequence from which to instantiate the object
      * @param midifile target midi file
      */
     public Midi(Sequence sequence, File midifile) {
@@ -51,7 +54,7 @@ public class Midi {
     /**
      * constructor, instantiates this class from a midi sequence
      *
-     * @param sequence
+     * @param sequence sequence to play or process
      */
     public Midi(Sequence sequence) {
         this.sequence = sequence;
@@ -59,9 +62,9 @@ public class Midi {
 
     /**
      * this constructor instantiates a Midi object from a midi file
-     * @param midifile
-     * @throws InvalidMidiDataException
-     * @throws IOException
+     * @param midifile MIDI file to load
+     * @throws InvalidMidiDataException if the MIDI data is invalid
+     * @throws IOException if an I/O error occurs while reading the input
      */
     public Midi(File midifile) throws InvalidMidiDataException, IOException {
         this.readMidiFile(midifile);
@@ -69,9 +72,9 @@ public class Midi {
 
     /**
      * read a Midi file into the sequence
-     * @param file
-     * @throws InvalidMidiDataException
-     * @throws IOException
+     * @param file input file
+     * @throws InvalidMidiDataException if the MIDI data is invalid
+     * @throws IOException if an I/O error occurs while reading the input
      */
     protected synchronized void readMidiFile(File file) throws InvalidMidiDataException, IOException {
         this.sequence = MidiSystem.getSequence(file);
@@ -80,7 +83,7 @@ public class Midi {
 
     /**
      * check if there is any midi data in the sequence
-     * @return
+     * @return true if no MIDI sequence is loaded
      */
     public boolean isEmpty() {
         return (this.sequence == null);
@@ -89,7 +92,7 @@ public class Midi {
     /**
      * this getter returns the File object
      *
-     * @return the midi file
+     * @return midi file
      */
     public File getFile() {
         return this.file;
@@ -98,7 +101,7 @@ public class Midi {
     /**
      * with this setter a new filename can be set
      *
-     * @param filename the filename including the full path and .mid extension
+     * @param filename filename including the full path and .mid extension
      */
     public synchronized void setFile(String filename) {
         this.file = new File(filename);
@@ -106,7 +109,7 @@ public class Midi {
 
     /**
      * a setter to set the file
-     * @param file
+     * @param file file to associate with this sequence
      */
     public synchronized void setFile(File file) {
         this.file = file;
@@ -114,7 +117,7 @@ public class Midi {
 
     /**
      * determine the standard midi file format (0, 1 or 2) of the current midi file/sequence
-     * @return
+     * @return MIDI file type used for export
      */
     public synchronized int getMidiFileFormat() {
         int midiFileType;
@@ -156,7 +159,7 @@ public class Midi {
     /**
      * this getter returns the midi sequence
      *
-     * @return the midi sequence
+     * @return midi sequence
      */
     public Sequence getSequence() {
         return this.sequence;
@@ -164,7 +167,7 @@ public class Midi {
 
     /**
      * this setter set the sequence
-     * @param sequence
+     * @param sequence sequence to play or process
      */
     public synchronized void setSequence(Sequence sequence) {
         this.sequence = sequence;
@@ -172,7 +175,7 @@ public class Midi {
 
     /**
      * Append the provided Midi to this. Differing PPQ will be adapted.
-     * @param midi the Midi of which the sequence should be appended
+     * @param midi Midi of which the sequence should be appended
      */
     public void append(Midi midi) {
         if ((midi == null) || midi.isEmpty())
@@ -206,8 +209,8 @@ public class Midi {
 
     /**
      * this getter returns the timing resolution of the Midi sequence (in PPQ) or throws an exception if the timing concept is not PPQ
-     * @return
-     * @throws Exception
+     * @return timing resolution in pulses per quarter note
+     * @throws Exception if the sequence does not use PPQ timing
      */
     public synchronized int getPPQ() throws Exception {
         if (this.sequence.getDivisionType() == Sequence.PPQ) {
@@ -220,8 +223,8 @@ public class Midi {
      * This method converts the timing basis, i.e., it sets the new ppq value and converts all events' date accordingly.
      * A new MIDI sequence is created which replaces the old one. If the change should also go into the source file,
      * invoke writeMidi().
-     * @param ppq
-     * @throws Exception
+     * @param ppq timing resolution in pulses per quarter note
+     * @throws Exception if the sequence does not use PPQ timing
      */
     public void convertPPQ(int ppq) throws Exception {
         int ppqOld = this.getPPQ();
@@ -248,8 +251,8 @@ public class Midi {
     /**
      * computes the minimal integer timing resolution (in pulses per quarter note) necessary for an accurate representation of the MIDI sequence
      * @param onlyNotes set false to consider all events; set true to consider only noteOn and noteOff events
-     * @return
-     * @throws Exception
+     * @return smallest pulses-per-quarter resolution that preserves event positions
+     * @throws Exception if the sequence does not use PPQ timing
      */
     public int getMinimalPPQ(boolean onlyNotes) throws Exception {
         return Midi.getMinimalPPQ(this.getSequence(), onlyNotes);
@@ -257,10 +260,10 @@ public class Midi {
 
     /**
      * computes the minimal integer timing resolution (in pulses per quarter note) necessary for an accurate representation of the specified sequence
-     * @param sequence
+     * @param sequence sequence to play or process
      * @param onlyNotes set false to consider all events; set true to consider only noteOn and noteOff events
-     * @return
-     * @throws Exception
+     * @return smallest pulses-per-quarter resolution that preserves event positions
+     * @throws Exception if the sequence does not use PPQ timing
      */
     public static int getMinimalPPQ(Sequence sequence, boolean onlyNotes) throws Exception {
         if (sequence == null)
@@ -294,7 +297,7 @@ public class Midi {
 
     /**
      * retrieve the tempo map from the MIDI data
-     * @return
+     * @return tempo map extracted from the MIDI sequence, or null if none can be built
      */
     public synchronized TempoMap getTempoMap() {
         TempoMap tempoMap = TempoMap.createTempoMap();
@@ -321,7 +324,7 @@ public class Midi {
 
     /**
      * returns the length of the midi sequence in ticks
-     * @return
+     * @return length of the MIDI sequence in ticks
      */
     public synchronized long getTickLength() {
         return this.sequence.getTickLength();
@@ -329,7 +332,7 @@ public class Midi {
 
     /**
      * returns the length of the midi sequence in microseconds
-     * @return
+     * @return duration of the sequence in microseconds
      */
     public synchronized long getMicrosecondLength() {
         return this.sequence.getMicrosecondLength();
@@ -337,7 +340,8 @@ public class Midi {
 
     /**
      * print some basic MIDI data to a string
-     * @param sequence
+     * @param sequence sequence to play or process
+     * @return a text listing of the MIDI events, or a message if no sequence is loaded
      */
     public static String print(Sequence sequence) {
         if (sequence == null) {
@@ -391,7 +395,7 @@ public class Midi {
      * In MIDI noteOff events are often encoded as notOn events with velocity 0.
      * With this method these events are converted to real noteOffs.
      * The sequence to be altered is this Midi object's sequence.
-     * @return the number of events changed
+     * @return number of events changed
      */
     public synchronized int noteOns2NoteOffs() {
         return Midi.noteOns2NoteOffs(this.sequence);
@@ -400,8 +404,8 @@ public class Midi {
     /**
      * In MIDI noteOff events are often encoded as notOn events with velocity 0.
      * With this method these events are converted to real noteOffs.
-     * @param sequence the sequence to be altered
-     * @return the number of events changed
+     * @param sequence sequence to be altered
+     * @return number of events changed
      */
     public static int noteOns2NoteOffs(Sequence sequence) {
         int eventsChanged = 0;
@@ -427,7 +431,7 @@ public class Midi {
      * In MIDI noteOff events are often encoded as notOn events with velocity 0.
      * With this method noteOffs are replaced by noteOns.
      * The sequence to be altered is this Midi object's sequence.
-     * @return the number of events changed
+     * @return number of events changed
      */
     public synchronized int noteOffs2NoteOns() {
         return Midi.noteOffs2NoteOns(this.sequence);
@@ -436,8 +440,8 @@ public class Midi {
     /**
      * In MIDI noteOff events are often encoded as notOn events with velocity 0.
      * With this method noteOffs are replaced by noteOns.
-     * @param sequence the sequence to be altered
-     * @return the number of events changed
+     * @param sequence sequence to be altered
+     * @return number of events changed
      */
     public static int noteOffs2NoteOns(Sequence sequence) {
         int eventsChanged = 0;
@@ -461,7 +465,7 @@ public class Midi {
 
     /**
      * adds an offset (in ticks) to all events in this MIDI's sequence
-     * @param offsetInTicks
+     * @param offsetInTicks offset in score ticks
      */
     public void addOffset(long offsetInTicks) {
         if (offsetInTicks == 0)
@@ -477,8 +481,8 @@ public class Midi {
 
     /**
      * this creates a copy of the input sequence
-     * @param sequence the sequence to be cloned
-     * @return the clone of the input sequence or null
+     * @param sequence sequence to be cloned
+     * @return clone of the input sequence or null
      */
     public static Sequence cloneSequence(Sequence sequence) {
         Sequence cloneSeq;
@@ -518,7 +522,7 @@ public class Midi {
 
     /**
      * write the sequence to a midi file with the specified path and filename
-     * @param filename
+     * @param filename path and filename
      * @return true if success, false if an error occurred
      */
     public synchronized boolean writeMidi(String filename) {
@@ -529,7 +533,7 @@ public class Midi {
 
     /**
      * write the sequence to a midi file
-     * @param file
+     * @param file destination MIDI file
      * @return true if success, false if an error occurred
      */
     public synchronized boolean writeMidi(File file) {
@@ -546,7 +550,7 @@ public class Midi {
 
     /**
      * this is an audio file exporter that uses the default soundbank for synthesis
-     * @return
+     * @return rendered audio, or null if rendering fails
      */
     public Audio exportAudio() {
         return this.exportAudio((File) null);
@@ -555,7 +559,7 @@ public class Midi {
     /**
      * this is an audio exporter that uses the specified soundbank or, if null, the default soundbank for synthesis
      * @param soundbankUrl a valid URL to a soundbank file or null to use the default soundbank
-     * @return
+     * @return rendered audio, or null if rendering fails
      */
     public Audio exportAudio(URL soundbankUrl) {
         File soundbankFile = null;
@@ -570,7 +574,7 @@ public class Midi {
     /**
      * this is an audio exporter that uses the specified soundbank or, if null, the default soundbank for synthesis
      * @param soundbankFile a valid soundbank file or null to use the default soundbank
-     * @return
+     * @return rendered audio, or null if rendering fails
      */
     public Audio exportAudio(File soundbankFile) {
         long startTime = System.currentTimeMillis();                            // we measure the time that the conversion consumes
@@ -615,7 +619,7 @@ public class Midi {
     /**
      * this is an audio exporter that uses the specified soundbank for synthesis
      * @param soundbank a Soundbank object or null to use the default soundfont
-     * @return
+     * @return rendered audio, or null if rendering fails
      */
     public Audio exportAudio(Soundbank soundbank) {
         long startTime = System.currentTimeMillis();                            // we measure the time that the conversion consumes
@@ -659,7 +663,7 @@ public class Midi {
 
     /**
      * convert the MIDI data to MSM
-     * @return
+     * @return MSM score converted from the MIDI sequence
      */
     public Msm exportMsm() {
         return this.exportMsm(true, true);
@@ -668,8 +672,8 @@ public class Midi {
     /**
      * convert the MIDI data to MSM
      * @param cleanup set true to return a clean msm file or false to keep all the crap from the conversion process
-     * @param useDefaultInstrumentNames
-     * @return
+     * @param useDefaultInstrumentNames whether to use names from the MIDI instrument dictionary
+     * @return MSM score converted from the MIDI sequence
      */
     public Msm exportMsm(boolean useDefaultInstrumentNames, boolean cleanup) {
         long startTime = System.currentTimeMillis();                            // we measure the time that the conversion consumes

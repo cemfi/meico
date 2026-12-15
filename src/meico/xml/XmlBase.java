@@ -38,7 +38,7 @@ public class XmlBase implements Cloneable {
     /**
      * constructor
      *
-     * @param document the data as XOM Document
+     * @param document data as XOM Document
      */
     public XmlBase(Document document) {
         this.file = null;
@@ -49,9 +49,11 @@ public class XmlBase implements Cloneable {
     /**
      * constructor
      *
-     * @param file the data file to be read
-     * @throws IOException
-     * @throws ParsingException
+     * @param file data file to be read
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
+     * @throws SAXException if a SAX parser cannot be initialized
+     * @throws ParserConfigurationException if a parser with the required settings cannot be created
      */
     public XmlBase(File file) throws IOException, ParsingException, SAXException, ParserConfigurationException {
         this(file, false, null);
@@ -59,11 +61,13 @@ public class XmlBase implements Cloneable {
 
     /**
      * constructor
-     * @param file
-     * @param validate
+     * @param file input file
+     * @param validate whether to validate the XML against the schema
      * @param schema can be null
-     * @throws IOException
-     * @throws ParsingException
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
+     * @throws SAXException if a SAX parser cannot be initialized
+     * @throws ParserConfigurationException if a parser with the required settings cannot be created
      */
     public XmlBase(File file, boolean validate, URL schema) throws IOException, ParsingException, SAXException, ParserConfigurationException {
         this.readFromFile(file, validate, schema);
@@ -72,8 +76,10 @@ public class XmlBase implements Cloneable {
     /**
      * constructor
      * @param xml xml code as UTF8 String
-     * @throws IOException
-     * @throws ParsingException
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
+     * @throws ParserConfigurationException if a parser with the required settings cannot be created
+     * @throws SAXException if a SAX parser cannot be initialized
      */
     public XmlBase(String xml) throws IOException, ParsingException, ParserConfigurationException, SAXException {
         this(xml, false, null);
@@ -84,8 +90,10 @@ public class XmlBase implements Cloneable {
      * @param xml xml code as UTF8 String
      * @param validate validate the code?
      * @param schema can be null
-     * @throws IOException
-     * @throws ParsingException
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
+     * @throws ParserConfigurationException if a parser with the required settings cannot be created
+     * @throws SAXException if a SAX parser cannot be initialized
      */
     public XmlBase(String xml, boolean validate, URL schema) throws IOException, ParsingException, ParserConfigurationException, SAXException {
         SAXParserFactory parserFactory = SAXParserFactory.newInstance();    // create a SAX parser (see https://stackoverflow.com/questions/51072419/how-use-xmlreaderfactory-now-because-this-is-deprecated)
@@ -107,8 +115,8 @@ public class XmlBase implements Cloneable {
     /**
      * constructor
      * @param inputStream read from this input stream
-     * @throws IOException
-     * @throws ParsingException
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
      */
     public XmlBase(InputStream inputStream) throws IOException, ParsingException {
         this(inputStream, false, null);
@@ -117,10 +125,10 @@ public class XmlBase implements Cloneable {
     /**
      * constructor
      * @param inputStream read from this input stream
-     * @param validate
+     * @param validate whether to validate the XML against the schema
      * @param schema can be null
-     * @throws IOException
-     * @throws ParsingException
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
      */
     public XmlBase(InputStream inputStream, boolean validate, URL schema) throws IOException, ParsingException {
         Builder builder = new Builder(false);                    // if the validate argument in the Builder constructor is true, the data should be valid
@@ -135,11 +143,13 @@ public class XmlBase implements Cloneable {
 
     /**
      * reads the data from an data file into this object
-     * @param file
-     * @param validate
+     * @param file input file
+     * @param validate whether to validate the XML against the schema
      * @param schema can be null
-     * @throws IOException
-     * @throws ParsingException
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
+     * @throws SAXException if a SAX parser cannot be initialized
+     * @throws ParserConfigurationException if a parser with the required settings cannot be created
      */
     protected synchronized void readFromFile(File file, boolean validate, URL schema) throws IOException, ParsingException, SAXException, ParserConfigurationException {
         this.file = file;
@@ -183,8 +193,8 @@ public class XmlBase implements Cloneable {
 
     /**
      * validate the data
-     * @param schema the schema used to validate the XML.
-     * @return
+     * @param schema schema used to validate the XML.
+     * @return validation report, or a message if there is no document
      */
     public synchronized String validate(URL schema) {
         if (this.isEmpty()) return "No data present to be validated";    // no file, no validation
@@ -222,7 +232,7 @@ public class XmlBase implements Cloneable {
 
     /**
      * a setter to change the file
-     * @param file
+     * @param file file to associate with this document
      */
     public synchronized void setFile(File file) {
         this.file = file;
@@ -231,7 +241,7 @@ public class XmlBase implements Cloneable {
     /**
      * with this setter a new filename can be set
      *
-     * @param filename the filename including the full path and extension
+     * @param filename filename including the full path and extension
      */
     public synchronized void setFile(String filename) {
         this.file = new File(filename);
@@ -260,7 +270,7 @@ public class XmlBase implements Cloneable {
     /**
      * writes the document to a file (filename should include the path and the extension)
      *
-     * @param filename the filename string; it should include the path and the extension
+     * @param filename filename string; it should include the path and the extension
      * @return true if success, false if an error occured
      */
     public synchronized boolean writeFile(String filename) {
@@ -334,7 +344,7 @@ public class XmlBase implements Cloneable {
 
     /**
      * get the xml document
-     * @return the data
+     * @return data
      */
     public Document getDocument() {
         if (this.isEmpty())
@@ -344,7 +354,7 @@ public class XmlBase implements Cloneable {
 
     /**
      * a setter for the document
-     * @param document
+     * @param document source XML document
      */
     public synchronized void setDocument(Document document) {
         this.data = document;
@@ -352,7 +362,7 @@ public class XmlBase implements Cloneable {
 
     /**
      * access the root element of the document
-     * @return the root element of the data document
+     * @return root element of the data document
      */
     public Element getRootElement() {
         if (this.isEmpty())
@@ -362,8 +372,8 @@ public class XmlBase implements Cloneable {
 
     /**
      * remove all elements with the specified local name from the xml tree
-     * @param localName the elements to be removed
-     * @return the number of elements removed
+     * @param localName elements to be removed
+     * @return number of elements removed
      */
     public int removeAllElements(String localName) {
         int deletions = 0;                                                                          // count the deletions
@@ -382,8 +392,8 @@ public class XmlBase implements Cloneable {
 
     /**
      * remove all attributes with the specified name from the xml tree
-     * @param attributeName the attribute name
-     * @return the number of deletions
+     * @param attributeName attribute name
+     * @return number of deletions
      */
     public int removeAllAttributes(String attributeName) {
         Nodes ns = this.getRootElement().query("descendant::*[@" + attributeName + "]");    // get all nodes with an attribute of the specified name
@@ -399,7 +409,7 @@ public class XmlBase implements Cloneable {
 
     /**
      * transform the data via the given xsl file
-     * @param xslt
+     * @param xslt file containing the XSL stylesheet
      * @return result of the transform as XOM Document instance
      */
     public Document xslTransformToDocument(File xslt) {
@@ -410,7 +420,7 @@ public class XmlBase implements Cloneable {
 
     /**
      * transform the data via the given xsl transform
-     * @param transform
+     * @param transform compiled XSL transformation to apply
      * @return result of the transform as XOM Document instance
      */
     public Document xslTransformToDocument(Xslt30Transformer transform) {
@@ -421,7 +431,7 @@ public class XmlBase implements Cloneable {
 
     /**
      * transform the data via the given xsl file
-     * @param xslt
+     * @param xslt file containing the XSL stylesheet
      * @return result of the transform as String instance
      */
     public String xslTransformToString(File xslt) {
@@ -432,7 +442,7 @@ public class XmlBase implements Cloneable {
 
     /**
      * transform the data via the given xsl transform
-     * @param transform
+     * @param transform compiled XSL transformation to apply
      * @return result of the transform as String instance
      */
     public String xslTransformToString(Xslt30Transformer transform) {
@@ -443,7 +453,7 @@ public class XmlBase implements Cloneable {
 
     /**
      * find duplicate IDs and change every further appearance
-     * @return the number of changed IDs
+     * @return number of changed IDs
      */
     public int fixDuplicateIds() {
         int duplicates = 0;
@@ -468,7 +478,7 @@ public class XmlBase implements Cloneable {
 
     /**
      * create a clone of this object
-     * @return
+     * @return a deep copy of this XmlBase
      */
     @Override
     public XmlBase clone() {

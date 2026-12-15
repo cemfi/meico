@@ -15,7 +15,7 @@ public abstract class AbstractXmlSubtree {
 
     /**
      * a getter for the XOM Element/xml representation
-     * @return
+     * @return xml
      */
     public Element getXml() {
         return this.xml;
@@ -24,7 +24,7 @@ public abstract class AbstractXmlSubtree {
     /**
      * this sets the xml data
      * not for the public, hence, protected
-     * @param xml
+     * @param xml xml data
      */
     protected void setXml(Element xml) {
         this.xml = xml;
@@ -32,8 +32,8 @@ public abstract class AbstractXmlSubtree {
 
     /**
      * set the data of this object, this parses the xml element and generates the according data structure
-     * @param xml
-     * @throws Exception
+     * @param xml xml data
+     * @throws Exception if the XML element is null or invalid
      */
     protected abstract void parseData(Element xml) throws Exception;
 
@@ -50,8 +50,8 @@ public abstract class AbstractXmlSubtree {
      * This method compares two XML subtrees via string comparison. The XMLs are canonicalized before comparison.
      * Hence, this is a rather expensive operation! Also, keep in mind, if IDs differ or the sequence of elements
      * differs, the XMLs are not equal.
-     * @param obj
-     * @return
+     * @param obj Another object to compare with
+     * @return true if the objects are equal, false otherwise
      */
     @Override
     public boolean equals(Object obj) {
@@ -68,9 +68,9 @@ public abstract class AbstractXmlSubtree {
      * This method compares two XML subtrees via string comparison. The XMLs are canonicalized before comparison.
      * Hence, this is a rather expensive operation! Also, keep in mind, if IDs differ or the sequence of elements
      * differs, the XMLs are not equal.
-     * @param a
-     * @param b
-     * @return
+     * @param a First XML element to compare
+     * @param b Second XML element to compare
+     * @return true if the XML elements are equal, false otherwise
      */
     protected static boolean equals(Element a, Element b) {
         // an output stream for the canonicalizer that makes both XMLs comparable
@@ -117,7 +117,7 @@ public abstract class AbstractXmlSubtree {
 
         /**
          * Returns the serialized XML subtree.
-         * @return the serialized XML subtree.
+         * @return serialized XML subtree.
          */
         public String toString() {
             return this.string.toString();

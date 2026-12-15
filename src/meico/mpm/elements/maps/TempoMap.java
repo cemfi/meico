@@ -18,7 +18,7 @@ import java.util.ArrayList;
 public class TempoMap extends GenericMap {
     /**
      * constructor, generates an empty tempoMap
-     * @throws Exception
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private TempoMap() throws Exception {
         super("tempoMap");
@@ -26,8 +26,8 @@ public class TempoMap extends GenericMap {
 
     /**
      * constructor, generates an instance from xml code
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private TempoMap(Element xml) throws Exception {
         super(xml);
@@ -35,7 +35,7 @@ public class TempoMap extends GenericMap {
 
     /**
      * TempoMap factory
-     * @return
+     * @return new TempoMap, or null if creation fails
      */
     public static TempoMap createTempoMap() {
         TempoMap d;
@@ -50,8 +50,8 @@ public class TempoMap extends GenericMap {
 
     /**
      * TempoMap factory
-     * @param xml
-     * @return
+     * @param xml XML element defining the TempoMap
+     * @return new TempoMap, or null if creation fails
      */
     public static TempoMap createTempoMap(Element xml) {
         TempoMap d;
@@ -66,7 +66,7 @@ public class TempoMap extends GenericMap {
 
     /**
      * set the data of this object, this parses the xml element and generates the according data structure
-     * @param xml
+     * @param xml source XML element
      */
     protected void parseData(Element xml) throws Exception {
         super.parseData(xml);
@@ -75,13 +75,13 @@ public class TempoMap extends GenericMap {
 
     /**
      * add a tempo element to the map
-     * @param date
-     * @param bpm
-     * @param transitionTo
-     * @param beatLength
-     * @param meanTempoAt
-     * @param id
-     * @return the index at which it has been inserted
+     * @param date position on the musical timeline, in ticks
+     * @param bpm tempo in beats per minute
+     * @param transitionTo value at the end of the transition
+     * @param beatLength length of a beat as a fraction of a whole note
+     * @param meanTempoAt position of the mean tempo within the transition
+     * @param id XML ID of the element
+     * @return index at which it has been inserted
      */
     public int addTempo(double date, String bpm, String transitionTo, double beatLength, double meanTempoAt, String id) {
         Element e = new Element("tempo", Mpm.MPM_NAMESPACE);
@@ -98,12 +98,12 @@ public class TempoMap extends GenericMap {
 
     /**
      * add a tempo element to the map
-     * @param date
-     * @param bpm
-     * @param transitionTo
-     * @param beatLength
-     * @param meanTempoAt
-     * @return the index at which it has been inserted
+     * @param date position on the musical timeline, in ticks
+     * @param bpm tempo in beats per minute
+     * @param transitionTo value at the end of the transition
+     * @param beatLength length of a beat as a fraction of a whole note
+     * @param meanTempoAt position of the mean tempo within the transition
+     * @return index at which it has been inserted
      */
     public int addTempo(double date, String bpm, String transitionTo, double beatLength, double meanTempoAt) {
         Element e = new Element("tempo", Mpm.MPM_NAMESPACE);
@@ -119,10 +119,10 @@ public class TempoMap extends GenericMap {
 
     /**
      * add a tempo element to the map
-     * @param date
+     * @param date position on the musical timeline, in ticks
      * @param bpm a numeric or literal string, the latter should have a corresponding tempoDef in the tempoStyles/styleDef
      * @param beatLength a numeric or literal string, the latter should have a corresponding tempoDef in the tempoStyles/styleDef
-     * @return the index at which it has been inserted
+     * @return index at which it has been inserted
      */
     public int addTempo(double date, String bpm, double beatLength) {
         Element e = new Element("tempo", Mpm.MPM_NAMESPACE);
@@ -137,7 +137,7 @@ public class TempoMap extends GenericMap {
     /**
      * add a tempo element to the map
      * @param data xml data will be ignored (use addElement() instead to add an xml representation)
-     * @return
+     * @return index of the new tempo instruction, or -1 if it cannot be added
      */
     public int addTempo(TempoData data) {
         Element e = new Element("tempo", Mpm.MPM_NAMESPACE);
@@ -171,8 +171,8 @@ public class TempoMap extends GenericMap {
 
     /**
      * collect all data that is needed to compute the tempo at the specified date
-     * @param date
-     * @return
+     * @param date position on the musical timeline, in ticks
+     * @return tempo instruction active at the date, or null if none applies
      */
     private TempoData getTempoDataAt(double date){
         TempoData td;
@@ -189,8 +189,8 @@ public class TempoMap extends GenericMap {
 
     /**
      * this collects the tempo data of a specific element of this tempoMap, given via the index
-     * @param index
-     * @return the tempo data or null if the indexed element is invalid, if the index is lower than 0 or the tempoMap is empty default tempo data is returned
+     * @param index zero-based index
+     * @return tempo data or null if the indexed element is invalid, if the index is lower than 0 or the tempoMap is empty default tempo data is returned
      */
     public TempoData getTempoDataOf(int index) {
         if (this.elements.isEmpty() || (index < 0))
@@ -272,7 +272,7 @@ public class TempoMap extends GenericMap {
     /**
      * a helper method to retrieve the date at which the indexed tempo instruction ends, which is either the date of the subsequent instruction or Double.MAX_VALUE
      * @param index index of the current tempo instruction for which the endDate is needed
-     * @return
+     * @return date where the instruction ends
      */
     private double getEndDate(int index) {
         // get the date of the subsequent tempo element
@@ -288,8 +288,8 @@ public class TempoMap extends GenericMap {
 
     /**
      * This method computes the exponent of the tempo curve segment as defined by one tempo instruction.
-     * @param meanTempoAt the value of the meanTempoAt attribute should(!) be greater than 0.0 and smaller than 1.0.
-     * @return the exponent of a continuous tempo transition function
+     * @param meanTempoAt value of the meanTempoAt attribute should(!) be greater than 0.0 and smaller than 1.0.
+     * @return exponent of a continuous tempo transition function
      */
     private static double computeExponent(double meanTempoAt) {
 //        if (meanTempoAt <= 0.0)         // values <= 0.0 should effectively set the starting tempo to the Value of the target tempo
@@ -301,8 +301,8 @@ public class TempoMap extends GenericMap {
 
     /**
      * compute the tempo in bpm at the specified position according to this tempoMap
-     * @param date
-     * @return
+     * @param date position on the musical timeline, in ticks
+     * @return tempo at the specified date, in beats per minute
      */
     public double getTempoAt(double date) {
         TempoData tempoData = this.getTempoDataAt(date);
@@ -311,9 +311,9 @@ public class TempoMap extends GenericMap {
 
     /**
      * compute the tempo in bpm from a given TempoData object and a date that should fall into the scope of the tempoData
-     * @param date
-     * @param tempoData the application should make sure that date is in the scope of tempoData
-     * @return the tempo or 100.0 bpm if date lies out of scope or tempo data is insufficient
+     * @param date position on the musical timeline, in ticks
+     * @param tempoData application should make sure that date is in the scope of tempoData
+     * @return tempo or 100.0 bpm if date lies out of scope or tempo data is insufficient
      */
     private static double getTempoAt(double date, TempoData tempoData) {
         if (tempoData == null)                                              // if no tempo data given
@@ -341,7 +341,7 @@ public class TempoMap extends GenericMap {
     /**
      * iterate through the specified map, compute the milliseconds dates for all elements and add the results as attributes milliseconds.date and milliseconds.date.end
      * @param map An instance of GenericMap, typically an MSM score element that has been parsed into such (e.g., GenericMap.createGenericMap(score)).
-     * @param ppq the pulses per quarter timing resolution
+     * @param ppq pulses per quarter timing resolution
      */
     public void renderTempoToMap(GenericMap map, int ppq) {
         if (map == null)
@@ -444,8 +444,8 @@ public class TempoMap extends GenericMap {
      * a static variant of the above method; iterate through the specified map, compute the milliseconds dates for all elements and add the results as attributes milliseconds.date and milliseconds.date.end;
      * this method includes a fallback mechanism if no tempoMap is provided
      * @param map an instance of GenericMap, typically an MSM score element that has been parsed into such (e.g., GenericMap.createGenericMap(score))
-     * @param ppq the pulses per quarter timing resolution
-     * @param tempoMap the tempoMap that is the basis of these computations, or null
+     * @param ppq pulses per quarter timing resolution
+     * @param tempoMap tempoMap that is the basis of these computations, or null
      */
     public static void renderTempoToMap(GenericMap map, int ppq, TempoMap tempoMap) {
         if (tempoMap != null) {
@@ -479,7 +479,7 @@ public class TempoMap extends GenericMap {
 
     /**
      * collect all tempo instructions in this tempoMap and compute their milliseconds date
-     * @param ppq
+     * @param ppq timing resolution in pulses per quarter note
      * @return an ArrayList of TempoData instances with attribute startDateMilliseconds set
      */
     private ArrayList<TempoData> computeTimingOfTempoMap(int ppq) {
@@ -506,8 +506,8 @@ public class TempoMap extends GenericMap {
     /**
      * convenience method for timing computation; computes the milliseconds difference between the tick date and the date of the tempo instruction (tempoData);
      * in other word, how many milliseconds is date after the tempo instruction
-     * @param date
-     * @param ppq
+     * @param date position on the musical timeline, in ticks
+     * @param ppq timing resolution in pulses per quarter note
      * @param tempoData a TempoData instance of the instruction that precedes date or null (if no tempo information is given)
      * @return date in milliseconds (in case of tempoData != null the result is the difference between the actual milliseconds date and the milliseconds date of the tempo instruction)
      */
@@ -526,8 +526,8 @@ public class TempoMap extends GenericMap {
 
     /**
      * timing computation for the case that no tempo data is given, e.g., before or at the first tempo instruction, a default tempo of 100 bpm and beatLength=0.25 are assumed
-     * @param date
-     * @param ppq
+     * @param date position on the musical timeline, in ticks
+     * @param ppq timing resolution in pulses per quarter note
      * @return date in milliseconds
      */
     private static double computeMillisecondsForNoTempo(double date, int ppq) {
@@ -536,10 +536,10 @@ public class TempoMap extends GenericMap {
 
     /**
      * timing computation for constant tempo
-     * @param date
-     * @param ppq
-     * @param tempoData
-     * @return the milliseconds difference between tempoData.startDate and date
+     * @param date position on the musical timeline, in ticks
+     * @param ppq timing resolution in pulses per quarter note
+     * @param tempoData tempo instruction and its transition settings
+     * @return milliseconds difference between tempoData.startDate and date
      */
     private static double computeMillisecondsForConstantTempo(double date, int ppq, TempoData tempoData) {
         return ((15000.0 * (date - tempoData.startDate)) / (tempoData.bpm * tempoData.beatLength * ppq));   // compute the milliseconds timing within the previous tempo instruction's timeframe
@@ -547,10 +547,10 @@ public class TempoMap extends GenericMap {
 
     /**
      * timing computation for continuous tempo transition; this method uses Simpson's rule for numerical integration
-     * @param date
-     * @param ppq
-     * @param tempoData
-     * @return the milliseconds difference between tempoData.startDate and date
+     * @param date position on the musical timeline, in ticks
+     * @param ppq timing resolution in pulses per quarter note
+     * @param tempoData tempo instruction and its transition settings
+     * @return milliseconds difference between tempoData.startDate and date
      */
     private static double computeMillisecondsForTempoTransition(double date, int ppq, TempoData tempoData) {
         // the number of iterations of the Simpson's rule = N/2; 16th precision; N must be even!
@@ -575,7 +575,7 @@ public class TempoMap extends GenericMap {
 
     /**
      * simplifies the whole tempoMap at once
-     * @param ppq
+     * @param ppq timing resolution in pulses per quarter note
      * @return a data structure indicating all the alterations to the tempoMap
      */
     public TempoMapSimplificationResults simplify(int ppq) {
@@ -667,8 +667,8 @@ public class TempoMap extends GenericMap {
 
     /**
      * simplify a monotonic series of tempo instructions
-     * @param series the series of tempo data to simplify; the first instruction will be edited, the last remains unchanged, all in-between will be deleted
-     * @param ppq
+     * @param series series of tempo data to simplify; the first instruction will be edited, the last remains unchanged, all in-between will be deleted
+     * @param ppq timing resolution in pulses per quarter note
      * @param toConstant set true if the series should be simplified to a constant instruction
      * @return a data structure indicating all the alterations to the tempoMap
      */
@@ -854,9 +854,9 @@ public class TempoMap extends GenericMap {
     /**
      * simplify a single tempo instruction
      * @param tempo must have all required information that are generated via TempoMap.getTempoDataOf(i)
-     * @param equalTempoRange the maximum tempo difference allowed to make the tempo constant
-     * @param ppq
-     * @return
+     * @param equalTempoRange maximum tempo difference allowed to make the tempo constant
+     * @param ppq timing resolution in pulses per quarter note
+     * @return results of simplifying the tempo map
      */
     public TempoMapSimplificationResults simplify(TempoData tempo, double equalTempoRange, int ppq) {
         double tempoDiff = tempo.transitionTo - tempo.bpm;
@@ -874,8 +874,8 @@ public class TempoMap extends GenericMap {
     /**
      * a faster version of simplify(TempoData tempo, double equalTempoRange, int ppq);
      * this method simplifies a single tempo instruction to a constant tempo; it does not compute timing error
-     * @param tempo the tempo instruction must be member of this tempoMap
-     * @return the new tempo instruction by which tempo has been replaced
+     * @param tempo tempo instruction must be member of this tempoMap
+     * @return new tempo instruction by which tempo has been replaced
      */
     public TempoData simplifyFast(TempoData tempo) {
         if (!this.contains(tempo.xml))
@@ -912,7 +912,7 @@ public class TempoMap extends GenericMap {
 
         /**
          * combine the provided instance into this one
-         * @param addThis
+         * @param addThis element to insert
          */
         public void add(TempoMapSimplificationResults addThis) {
             this.error += addThis.error;

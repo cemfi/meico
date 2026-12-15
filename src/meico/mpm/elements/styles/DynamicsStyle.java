@@ -16,8 +16,8 @@ import java.util.LinkedList;
 public class DynamicsStyle extends GenericStyle<DynamicsDef> {
     /**
      * this constructor generates an empty styleDef for dynamicsDefs to be added subsequently
-     * @param name
-     * @throws Exception
+     * @param name name of the entry
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private DynamicsStyle(String name) throws Exception {
         super(name);
@@ -25,8 +25,8 @@ public class DynamicsStyle extends GenericStyle<DynamicsDef> {
 
     /**
      * this constructor generates the object from xml input
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private DynamicsStyle(Element xml) throws Exception {
         super(xml);
@@ -34,8 +34,8 @@ public class DynamicsStyle extends GenericStyle<DynamicsDef> {
 
     /**
      * DynamicsStyle factory
-     * @param name
-     * @return
+     * @param name name of the entry
+     * @return new DynamicsStyle, or null if creation fails
      */
     public static DynamicsStyle createDynamicsStyle(String name) {
         DynamicsStyle dynamicsStyle;
@@ -50,9 +50,9 @@ public class DynamicsStyle extends GenericStyle<DynamicsDef> {
 
     /**
      * DynamicsStyle factory
-     * @param name
-     * @param id
-     * @return
+     * @param name name of the entry
+     * @param id XML ID of the element
+     * @return new DynamicsStyle, or null if creation fails
      */
     public static DynamicsStyle createDynamicsStyle(String name, String id) {
         DynamicsStyle dynamicsStyle;
@@ -68,8 +68,8 @@ public class DynamicsStyle extends GenericStyle<DynamicsDef> {
 
     /**
      * DynamicsStyle factory
-     * @param xml
-     * @return
+     * @param xml XML element defining the DynamicsStyle
+     * @return new DynamicsStyle, or null if creation fails
      */
     public static DynamicsStyle createDynamicsStyle(Element xml) {
         DynamicsStyle dynamicsStyle;
@@ -84,7 +84,7 @@ public class DynamicsStyle extends GenericStyle<DynamicsDef> {
 
     /**
      * set the data of this object, this parses the xml element and generates the according data structure
-     * @param xml
+     * @param xml source XML element
      */
     protected void parseData(Element xml) throws Exception {
         super.parseData(xml);
@@ -101,8 +101,8 @@ public class DynamicsStyle extends GenericStyle<DynamicsDef> {
 
     /**
      * get the numeric value of a dynamics string
-     * @param dynamicsString
-     * @return the numeric dynamics value or 100.0 if everything else fails
+     * @param dynamicsString numeric or named dynamic level
+     * @return numeric dynamics value or 100.0 if everything else fails
      */
     public double getNumericValue(String dynamicsString) {
         DynamicsDef dynamicsDef = this.getDef(dynamicsString);
@@ -118,9 +118,9 @@ public class DynamicsStyle extends GenericStyle<DynamicsDef> {
 
     /**
      * get the numeric value of a dynamics string, this is the static variant of the above method
-     * @param dynamicsString
+     * @param dynamicsString numeric or named dynamic level
      * @param style an instance of DynamicsStyle or null
-     * @return the numeric dynamics value or 100.0 if everything else fails
+     * @return numeric dynamics value or 100.0 if everything else fails
      */
     public static double getNumericValue(String dynamicsString, DynamicsStyle style) {
         DynamicsDef dynamicsDef = (style != null) ? style.getDef(dynamicsString) : null;

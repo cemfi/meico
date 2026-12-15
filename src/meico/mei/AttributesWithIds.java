@@ -20,7 +20,7 @@ class AttributesWithIds {
 
     /**
      * constructor
-     * @param root
+     * @param root root element to process
      */
     public AttributesWithIds(Element root) {
         assert root != null;
@@ -53,7 +53,7 @@ class AttributesWithIds {
 
     /**
      * Returns the attributes that reference each XML ID.
-     * @return the indexed attributes or elements.
+     * @return indexed attributes or elements.
      */
     public HashMap<String, ArrayList<Attribute>> getReferences() {
         return this.references;
@@ -61,7 +61,7 @@ class AttributesWithIds {
 
     /**
      * getter for the copyofs HashMap
-     * @return
+     * @return collected copyof attributes
      */
     public HashMap<Attribute, String> getCopyofs() {
         return this.copyofs;
@@ -87,8 +87,8 @@ class AttributesWithIds {
 
     /**
      * find element by ID
-     * @param id
-     * @return
+     * @param id XML ID of the element
+     * @return element with that XML ID, or null if none matches
      */
     public Element getElementById(String id) {
         Attribute attribute = this.ids.get(id);

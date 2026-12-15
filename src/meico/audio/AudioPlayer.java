@@ -41,7 +41,7 @@ public class AudioPlayer {
 
     /**
      * is the audioClip playing?
-     * @return
+     * @return true if playback is active
      */
     public synchronized boolean isPlaying() {
         if (this.getAudioClip() == null)
@@ -59,7 +59,7 @@ public class AudioPlayer {
 
     /**
      * a setter for the audio clip, can be used to load audio data without playing it back
-     * @param audioClip
+     * @param audioClip clip used for audio playback
      * @return true for success, else false
      */
     public synchronized boolean setAudioData(Clip audioClip) {
@@ -69,7 +69,7 @@ public class AudioPlayer {
 
     /**
      * a setter for the audio clip, can be used to load audio data without playing it back
-     * @param audio
+     * @param audio audio data to use
      * @return true for success, else false
      */
     public synchronized boolean setAudioData(Audio audio) {
@@ -79,8 +79,8 @@ public class AudioPlayer {
 
     /**
      * a setter for the audio clip, can be used to load audio data without playing it back
-     * @param pcmAudio
-     * @param format
+     * @param pcmAudio raw PCM sample bytes
+     * @param format audio sample format
      * @return true for success, else false
      */
     public synchronized boolean setAudioData(byte[] pcmAudio, AudioFormat format) {
@@ -121,7 +121,7 @@ public class AudioPlayer {
     /**
      * Given that the AudioPlayer has already loaded audio data (i.e. an audio clip), this can be used to start playback.
      * The playback will start at the beginning or at a specified position.
-     * @param playbackPositionInFrames
+     * @param playbackPositionInFrames playback position in sample frames
      */
     public synchronized void play(int playbackPositionInFrames) {
         this.playbackPositionInFrames = playbackPositionInFrames;
@@ -131,7 +131,7 @@ public class AudioPlayer {
     /**
      * Given that the AudioPlayer has already loaded audio data (i.e. an audio clip), this can be used to start playback.
      * The playback will start at the beginning or at a specified position.
-     * @param relativePlaybackPosition
+     * @param relativePlaybackPosition playback position as a fraction of the total length
      */
     public synchronized void play(double relativePlaybackPosition) {
         if (this.getAudioClip() == null)
@@ -144,7 +144,7 @@ public class AudioPlayer {
 
     /**
      * start playing back the given audio data
-     * @param audio
+     * @param audio audio data to use
      */
     public synchronized void play(Audio audio) {
         this.stop();
@@ -154,7 +154,7 @@ public class AudioPlayer {
 
     /**
      * start playing back the given audio data
-     * @param audio
+     * @param audio audio data to use
      * @param relativePlaybackPosition a relative playback position in [0.0-1.0) to start
      */
     public synchronized void play(Audio audio, double relativePlaybackPosition) {
@@ -213,7 +213,7 @@ public class AudioPlayer {
 
     /**
      * returns the frame count of the audio clip or 0 if none is loaded
-     * @return
+     * @return length of the clip in sample frames, or zero if none is loaded
      */
     public synchronized int getFrameLength() {
         if (this.getAudioClip() == null)
@@ -223,7 +223,7 @@ public class AudioPlayer {
 
     /**
      * returns the length of the audio clip in microseconds or 0 if none is loaded
-     * @return
+     * @return length of the clip in microseconds, or zero if none is loaded
      */
     public synchronized long getMicrosecondLength() {
         if (this.getAudioClip() == null)
@@ -233,7 +233,7 @@ public class AudioPlayer {
 
     /**
      * obtains the current playback position in micoroseconds
-     * @return
+     * @return playback position in microseconds, or zero if none is loaded
      */
     public synchronized long getMicrosecondPosition() {
         if (this.getAudioClip() == null)
@@ -243,7 +243,7 @@ public class AudioPlayer {
 
     /**
      * obtains the current playback position in micoroseconds
-     * @return
+     * @return playback position in sample frames, or zero if none is loaded
      */
     public synchronized long getFramePosition() {
         if (this.getAudioClip() != null)
@@ -253,7 +253,7 @@ public class AudioPlayer {
 
     /**
      * obtains the current playback position, expressed as relative value between 0.0 (beginning) and 1.0 (end)
-     * @return
+     * @return fraction of the clip or sequence reached, or zero if none is loaded
      */
     public synchronized double getRelativePosition() {
         if (this.getAudioClip() != null)
@@ -263,7 +263,7 @@ public class AudioPlayer {
 
     /**
      * a setter for the playback position
-     * @param microseconds
+     * @param microseconds playback time in microseconds
      */
     public synchronized void setMicrosecondPosition(long microseconds) {
         if (this.getAudioClip() == null) {
@@ -276,7 +276,7 @@ public class AudioPlayer {
 
     /**
      * a setter for the playback position
-     * @param frames
+     * @param frames number of audio sample frames
      */
     public synchronized void setFramePosition(int frames) {
         this.playbackPositionInFrames = frames;

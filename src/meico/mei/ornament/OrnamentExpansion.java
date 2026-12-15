@@ -35,7 +35,7 @@ public class OrnamentExpansion {
 
     /**
      * sets the label for the ornament expansion and the group element
-     * @param label
+     * @param label text used to identify the entry
      */
     public void setLabel(String label) {
         ornamentExpansionElement.set("label", label);
@@ -45,7 +45,7 @@ public class OrnamentExpansion {
     }
     /**
      * adds a correspondence to the ornament expansion and updates the "corresp" attribute accordingly
-     * @param note
+     * @param note note to process
      */
     public void addCorrespondence(MeiElementHelper note) {
         correspondences.add(note);
@@ -63,7 +63,7 @@ public class OrnamentExpansion {
 
     /**
      * adds a note to the ornament expansion and updates its "stem.visible" attribute
-     * @param element
+     * @param element XML element to inspect or process
      */
     public void addElement(MeiElementHelper element) {
         if(element.getName().equals("note")) {
@@ -75,20 +75,20 @@ public class OrnamentExpansion {
 
     /**
      * returns the note at the given index
-     * @param index
-     * @return
+     * @param index zero-based index
+     * @return expanded note at the specified index
      */
     public MeiElementHelper getNote(int index) { return notes.get(index); }
 
     /**
      * returns the list of notes
-     * @return
+     * @return list of expanded notes in order
      */
     public ArrayList<MeiElementHelper> getNotes() { return notes; }
 
     /**
      * removes the note at the given index
-     * @param index
+     * @param index zero-based index
      */
     public void removeNote(int index) {
         notes.remove(index);
@@ -97,7 +97,7 @@ public class OrnamentExpansion {
 
     /**
      * returns the element representing the ornament expansion
-     * @return
+     * @return element containing the ornament expansion
      */
     public MeiElementHelper getOrnamentExpansionElement() {
         return ornamentExpansionElement;
@@ -105,7 +105,7 @@ public class OrnamentExpansion {
 
     /**
      * returns the element representing the group of notes
-     * @return
+     * @return element that groups the expanded notes
      */
     public MeiElementHelper getGroupElement() {
         return groupElement;
@@ -113,7 +113,7 @@ public class OrnamentExpansion {
 
     /**
      * appends the given ornament expansion to this one, either at the end or at the beginning, and updates the label accordingly
-     * @param ornamentExpansion
+     * @param ornamentExpansion expanded notes and their ornament settings
      */
     public void append(OrnamentExpansion ornamentExpansion) {
         insert(ornamentExpansion, ornamentExpansionElement.getChildrenAsMeiElements().size());
@@ -121,7 +121,7 @@ public class OrnamentExpansion {
 
     /**
      * Inserts all segments of another expansion at the given position.
-     * @param ornamentExpansion the expansion to insert
+     * @param ornamentExpansion expansion to insert
      * @param index segment index
      */
     public void insert(OrnamentExpansion ornamentExpansion, int index) {
@@ -138,7 +138,7 @@ public class OrnamentExpansion {
 
     /**
      * returns the list of individual segment labels (one per ornament that was merged into this expansion)
-     * @return
+     * @return labels identifying the ornament segments
      */
     public ArrayList<String> getSegmentLabels() {
         return segmentLabels;

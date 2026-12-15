@@ -2065,7 +2065,7 @@ public class ColorCoding {
 
     /**
      * constructor
-     * @param colorScheme
+     * @param colorScheme RGB lookUp
      */
     public ColorCoding(float[][] colorScheme) {
         this.colorScheme = colorScheme;
@@ -2075,7 +2075,7 @@ public class ColorCoding {
      * This method determines the color according to the underlying color scheme
      * that corresponds to the input value.
      * @param value values in the interval [0.0f, 1.0f]
-     * @return
+     * @return color linearly interpolated between adjacent entries
      */
     public Color getColor(float value) {
         float colorIndex = value * (this.colorScheme.length - 1);
