@@ -25,6 +25,8 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
 
     /**
      * a default constructor that creates an empty Mei instance
+     * @throws ParsingException if the input cannot be parsed as XML
+     * @throws IOException if an I/O error occurs while reading the input
      */
     public Mei() throws ParsingException, IOException {
         super(Mei.class.getResourceAsStream("/resources/minimal.mei"));
@@ -33,7 +35,7 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
     /**
      * constructor
      *
-     * @param mei the mei document of which to instantiate the MEI object
+     * @param mei mei document of which to instantiate the MEI object
      */
     public Mei(Document mei) {
         super(mei);
@@ -42,8 +44,10 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
     /** constructor; reads the mei file without validation
      *
      * @param file a File object
-     * @throws IOException
-     * @throws ParsingException
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
+     * @throws SAXException if a SAX parser cannot be initialized
+     * @throws ParserConfigurationException if a parser with the required settings cannot be created
      */
     public Mei(File file) throws IOException, ParsingException, SAXException, ParserConfigurationException {
         super(file);
@@ -54,8 +58,10 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
      * @param file a File object
      * @param validate set true to activate validation of the mei document, else false
      * @param schema URL to MEI schema
-     * @throws IOException
-     * @throws ParsingException
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
+     * @throws SAXException if a SAX parser cannot be initialized
+     * @throws ParserConfigurationException if a parser with the required settings cannot be created
      */
     public Mei(File file, boolean validate, URL schema) throws IOException, ParsingException, SAXException, ParserConfigurationException {
         super(file, validate, schema);
@@ -64,8 +70,10 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
     /**
      * constructor
      * @param xml xml code as UTF8 String
-     * @throws IOException
-     * @throws ParsingException
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
+     * @throws ParserConfigurationException if a parser with the required settings cannot be created
+     * @throws SAXException if a SAX parser cannot be initialized
      */
     public Mei(String xml) throws IOException, ParsingException, ParserConfigurationException, SAXException {
         super(xml);
@@ -76,8 +84,10 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
      * @param xml xml code as UTF8 String
      * @param validate validate the code?
      * @param schema URL to MEI schema
-     * @throws IOException
-     * @throws ParsingException
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
+     * @throws ParserConfigurationException if a parser with the required settings cannot be created
+     * @throws SAXException if a SAX parser cannot be initialized
      */
     public Mei(String xml, boolean validate, URL schema) throws IOException, ParsingException, ParserConfigurationException, SAXException {
         super(xml, validate, schema);
@@ -86,8 +96,8 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
     /**
      * constructor
      * @param inputStream read xml code from this input stream
-     * @throws IOException
-     * @throws ParsingException
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
      */
     public Mei(InputStream inputStream) throws IOException, ParsingException {
         super(inputStream);
@@ -96,10 +106,10 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
     /**
      * constructor
      * @param inputStream read xml code from this input stream
-     * @param validate
+     * @param validate whether to validate the XML against the schema
      * @param schema URL to MEI schema
-     * @throws IOException
-     * @throws ParsingException
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
      */
     public Mei(InputStream inputStream, boolean validate, URL schema) throws IOException, ParsingException {
         super(inputStream, validate, schema);
@@ -116,7 +126,7 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
 
     /** 
      * writes the mei document to a file (filename should include the path and the extension .mei); this method is mainly relevant for debug output after calling exportMsm()
-     * @param filename the filename string including the complete path!
+     * @param filename filename string including the complete path!
      * @return true if success, false if an error occured
      */
     public boolean writeMei(String filename) {
@@ -124,7 +134,7 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
     }
 
     /**
-     * @return the meiHead element or null if this instance is not valid
+     * @return meiHead element or null if this instance is not valid
      */
     public Element getMeiHead() {
         if (this.isEmpty())
@@ -139,7 +149,7 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
 
     /**
      * This getter method returns the title string from either fileDesc or workDesc. If none is given, it returns the filename. If not given either, "" is returned.
-     * @return
+     * @return MEI title, the filename without its extension, or an empty string
      */
     public String getTitle() {
         Element title;
@@ -168,7 +178,7 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
     }
 
     /**
-     * @return the music element or null if this instance is not valid
+     * @return music element or null if this instance is not valid
      */
     public Element getMusic() {
         if (this.isEmpty())
@@ -200,7 +210,7 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
      * Recursively retrieve mdiv elements.
      * In case of nested mdivs, only the leaf mdivs are returned.
      * @param inThis search them in this subtree
-     * @return
+     * @return movement divisions in the MEI document
      */
     private ArrayList<Element> getAllMdivs(Element inThis) {
         ArrayList<Element> result = new ArrayList<>();
@@ -237,7 +247,7 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
     /**
      * Retrieve all variant encodings, i.e. all app and choice elements,
      * in the subtree of the specified element.
-     * @param inThis
+     * @param inThis XML element to search
      * @return a list of Node objects that can be cast to Element
      */
     public static Nodes getAllVariantEncodings(Element inThis) {
@@ -256,7 +266,7 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
 
     /**
      * convert MEI to SVG
-     * @return
+     * @return rendered score pages
      */
     public SvgCollection exportSvg() {
         return this.exportSvg(true, false);
@@ -265,8 +275,8 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
     /**
      * convert MEI to SVG
      * TODO: so far, this is just a placeholder, cannot evaluate Verovio in the Nashorn engine, same problem as in MusicXml.exportMei()
-     * @param useOnlineVerovio
-     * @param oneLineScore
+     * @param useOnlineVerovio whether to use the online Verovio service
+     * @param oneLineScore whether to use a single-line score layout
      * @return a collection of SVGs; it can be empty if the conversion fails
      */
     public SvgCollection exportSvg(boolean useOnlineVerovio, boolean oneLineScore) {
@@ -308,7 +318,7 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
 
     /**
      * converts the mei data into msm format and returns a list of Msm instances, one per movement/mdiv; the thime resolution (pulses per quarter note) is 720 by default or more if required (for very short note durations)
-     * @return the list of msm documents (movements) created
+     * @return list of msm documents (movements) created
      */
     public List<Msm> exportMsm() {
         return this.exportMsm(720);                                             // do the conversion with a default value of pulses per quarter
@@ -316,8 +326,8 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
 
     /**
      * converts the mei data into msm format and returns a list of Msm instances, one per movement/mdiv, ppq (pulses per quarter) sets the time resolution
-     * @param ppq the ppq resolution for the conversion; this is counterchecked with the minimal required resolution to capture the shortest duration in the mei data; if a higher resolution is necessary, this input parameter is overridden
-     * @return the list of msm documents (movements) created
+     * @param ppq ppq resolution for the conversion; this is counterchecked with the minimal required resolution to capture the shortest duration in the mei data; if a higher resolution is necessary, this input parameter is overridden
+     * @return list of msm documents (movements) created
      */
     public List<Msm> exportMsm(int ppq) {
         return this.exportMsm(ppq, true, false, true);
@@ -325,9 +335,9 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
 
     /**
      * converts the mei data into msm format and returns a list of Msm instances, one per movement/mdiv, ppq (pulses per quarter) sets the time resolution
-     * @param ppq the ppq resolution for the conversion; this is counterchecked with the minimal required resolution to capture the shortest duration in the mei data; if a higher resolution is necessary, this input parameter is overridden
-     * @param  dontUseChannel10 the flag says whether channel 10 (midi drum channel) shall be used or not; it is already dont here, at the mei2msm conversion, because the msm should align with the midi file later on
-     * @return the list of msm documents (movements) created
+     * @param ppq ppq resolution for the conversion; this is counterchecked with the minimal required resolution to capture the shortest duration in the mei data; if a higher resolution is necessary, this input parameter is overridden
+     * @param  dontUseChannel10 flag says whether channel 10 (midi drum channel) shall be used or not; it is already dont here, at the mei2msm conversion, because the msm should align with the midi file later on
+     * @return list of msm documents (movements) created
      */
     public List<Msm> exportMsm(int ppq, boolean dontUseChannel10) {
         return this.exportMsm(ppq, dontUseChannel10, false, true);
@@ -335,10 +345,10 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
 
     /**
      * converts the mei data into msm format and returns a list of Msm instances, one per movement/mdiv, ppq (pulses per quarter) sets the time resolution
-     * @param ppq the ppq resolution for the conversion; this is counterchecked with the minimal required resolution to capture the shortest duration in the mei data; if a higher resolution is necessary, this input parameter is overridden
-     * @param dontUseChannel10 the flag says whether channel 10 (midi drum channel) shall be used or not; it is already dont here, at the mei2msm conversion, because the msm should align with the midi file later on
+     * @param ppq ppq resolution for the conversion; this is counterchecked with the minimal required resolution to capture the shortest duration in the mei data; if a higher resolution is necessary, this input parameter is overridden
+     * @param dontUseChannel10 flag says whether channel 10 (midi drum channel) shall be used or not; it is already dont here, at the mei2msm conversion, because the msm should align with the midi file later on
      * @param ignoreExpansions set this true to have a 1:1 conversion of MEI to MSM without the rearrangement that MEI's expansion elements produce
-     * @return the list of msm documents (movements) created
+     * @return list of msm documents (movements) created
      */
     public List<Msm> exportMsm(int ppq, boolean dontUseChannel10, boolean ignoreExpansions) {
         return this.exportMsm(ppq, dontUseChannel10, ignoreExpansions, true);
@@ -346,11 +356,11 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
 
     /**
      * converts the mei data into msm format and returns a list of Msm instances, one per movement/mdiv, ppq (pulses per quarter) sets the time resolution
-     * @param ppq the ppq resolution for the conversion; this is counterchecked with the minimal required resolution to capture the shortest duration in the mei data; if a higher resolution is necessary, this input parameter is overridden
-     * @param dontUseChannel10 the flag says whether channel 10 (midi drum channel) shall be used or not; it is already dont here, at the mei2msm conversion, because the msm should align with the midi file later on
+     * @param ppq ppq resolution for the conversion; this is counterchecked with the minimal required resolution to capture the shortest duration in the mei data; if a higher resolution is necessary, this input parameter is overridden
+     * @param dontUseChannel10 flag says whether channel 10 (midi drum channel) shall be used or not; it is already dont here, at the mei2msm conversion, because the msm should align with the midi file later on
      * @param cleanup set true to return a clean msm file or false to keep all the crap from the conversion
      * @param ignoreExpansions set this true to have a 1:1 conversion of MEI to MSM without the rearrangement that MEI's expansion elements produce
-     * @return the list of msm documents (movements) created
+     * @return list of msm documents (movements) created
      */
     public List<Msm> exportMsm(int ppq, boolean dontUseChannel10, boolean ignoreExpansions, boolean cleanup) {
         return this.exportMsmMpm(ppq, dontUseChannel10, ignoreExpansions, cleanup).getKey();
@@ -358,7 +368,7 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
 
     /**
      * converts the mei data into msm and mpm format and returns a tuplet of lists, one with the msms (one per movement/mdiv), the other with the corresponding mpms
-     * @return the list of msm documents (movements) created
+     * @return list of msm documents (movements) created
      */
     public KeyValue<List<Msm>, List<Mpm>> exportMsmMpm() {
         return this.exportMsmMpm(720);                                             // do the conversion with a default value of pulses per quarter
@@ -366,8 +376,8 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
 
     /**
      * converts the mei data into msm and mpm format and returns a tuplet of lists, one with the msms (one per movement/mdiv), the other with the corresponding mpms
-     * @param ppq the ppq resolution for the conversion; this is counterchecked with the minimal required resolution to capture the shortest duration in the mei data; if a higher resolution is necessary, this input parameter is overridden
-     * @return the list of msm documents (movements) created
+     * @param ppq ppq resolution for the conversion; this is counterchecked with the minimal required resolution to capture the shortest duration in the mei data; if a higher resolution is necessary, this input parameter is overridden
+     * @return list of msm documents (movements) created
      */
     public KeyValue<List<Msm>, List<Mpm>> exportMsmMpm(int ppq) {
         return this.exportMsmMpm(ppq, true, false, true, false);
@@ -375,9 +385,9 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
 
     /**
      * converts the mei data into msm and mpm format and returns a tuplet of lists, one with the msms (one per movement/mdiv), the other with the corresponding mpms
-     * @param ppq the ppq resolution for the conversion; this is counterchecked with the minimal required resolution to capture the shortest duration in the mei data; if a higher resolution is necessary, this input parameter is overridden
-     * @param dontUseChannel10 the flag says whether channel 10 (midi drum channel) shall be used or not; it is already done here, at the mei2msm conversion, because the msm should align with the midi file later on
-     * @return the list of msm documents (movements) created
+     * @param ppq ppq resolution for the conversion; this is counterchecked with the minimal required resolution to capture the shortest duration in the mei data; if a higher resolution is necessary, this input parameter is overridden
+     * @param dontUseChannel10 flag says whether channel 10 (midi drum channel) shall be used or not; it is already done here, at the mei2msm conversion, because the msm should align with the midi file later on
+     * @return list of msm documents (movements) created
      */
     public KeyValue<List<Msm>, List<Mpm>> exportMsmMpm(int ppq, boolean dontUseChannel10) {
         return this.exportMsmMpm(ppq, dontUseChannel10, false, true, false);
@@ -385,10 +395,10 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
 
     /**
      * converts the mei data into msm and mpm format and returns a tuplet of lists, one with the msms (one per movement/mdiv), the other with the corresponding mpms
-     * @param ppq the ppq resolution for the conversion; this is counterchecked with the minimal required resolution to capture the shortest duration in the mei data; if a higher resolution is necessary, this input parameter is overridden
-     * @param dontUseChannel10 the flag says whether channel 10 (midi drum channel) shall be used or not; it is already done here, at the mei2msm conversion, because the msm should align with the midi file later on
+     * @param ppq ppq resolution for the conversion; this is counterchecked with the minimal required resolution to capture the shortest duration in the mei data; if a higher resolution is necessary, this input parameter is overridden
+     * @param dontUseChannel10 flag says whether channel 10 (midi drum channel) shall be used or not; it is already done here, at the mei2msm conversion, because the msm should align with the midi file later on
      * @param ignoreExpansions set this true to have a 1:1 conversion of MEI to MSM without the rearrangement that MEI's expansion elements produce
-     * @return the list of msm documents (movements) created
+     * @return list of msm documents (movements) created
      */
     public KeyValue<List<Msm>, List<Mpm>> exportMsmMpm(int ppq, boolean dontUseChannel10, boolean ignoreExpansions) {
         return this.exportMsmMpm(ppq, dontUseChannel10, ignoreExpansions, true, false);
@@ -396,11 +406,11 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
 
     /**
      * converts the mei data into msm and mpm format and returns a tuplet of lists, one with the msms (one per movement/mdiv), the other with the corresponding mpms
-     * @param ppq the ppq resolution for the conversion; this is counterchecked with the minimal required resolution to capture the shortest duration in the mei data; if a higher resolution is necessary, this input parameter is overridden
-     * @param dontUseChannel10 the flag says whether channel 10 (midi drum channel) shall be used or not; it is already done here, at the mei2msm conversion, because the msm should align with the midi file later on
+     * @param ppq ppq resolution for the conversion; this is counterchecked with the minimal required resolution to capture the shortest duration in the mei data; if a higher resolution is necessary, this input parameter is overridden
+     * @param dontUseChannel10 flag says whether channel 10 (midi drum channel) shall be used or not; it is already done here, at the mei2msm conversion, because the msm should align with the midi file later on
      * @param ignoreExpansions set this true to have a 1:1 conversion of MEI to MSM without the rearrangement that MEI's expansion elements produce
      * @param cleanup set true to return a clean msm file or false to keep all the crap from the conversion
-     * @return the list of msm documents (movements) created
+     * @return list of msm documents (movements) created
      */
     public synchronized KeyValue<List<Msm>, List<Mpm>> exportMsmMpm(int ppq, boolean dontUseChannel10, boolean ignoreExpansions, boolean cleanup) {
         return this.exportMsmMpm(ppq, dontUseChannel10, ignoreExpansions, cleanup, false);
@@ -408,12 +418,12 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
 
     /**
      * converts the mei data into msm and mpm format and returns a tuplet of lists, one with the msms (one per movement/mdiv), the other with the corresponding mpms
-     * @param ppq the ppq resolution for the conversion; this is counterchecked with the minimal required resolution to capture the shortest duration in the mei data; if a higher resolution is necessary, this input parameter is overridden
-     * @param dontUseChannel10 the flag says whether channel 10 (midi drum channel) shall be used or not; it is already done here, at the mei2msm conversion, because the msm should align with the midi file later on
+     * @param ppq ppq resolution for the conversion; this is counterchecked with the minimal required resolution to capture the shortest duration in the mei data; if a higher resolution is necessary, this input parameter is overridden
+     * @param dontUseChannel10 flag says whether channel 10 (midi drum channel) shall be used or not; it is already done here, at the mei2msm conversion, because the msm should align with the midi file later on
      * @param ignoreExpansions set this true to have a 1:1 conversion of MEI to MSM without the rearrangement that MEI's expansion elements produce
      * @param cleanup set true to return a clean msm file or false to keep all the crap from the conversion
      * @param ignoreOrnaments set this true to ignore the expanding of ornaments
-     * @return the list of msm documents (movements) created
+     * @return list of msm documents (movements) created
      */
     public synchronized KeyValue<List<Msm>, List<Mpm>> exportMsmMpm(int ppq, boolean dontUseChannel10, boolean ignoreExpansions, boolean cleanup, boolean ignoreOrnaments) {
         if(!ignoreOrnaments)
@@ -424,7 +434,7 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
     /**
      * converts the MEI data to MusicXML and returns a list of MusicXml objects, one per movement/mdiv;
      * MEI expansions are resolved
-     * @return
+     * @return MusicXML scores produced by the conversion
      */
     public synchronized List<MusicXml> exportMusicXml() {
         return this.exportMusicXml(false);
@@ -433,7 +443,7 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
     /**
      * converts the MEI data to MusicXML and returns a list of MusicXml objects, one per movement/mdiv
      * @param ignoreExpansions set this true to have a 1:1 conversion of MEI to MusicXML without the rearrangement that MEI's expansion elements produce
-     * @return
+     * @return MusicXML scores produced by the conversion
      */
     public synchronized List<MusicXml> exportMusicXml(boolean ignoreExpansions) {
         return (new Mei2MusicXmlConverter(ignoreExpansions)).convert(this);
@@ -441,7 +451,7 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
 
     /**
      * this function can be used by the application to determine the minimal time resolution (pulses per quarternote) required to represent the shortest note value (found in mei, can go down to 2048) in midi; tuplets are not considered
-     * @return the minimal required time resolution to represent the shortest duration in this mei
+     * @return minimal required time resolution to represent the shortest duration in this mei
      */
     public int computeMinimalPPQ() {
         Element e = this.getMusic();                                            // get the music element
@@ -589,7 +599,7 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
 
     /**
      * this method resolves all occurrences of attributes copyof and sameas
-     * @return
+     * @return list of references that could not be resolved
      */
     public synchronized ArrayList<String> resolveCopyofsAndSameas() {
         return this.resolveCopyofs();
@@ -637,7 +647,7 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
      * This method creates a regularized, i.e. "through-composed", MEI that renders the expansions.
      * The MEI tree is scanned recursively and expansions are resolved.
      * @param root from this element on the whole subtree will be resolved
-     * @return the regularized version root (can be used to replace root)
+     * @return regularized version root (can be used to replace root)
      */
     private synchronized Element resolveExpansions(Element root) {
         Element regularizedRoot = (Element) root.copy();                                    // create a deep copy of root to be edited and returned
@@ -736,7 +746,7 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
 
     /** this method adds ids to note, rest, ... and chord elements in mei, as far as they do not have an id
      *
-     * @return the generated ids count
+     * @return generated ids count
      */
     public synchronized int addIds() {
         System.out.print("Adding IDs to MEI:");
@@ -857,8 +867,8 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
 
     /**
      * returns the layer element in the mei tree of ofThis
-     * @param ofThis
-     * @return the layer element or null if ofThis is not in a layer
+     * @param ofThis XML element to inspect
+     * @return layer element or null if ofThis is not in a layer
      */
     protected static Element getLayer(Element ofThis) {
         if(ofThis.getDocument() == null) // prevents nullptr-exc if no document is set. This can happen if the element is created during processing (e.g. in a Converter)
@@ -872,7 +882,7 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
 
     /**
      * returns the def or n attribute value of an mei layer element or empty string if it is no layer or both attributes are missing
-     * @param layer
+     * @param layer MEI layer element
      * @return def, n or empty string
      */
     protected static String getLayerId(Element layer) {
@@ -887,8 +897,8 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
 
     /**
      * returns the staff element in the mei tree of ofThis
-     * @param ofThis
-     * @return the staff element or null if ofThis is not in a staff
+     * @param ofThis XML element to inspect
+     * @return staff element or null if ofThis is not in a staff
      */
     protected static Element getStaff(Element ofThis) {
         for (Node e = ofThis.getParent(); e != ofThis.getDocument().getRootElement(); e = e.getParent()) {  // search for a staff element among the parents of ofThis
@@ -900,7 +910,7 @@ public class Mei extends meico.xml.XmlBase implements Cloneable {
 
     /**
      * returns the def or n attribute value of an mei staff element or empty string if it is no staff or both attributes are missing
-     * @param staff
+     * @param staff MEI staff element
      * @return def, n or empty string
      */
     protected static String getStaffId(Element staff) {

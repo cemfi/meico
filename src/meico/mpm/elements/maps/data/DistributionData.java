@@ -117,7 +117,7 @@ public class DistributionData {
 
     /**
      * create a copy of this object
-     * @return
+     * @return a deep copy of this DistributionData
      */
     @Override
     public DistributionData clone() {

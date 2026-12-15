@@ -19,9 +19,9 @@ public class AccentuationPatternDef extends AbstractDef {
 
     /**
      * constructor creates an empty accentuationPatternDef
-     * @param name
-     * @param length
-     * @throws Exception
+     * @param name name of the entry
+     * @param length length of the pattern or sequence
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private AccentuationPatternDef(String name, double length) throws Exception {
         Element e = new Element("accentuationPatternDef", Mpm.MPM_NAMESPACE);
@@ -32,8 +32,8 @@ public class AccentuationPatternDef extends AbstractDef {
 
     /**
      * contructor to create a AccentuationPatternDef instance from the xml
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private AccentuationPatternDef(Element xml) throws Exception {
         this.parseData(xml);
@@ -41,9 +41,9 @@ public class AccentuationPatternDef extends AbstractDef {
 
     /**
      * AcctentuationPatternDef factory
-     * @param name
-     * @param length
-     * @return
+     * @param name name of the entry
+     * @param length length of the pattern or sequence
+     * @return new AccentuationPatternDef, or null if creation fails
      */
     public static AccentuationPatternDef createAccentuationPatternDef(String name, double length) {
         AccentuationPatternDef accentuationPatternDef;
@@ -58,10 +58,10 @@ public class AccentuationPatternDef extends AbstractDef {
 
     /**
      * AcctentuationPatternDef factory
-     * @param name
-     * @param length
-     * @param id
-     * @return
+     * @param name name of the entry
+     * @param length length of the pattern or sequence
+     * @param id XML ID of the element
+     * @return new AccentuationPatternDef, or null if creation fails
      */
     public static AccentuationPatternDef createAccentuationPatternDef(String name, double length, String id) {
         AccentuationPatternDef accentuationPatternDef;
@@ -77,8 +77,8 @@ public class AccentuationPatternDef extends AbstractDef {
 
     /**
      * AcctentuationPatternDef factory
-     * @param xml
-     * @return
+     * @param xml XML element defining the AccentuationPatternDef
+     * @return new AccentuationPatternDef, or null if creation fails
      */
     public static AccentuationPatternDef createAccentuationPatternDef(Element xml) {
         AccentuationPatternDef accentuationPatternDef;
@@ -93,7 +93,7 @@ public class AccentuationPatternDef extends AbstractDef {
 
     /**
      * set the data of this object, this parses the xml element and generates the according data structure
-     * @param xml
+     * @param xml source XML element
      */
     protected void parseData(Element xml) throws Exception {
         super.parseData(xml);
@@ -144,7 +144,7 @@ public class AccentuationPatternDef extends AbstractDef {
 
     /**
      * create a deep copy of this
-     * @return
+     * @return a deep copy of this AccentuationPatternDef
      */
     @Override
     public AccentuationPatternDef clone() {
@@ -154,11 +154,11 @@ public class AccentuationPatternDef extends AbstractDef {
 
     /**
      * create and add an accentuation to this accentuationPatternDef
-     * @param beat
-     * @param value
-     * @param transitionFrom
-     * @param transitionTo
-     * @return the index at which it has been added
+     * @param beat position within the pattern, in beats
+     * @param value accentuation value at the specified beat
+     * @param transitionFrom value at the start of the transition
+     * @param transitionTo value at the end of the transition
+     * @return index at which it has been added
      */
     public int addAccentuation(double beat, double value, double transitionFrom, double transitionTo) {
         return this.addAccentuation(beat, value, transitionFrom, transitionTo, null);
@@ -166,12 +166,12 @@ public class AccentuationPatternDef extends AbstractDef {
 
     /**
      * create and add an accentuation to this accentuationPatternDef
-     * @param beat
-     * @param value
-     * @param transitionFrom
-     * @param transitionTo
-     * @param id
-     * @return the index at which it has been added
+     * @param beat position within the pattern, in beats
+     * @param value accentuation value at the specified beat
+     * @param transitionFrom value at the start of the transition
+     * @param transitionTo value at the end of the transition
+     * @param id XML ID of the element
+     * @return index at which it has been added
      */
     public int addAccentuation(double beat, double value, double transitionFrom, double transitionTo, String id) {
         Element accElt = new Element("accentuation", Mpm.MPM_NAMESPACE);                                            // create an xml representation of the accentuation to be added
@@ -193,8 +193,8 @@ public class AccentuationPatternDef extends AbstractDef {
 
     /**
      * add a given xml representation of an MPM accentuation element to this accentuationPatternDef
-     * @param xml the beat attribute is mandatory for this element
-     * @return the index at which it has been added
+     * @param xml beat attribute is mandatory for this element
+     * @return index at which it has been added
      */
     public int addAccentuation(Element xml) {
         // make sure that this element is really a "accentuation" element
@@ -231,8 +231,9 @@ public class AccentuationPatternDef extends AbstractDef {
 
     /**
      * add the accentuation at the right beat position (the xml can be unsorted, this.accentuations should be sorted)
-     * @param accentuation the accentuation {beat, value, transition.from, transition.to}
-     * @return the index at which the accentuation has been added
+     * @param accentuation accentuation {beat, value, transition.from, transition.to}
+     * @param xml source XML element
+     * @return index at which the accentuation has been added
      */
     private int addAccentuationToArrayList(double[] accentuation, Element xml) {
         for (int j=this.accentuations.size()-1; j >= 0; --j) {                      // go through the accentuations list
@@ -260,7 +261,7 @@ public class AccentuationPatternDef extends AbstractDef {
 
     /**
      * remove an accentuation from this accentuationPatternDef
-     * @param index
+     * @param index zero-based index
      */
     public void removeAccentuation(int index) {
         if (index >= this.accentuations.size())
@@ -282,8 +283,8 @@ public class AccentuationPatternDef extends AbstractDef {
 
     /**
      * access the accentuation at the specified index
-     * @param index
-     * @return the accentuation as an array of the form {beat, value, transition.from, transition.to} or null if index out of bounds
+     * @param index zero-based index
+     * @return accentuation as an array of the form {beat, value, transition.from, transition.to} or null if index out of bounds
      */
     public double[] getAccentuationAttributes(int index) {
         if (index >= this.accentuations.size())
@@ -294,8 +295,8 @@ public class AccentuationPatternDef extends AbstractDef {
 
     /**
      * access the accentuation element
-     * @param index
-     * @return the accentuation element or null if index out of bounds
+     * @param index zero-based index
+     * @return accentuation element or null if index out of bounds
      */
     public Element getAccentuationXml(int index) {
         if (index >= this.accentuations.size())
@@ -307,7 +308,7 @@ public class AccentuationPatternDef extends AbstractDef {
     /**
      * compute the accentuation value for a given position within the accentuation pattern
      * @param beatPosition 1.0 (not 0.0!) is the beginning of the pattern (in musical terms: the 1st beat)
-     * @return the accentuation value; it needs to be scaled to actual velocity
+     * @return accentuation value; it needs to be scaled to actual velocity
      */
     public double getAccentuationAt(double beatPosition) {
         if (beatPosition < this.accentuations.get(0).getKey()[0])                       // if the position is before or at the first accentuation
@@ -336,7 +337,7 @@ public class AccentuationPatternDef extends AbstractDef {
 
     /**
      * get the count of accentuations in this accentuation pattern
-     * @return the count of accentuations in this accentuation pattern
+     * @return count of accentuations in this accentuation pattern
      */
     public int size() {
         return this.accentuations.size();
@@ -344,7 +345,7 @@ public class AccentuationPatternDef extends AbstractDef {
 
     /**
      * read the length of the accentuation pattern in beats
-     * @return the length of the accentuation pattern in beats
+     * @return length of the accentuation pattern in beats
      */
     public double getLength() {
         return this.length;
@@ -352,7 +353,7 @@ public class AccentuationPatternDef extends AbstractDef {
 
     /**
      * set the length of the accentuation pattern in midi ticks
-     * @param length the length of the accentuation pattern in beats
+     * @param length length of the accentuation pattern in beats
      */
     public void setLength(double length) {
         this.length = length;

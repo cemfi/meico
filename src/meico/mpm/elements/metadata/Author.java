@@ -18,8 +18,8 @@ public class Author extends AbstractXmlSubtree {
 
     /**
      * this constructor instantiates the Author object from an existing xml source handed over as XOM Element
-     * @param xml
-     * @throws Exception
+     * @param xml author data
+     * @throws Exception if the XML element is null or invalid
      */
     private Author(Element xml) throws Exception {
         this.parseData(xml);
@@ -27,8 +27,8 @@ public class Author extends AbstractXmlSubtree {
 
     /**
      * author factory
-     * @param xml
-     * @return
+     * @param xml author data
+     * @return Author or null
      */
     public static Author createAuthor(Element xml) {
         Author author;
@@ -46,7 +46,7 @@ public class Author extends AbstractXmlSubtree {
      * @param name a non-null string, empty string is allowed
      * @param number an integer or null
      * @param id a string or null
-     * @return
+     * @return Author or null
      */
     public static Author createAuthor(String name, Integer number, String id) {
         if (name == null)
@@ -67,8 +67,8 @@ public class Author extends AbstractXmlSubtree {
 
     /**
      * parse the author element and set the according class variables
-     * @param xml
-     * @throws Exception
+     * @param xml author data
+     * @throws Exception if the XML element is null
      */
     @Override
     protected void parseData(Element xml) throws Exception {
@@ -89,7 +89,7 @@ public class Author extends AbstractXmlSubtree {
 
     /**
      * set the author's name
-     * @param name
+     * @param name a non-null string, empty string is allowed
      */
     public void setName(String name) {
         this.name.setValue(name);
@@ -97,7 +97,7 @@ public class Author extends AbstractXmlSubtree {
 
     /**
      * get the author's name
-     * @return
+     * @return author name
      */
     public String getName() {
         return this.name.getValue();
@@ -172,8 +172,8 @@ public class Author extends AbstractXmlSubtree {
 
     /**
      * comparison of an Author object with another object
-     * @param obj
-     * @return
+     * @param obj Another object to compare with
+     * @return true if the objects are equal, false otherwise
      */
     @Override
     public boolean equals(Object obj) {

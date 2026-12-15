@@ -28,7 +28,7 @@ public class ImprecisionMap extends GenericMap {
      * constructor, generates an empty imprecisionMap,
      * The application should specify the domain before it can be used!
      * @param domain "timing", "dynamics", "toneduration", "tuning" or anything; even is allowed
-     * @throws Exception
+     * @throws Exception if the XML is missing or is not an imprecision map
      */
     private ImprecisionMap(String domain) throws Exception {
         super("imprecisionMap" + ((domain == null) || domain.isEmpty() ? "" : ("." + domain)));
@@ -36,8 +36,8 @@ public class ImprecisionMap extends GenericMap {
 
     /**
      * constructor, generates an instance from xml code
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the XML is missing or is not an imprecision map
      */
     private ImprecisionMap(Element xml) throws Exception {
         super(xml);
@@ -46,7 +46,7 @@ public class ImprecisionMap extends GenericMap {
     /**
      * ImprecisionMap factory
      * @param domain "timing", "dynamics", "toneduration", "tuning" or anything; even "" is allowed
-     * @return
+     * @return new ImprecisionMap, or null if creation fails
      */
     public static ImprecisionMap createImprecisionMap(String domain) {
         ImprecisionMap d;
@@ -61,8 +61,8 @@ public class ImprecisionMap extends GenericMap {
 
     /**
      * ImprecisionMap factory
-     * @param xml
-     * @return
+     * @param xml XML element defining the ImprecisionMap
+     * @return new ImprecisionMap, or null if creation fails
      */
     public static ImprecisionMap createImprecisionMap(Element xml) {
         ImprecisionMap d;
@@ -76,7 +76,7 @@ public class ImprecisionMap extends GenericMap {
     }
     /**
      * set the data of this object, this parses the xml element and generates the according data structure
-     * @param xml
+     * @param xml source XML element
      */
     protected void parseData(Element xml) throws Exception {
         super.parseData(xml);
@@ -114,7 +114,7 @@ public class ImprecisionMap extends GenericMap {
 
     /**
      * get the domain of this imprecisionMap
-     * @return
+     * @return domain named in the map type, or an empty string if none is specified
      */
     public String getDomain() {
         String[] domain = this.getXml().getLocalName().split(Pattern.quote("."));
@@ -137,7 +137,7 @@ public class ImprecisionMap extends GenericMap {
 
     /**
      * get the unit of the tuning imprecision map
-     * @return the unit or an empty string
+     * @return unit or an empty string
      */
     public String getDetuneUnit() {
         if (this.getXml().getAttribute("detuneUnit") == null)
@@ -147,10 +147,10 @@ public class ImprecisionMap extends GenericMap {
 
     /**
      * add a distribution.uniform element to the map
-     * @param date
-     * @param lowerLimit
-     * @param upperLimit
-     * @return the index at which it has been inserted
+     * @param date position on the musical timeline, in ticks
+     * @param lowerLimit lower bound of the distribution
+     * @param upperLimit upper bound of the distribution
+     * @return index at which it has been inserted
      */
     public int addDistributionUniform(double date, double lowerLimit, double upperLimit) {
         return this.addDistributionUniform(date, lowerLimit, upperLimit, null);
@@ -158,11 +158,11 @@ public class ImprecisionMap extends GenericMap {
 
     /**
      * add a distribution.uniform element to the map
-     * @param date
-     * @param lowerLimit
-     * @param upperLimit
-     * @param seed
-     * @return the index at which it has been inserted
+     * @param date position on the musical timeline, in ticks
+     * @param lowerLimit lower bound of the distribution
+     * @param upperLimit upper bound of the distribution
+     * @param seed seed for the random number generator
+     * @return index at which it has been inserted
      */
     public int addDistributionUniform(double date, double lowerLimit, double upperLimit, Long seed) {
         Element e = new Element(DistributionData.UNIFORM, Mpm.MPM_NAMESPACE);
@@ -180,11 +180,11 @@ public class ImprecisionMap extends GenericMap {
     /**
      * add a distribution.gaussian element to the map,
      * this is a gaussian distribution (expectation value for the offset is 0.0; asynchrony should be used to shift it elsewhere)
-     * @param date
-     * @param standardDeviation
-     * @param lowerLimit
-     * @param upperLimit
-     * @return the index at which it has been inserted
+     * @param date position on the musical timeline, in ticks
+     * @param standardDeviation standard deviation of the distribution
+     * @param lowerLimit lower bound of the distribution
+     * @param upperLimit upper bound of the distribution
+     * @return index at which it has been inserted
      */
     public int addDistributionGaussian(double date, double standardDeviation, double lowerLimit, double upperLimit) {
         return this.addDistributionGaussian(date, standardDeviation, lowerLimit, upperLimit, null);
@@ -193,12 +193,12 @@ public class ImprecisionMap extends GenericMap {
     /**
      * add a distribution.gaussian element to the map,
      * this is a gaussian distribution (expectation value for the offset is 0.0; asynchrony should be used to shift it elsewhere)
-     * @param date
-     * @param standardDeviation
-     * @param lowerLimit
-     * @param upperLimit
-     * @param seed
-     * @return the index at which it has been inserted
+     * @param date position on the musical timeline, in ticks
+     * @param standardDeviation standard deviation of the distribution
+     * @param lowerLimit lower bound of the distribution
+     * @param upperLimit upper bound of the distribution
+     * @param seed seed for the random number generator
+     * @return index at which it has been inserted
      */
     public int addDistributionGaussian(double date, double standardDeviation, double lowerLimit, double upperLimit, Long seed) {
         Element e = new Element(DistributionData.GAUSSIAN, Mpm.MPM_NAMESPACE);
@@ -217,13 +217,13 @@ public class ImprecisionMap extends GenericMap {
     /**
      * add a distribution.triangular element to the map,
      * this specifies a triangular distribution with lower and upper limit, the peak (i.e., highest probability) at the mode value
-     * @param date
-     * @param lowerLimit
-     * @param upperLimit
-     * @param mode the peak of the trtiangle (i.e., highest probability)
+     * @param date position on the musical timeline, in ticks
+     * @param lowerLimit lower bound of the distribution
+     * @param upperLimit upper bound of the distribution
+     * @param mode peak of the trtiangle (i.e., highest probability)
      * @param lowerClip lower clip border
      * @param upperClip upper clip border
-     * @return the index at which it has been inserted
+     * @return index at which it has been inserted
      */
     public int addDistributionTriangular(double date, double lowerLimit, double upperLimit, double mode, double lowerClip, double upperClip) {
         return this.addDistributionTriangular(date, lowerLimit, upperLimit, mode, lowerClip, upperClip, null);
@@ -232,14 +232,14 @@ public class ImprecisionMap extends GenericMap {
     /**
      * add a distribution.triangular element to the map,
      * this specifies a triangular distribution with lower and upper limit, the peak (i.e., highest probability) at the mode value
-     * @param date
-     * @param lowerLimit
-     * @param upperLimit
-     * @param mode the peak of the trtiangle (i.e., highest probability)
+     * @param date position on the musical timeline, in ticks
+     * @param lowerLimit lower bound of the distribution
+     * @param upperLimit upper bound of the distribution
+     * @param mode peak of the trtiangle (i.e., highest probability)
      * @param lowerClip lower clip border
      * @param upperClip upper clip border
-     * @param seed
-     * @return the index at which it has been inserted
+     * @param seed seed for the random number generator
+     * @return index at which it has been inserted
      */
     public int addDistributionTriangular(double date, double lowerLimit, double upperLimit, double mode, double lowerClip, double upperClip, Long seed) {
         Element e = new Element(DistributionData.TRIANGULAR, Mpm.MPM_NAMESPACE);
@@ -260,12 +260,12 @@ public class ImprecisionMap extends GenericMap {
     /**
      * add a distribution.correlated.brownianNoise element to the map,
      * this represents Brownian noise, the performance renderer generates this by a random walk algorithm
-     * @param date
-     * @param maxStepWidth the maximum step width in the random walk algorithm
-     * @param lowerLimit
-     * @param upperLimit
-     * @param millisecondsTimingBasis the timing basis (time steps) of the distribution, changing this value will transpose the distribution
-     * @return the index at which it has been inserted
+     * @param date position on the musical timeline, in ticks
+     * @param maxStepWidth maximum step width in the random walk algorithm
+     * @param lowerLimit lower bound of the distribution
+     * @param upperLimit upper bound of the distribution
+     * @param millisecondsTimingBasis timing basis (time steps) of the distribution, changing this value will transpose the distribution
+     * @return index at which it has been inserted
      */
     public int addDistributionBrownianNoise(double date, double maxStepWidth, double lowerLimit, double upperLimit, double millisecondsTimingBasis) {
         return this.addDistributionBrownianNoise(date, maxStepWidth, lowerLimit, upperLimit, millisecondsTimingBasis, null);
@@ -274,13 +274,13 @@ public class ImprecisionMap extends GenericMap {
     /**
      * add a distribution.correlated.brownianNoise element to the map,
      * this represents Brownian noise, the performance renderer generates this by a random walk algorithm
-     * @param date
-     * @param maxStepWidth the maximum step width in the random walk algorithm
-     * @param lowerLimit
-     * @param upperLimit
-     * @param millisecondsTimingBasis the timing basis (time steps) of the distribution, changing this value will transpose the distribution
-     * @param seed
-     * @return the index at which it has been inserted
+     * @param date position on the musical timeline, in ticks
+     * @param maxStepWidth maximum step width in the random walk algorithm
+     * @param lowerLimit lower bound of the distribution
+     * @param upperLimit upper bound of the distribution
+     * @param millisecondsTimingBasis timing basis (time steps) of the distribution, changing this value will transpose the distribution
+     * @param seed seed for the random number generator
+     * @return index at which it has been inserted
      */
     public int addDistributionBrownianNoise(double date, double maxStepWidth, double lowerLimit, double upperLimit, double millisecondsTimingBasis, Long seed) {
         Element e = new Element(DistributionData.BROWNIAN, Mpm.MPM_NAMESPACE);
@@ -301,14 +301,14 @@ public class ImprecisionMap extends GenericMap {
      * add a distribution.correlated.compensatingTriangle element to the map,
      * in this variant of the triangular distribution the mode (triangle peak) is wandering with the random values,
      * this method is an alternative to brownianNoise and is experimental
-     * @param date
+     * @param date position on the musical timeline, in ticks
      * @param degreeOfCorrelation Must be &ge; 0.0. To avoid outliers (beyond the lower and upper limit) this value should be &ge; 1.0. 1.0 keeps the triangle's left and right edge at the lower and upper limit. The greater this value, the narrower is the triangle while wandering around between the limits.
-     * @param lowerLimit
-     * @param upperLimit
+     * @param lowerLimit lower bound of the distribution
+     * @param upperLimit upper bound of the distribution
      * @param lowerClip lower clip border
      * @param upperClip upper clip border
-     * @param millisecondsTimingBasis the timing basis (time steps) of the distribution, changing this value will transpose the distribution
-     * @return the index at which it has been inserted
+     * @param millisecondsTimingBasis timing basis (time steps) of the distribution, changing this value will transpose the distribution
+     * @return index at which it has been inserted
      */
     public int addDistributionCompensatingTriangle(double date, double degreeOfCorrelation, double lowerLimit, double upperLimit, double lowerClip, double upperClip, double millisecondsTimingBasis) {
         return this.addDistributionCompensatingTriangle(date, degreeOfCorrelation, lowerLimit, upperLimit, lowerClip, upperClip, millisecondsTimingBasis, null);
@@ -318,15 +318,15 @@ public class ImprecisionMap extends GenericMap {
      * add a distribution.correlated.compensatingTriangle element to the map,
      * in this variant of the triangular distribution the mode (triangle peak) is wandering with the random values,
      * this method is an alternative to brownianNoise and is experimental
-     * @param date
+     * @param date position on the musical timeline, in ticks
      * @param degreeOfCorrelation Must be &ge; 0.0. To avoid outliers (beyond the lower and upper limit) this value should be &ge; 1.0. 1.0 keeps the triangle's left and right edge at the lower and upper limit. The greater this value, the narrower is the triangle while wandering around between the limits.
-     * @param lowerLimit
-     * @param upperLimit
+     * @param lowerLimit lower bound of the distribution
+     * @param upperLimit upper bound of the distribution
      * @param lowerClip lower clip border
      * @param upperClip upper clip border
-     * @param millisecondsTimingBasis the timing basis (time steps) of the distribution, changing this value will transpose the distribution
-     * @param seed
-     * @return the index at which it has been inserted
+     * @param millisecondsTimingBasis timing basis (time steps) of the distribution, changing this value will transpose the distribution
+     * @param seed seed for the random number generator
+     * @return index at which it has been inserted
      */
     public int addDistributionCompensatingTriangle(double date, double degreeOfCorrelation, double lowerLimit, double upperLimit, double lowerClip, double upperClip, double millisecondsTimingBasis, Long seed) {
         Element e = new Element(DistributionData.COMPENSATING_TRIANGLE, Mpm.MPM_NAMESPACE);
@@ -349,10 +349,10 @@ public class ImprecisionMap extends GenericMap {
      * add a distribution.list element to the map, it should already contain all its measurement children,
      * this is a table of values of deviations from 0.0 (perfect value),
      * the values may have been obtained by measurements of human musicians' performances
-     * @param date
-     * @param list
-     * @param millisecondsTimingBasis the timing basis (time steps) of the distribution, changing this value will transpose the distribution
-     * @return the index at which it has been inserted
+     * @param date position on the musical timeline, in ticks
+     * @param list ordered list of values to use
+     * @param millisecondsTimingBasis timing basis (time steps) of the distribution, changing this value will transpose the distribution
+     * @return index at which it has been inserted
      */
     public int addDistributionList(double date, Element list, double millisecondsTimingBasis) {
         list.addAttribute(new Attribute("date", Double.toString(date)));
@@ -365,7 +365,7 @@ public class ImprecisionMap extends GenericMap {
     /**
      * add a distribution element to the imprecisionMap
      * @param data xml data will be ignored (use addElement() instead to add an xml representation)
-     * @return
+     * @return index of the new distribution, or -1 if it cannot be added
      */
     public int addDistribution(DistributionData data) {
         if (data.type.isEmpty()) {
@@ -510,8 +510,8 @@ public class ImprecisionMap extends GenericMap {
 
     /**
      * collect all data that is needed to compute the distribution/offset at the specified date
-     * @param date
-     * @return
+     * @param date position on the musical timeline, in ticks
+     * @return distribution active at the date, or null if none applies
      */
     private DistributionData getDistributionDataAt(double date) {
         for (int i = this.getElementIndexBeforeAt(date); i >= 0; --i) {
@@ -524,8 +524,8 @@ public class ImprecisionMap extends GenericMap {
 
     /**
      * collect all distribution data of the index-specified map element
-     * @param index
-     * @return
+     * @param index zero-based index
+     * @return distribution at the index, or null if it is not available
      */
     public DistributionData getDistributionDataOf(int index) {
         if (this.elements.isEmpty() || (index < 0))
@@ -547,7 +547,7 @@ public class ImprecisionMap extends GenericMap {
     /**
      * On the basis of the specified imprecisionMap, apply the corresponding transformations to all elements of the specified map.
      * For correlated distributions, fhis method includes a handover between subsequent imprecision elements, i.e. the final value of the previous becomes the first of the next.
-     * @param map
+     * @param map map to read or update
      * @param shakePolyphonicPart If this map/MSM score is polyphonic all voices would perform the exact same imprecision. By setting this flag true, this is shaken up a little bit.
      */
     public void renderImprecisionToMap(GenericMap map, boolean shakePolyphonicPart) {
@@ -745,8 +745,8 @@ public class ImprecisionMap extends GenericMap {
 
     /**
      * on the basis of the specified imprecisionMap, apply the corresponding transformations to all elements of the specified map
-     * @param map
-     * @param imprecisionMap
+     * @param map map to read or update
+     * @param imprecisionMap map of performance deviations
      * @param shakePolyphonicPart If this map/MSM score is polyphonic all voices would perform the exact same imprecision. By setting this flag true, this is shaken up a little bit.
      */
     public static void renderImprecisionToMap(GenericMap map, ImprecisionMap imprecisionMap, boolean shakePolyphonicPart) {
@@ -756,9 +756,9 @@ public class ImprecisionMap extends GenericMap {
 
     /**
      * a helper method for adding offsets to a hashmap of offsets
-     * @param offsetsMap
-     * @param millisecondsDate
-     * @param offsetAndAttribute
+     * @param offsetsMap map of pending timing offsets
+     * @param millisecondsDate starting time in milliseconds
+     * @param offsetAndAttribute timing offset and the attribute it modifies
      */
     private static void addToOffsetsMap(HashMap<Double, ArrayList<KeyValue<Double, Attribute>>> offsetsMap, double millisecondsDate, KeyValue<Double, Attribute> offsetAndAttribute) {
         ArrayList<KeyValue<Double, Attribute>> list = offsetsMap.get(millisecondsDate);
@@ -773,10 +773,10 @@ public class ImprecisionMap extends GenericMap {
 
     /**
      * a helper method to get the handover value
-     * @param randomPrev the random number provider that hands over its last value to the next
-     * @param ddPrev the distribution element from which the handover should be done
-     * @param ddNext the distribution element to which the handover should be done
-     * @return
+     * @param randomPrev random number provider that hands over its last value to the next
+     * @param ddPrev distribution element from which the handover should be done
+     * @param ddNext distribution element to which the handover should be done
+     * @return final value of the previous distribution, or null if it is unavailable
      */
     private static Double getHandoverValue(RandomNumberProvider randomPrev, DistributionData ddPrev, DistributionData ddNext) {
         if ((ddPrev == null) || (randomPrev == null))
@@ -795,8 +795,8 @@ public class ImprecisionMap extends GenericMap {
      * The first value in the random number series of a correlated distribution should be initialized at the last value of the preceding distribution element.
      * If that value is null (because there is no preceding distribution or ...) the first value is set to a random value within a restricted range, i.e. half of the lower and upper limit, as we do not want the imprecision to start with extreme values.
      * This method will cause the RandomNumberProvider to create a totally new series of random numbers; hence, use it only at the beginning before you start working with the values!
-     * @param value the last value of the preceding distribution element, or null
-     * @param random the RandomNuberProvider to be initialized with the specified value
+     * @param value last value of the preceding distribution element, or null
+     * @param random RandomNuberProvider to be initialized with the specified value
      */
     private static void doHandover(Double value, RandomNumberProvider random) {
         if (value != null)
@@ -811,7 +811,7 @@ public class ImprecisionMap extends GenericMap {
     /**
      * This seeks elements in the specified offsets hashmap with the same milliseconds.date(.end) and shakes their imprecision offsets.
      * Only one randomly chosen element for each date keeps its original offset.
-     * @param offsets
+     * @param offsets timing offsets to apply
      */
     private static void shakeOffsets(HashMap<Double, ArrayList<KeyValue<Double, Attribute>>> offsets) {
         for (Map.Entry<Double, ArrayList<KeyValue<Double, Attribute>>> entries : offsets.entrySet()) {
@@ -835,7 +835,7 @@ public class ImprecisionMap extends GenericMap {
      * When shaking timing offsets we have to take care of collisions,
      * i.e., noteOn and noteOff events with the same pitch and at the same milliseconds date should not be shifted apart.
      * Hence, the timing shaking is a bit extended compared to the usual shakeOffsets() method.
-     * @param offsets
+     * @param offsets timing offsets to apply
      */
     private static void shakeTimingOffsets(HashMap<Double, ArrayList<KeyValue<Double, Attribute>>> offsets) {
         for (Map.Entry<Double, ArrayList<KeyValue<Double, Attribute>>> entries : offsets.entrySet()) {
@@ -888,8 +888,8 @@ public class ImprecisionMap extends GenericMap {
      * The input offset is reduced by a random amount via triangular distribution. But we keep the direction of the offset.
      * Furthermore, the maximum amount of reduction is limited to half of the offset.
      * So the parameters of the triangular distribution are: (limits are offset and offset/2, mode = offset).
-     * @param offset
-     * @return
+     * @param offset amount to shift
+     * @return a randomly varied offset sampled between the original and the adjusted value
      */
     private static double shake(double offset) {
         double of = offset * 0.5; //0.0;        // the shifted offset is allowed to be half less of the original offset, but not inverse and certainly not more since this could break the limits
@@ -901,8 +901,8 @@ public class ImprecisionMap extends GenericMap {
     /**
      * While method renderImprecisionToMap() computes the imprecision offsets, this method adds the values to the corresponding attributes.
      * This method is called at the end of renderImprecisionToMap().
-     * @param offsets
-     * @param domain the time domain to apply
+     * @param offsets timing offsets to apply
+     * @param domain time domain to apply
      */
     private static void addOffsetsToAttributes(HashMap<Double, ArrayList<KeyValue<Double, Attribute>>> offsets, int domain) {
         for (Map.Entry<Double, ArrayList<KeyValue<Double, Attribute>>> entries : offsets.entrySet()) {

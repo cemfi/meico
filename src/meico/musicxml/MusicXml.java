@@ -48,7 +48,7 @@ public class MusicXml extends XmlBase {
 
     /**
      * constructor
-     * @param scorePartwise
+     * @param scorePartwise partwise MusicXML score
      */
     public MusicXml(ScorePartwise scorePartwise) {
         this.data = scorePartwise;
@@ -56,7 +56,7 @@ public class MusicXml extends XmlBase {
 
     /**
      * constructor
-     * @param scoreTimewise
+     * @param scoreTimewise timewise MusicXML score
      */
     public MusicXml(ScoreTimewise scoreTimewise) {
         this.data = scoreTimewise;
@@ -64,7 +64,7 @@ public class MusicXml extends XmlBase {
 
     /**
      * constructor
-     * @param opus
+     * @param opus MusicXML opus to wrap
      */
     public MusicXml(Opus opus) {
         this.data = opus;
@@ -73,8 +73,8 @@ public class MusicXml extends XmlBase {
     /**
      * constructor
      * @param document an instance of a XOM Document
-     * @throws Marshalling.UnmarshallingException
-     * @throws IOException
+     * @throws Marshalling.UnmarshallingException if the input cannot be read as MusicXML
+     * @throws IOException if opening or closing the input fails
      */
     private MusicXml(Document document) throws Marshalling.UnmarshallingException, IOException {
         this(document.toXML());
@@ -84,8 +84,8 @@ public class MusicXml extends XmlBase {
      * constructor; this constructor is private as the handling of compressed and uncompressed MusicXML files needs
      * different treatment that is implemented in the factory method fromFile()
      * @param file MusicXML file; for compressed MusicXML (.mxl) use the fromFile() factory!
-     * @throws IOException
-     * @throws Marshalling.UnmarshallingException
+     * @throws IOException if opening or closing the input fails
+     * @throws Marshalling.UnmarshallingException if the input cannot be read as MusicXML
      */
     private MusicXml(File file) throws IOException, Marshalling.UnmarshallingException {
         this(Files.newInputStream(file.toPath()));
@@ -95,8 +95,8 @@ public class MusicXml extends XmlBase {
     /**
      * constructor
      * @param xml MusicXML string
-     * @throws Marshalling.UnmarshallingException
-     * @throws IOException
+     * @throws Marshalling.UnmarshallingException if the input cannot be read as MusicXML
+     * @throws IOException if opening or closing the input fails
      */
     private MusicXml(String xml) throws Marshalling.UnmarshallingException, IOException {
         this(new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8)));
@@ -105,8 +105,8 @@ public class MusicXml extends XmlBase {
     /**
      * constructor
      * @param inputStream this method will also close the inputStream
-     * @throws Marshalling.UnmarshallingException
-     * @throws IOException
+     * @throws Marshalling.UnmarshallingException if the input cannot be read as MusicXML
+     * @throws IOException if opening or closing the input fails
      */
     public MusicXml(InputStream inputStream) throws Marshalling.UnmarshallingException, IOException {
         this.data = Marshalling.unmarshal(inputStream);
@@ -115,8 +115,8 @@ public class MusicXml extends XmlBase {
 
     /**
      * use this factory to read a file (.musicxml, .xml, .mxl) into a MusicXml instance
-     * @param file the input file should be of type .musicxml, .xml or .mxl
-     * @return the MusicXml object or null
+     * @param file input file should be of type .musicxml, .xml or .mxl
+     * @return MusicXml object or null
      */
     public static MusicXml from(File file) {
         String content;
@@ -164,8 +164,8 @@ public class MusicXml extends XmlBase {
 
     /**
      * Use this constructor to create a MusicXml instance from a XOM Document.
-     * @param document
-     * @return the MusicXml instance or null
+     * @param document source XML document
+     * @return MusicXml instance or null
      */
     public static MusicXml from(Document document) {
         if (document == null)
@@ -197,8 +197,8 @@ public class MusicXml extends XmlBase {
 
     /**
      * Use this factory method to create a MusicXml instance from an XML string.
-     * @param xml
-     * @return the MusicXml instance or null
+     * @param xml XML text
+     * @return MusicXml instance or null
      */
     public static MusicXml from(String xml) {
         if (xml == null)
@@ -216,8 +216,8 @@ public class MusicXml extends XmlBase {
      * ProxyMusic does not support unmarshalling of score-timewise MusicXML. This method is meant to
      * work around this limitation. It converts a score-timewise XML Document to a score-partwise one, so
      * it can be used to create a MusicXml object.
-     * @param scoreTimewise
-     * @return
+     * @param scoreTimewise MusicXML document to convert to partwise form
+     * @return partwise document, the original if already partwise, or null if unsupported
      */
     public static Document toScorePartwise(Document scoreTimewise) {
         switch (scoreTimewise.getRootElement().getLocalName()) {
@@ -294,7 +294,7 @@ public class MusicXml extends XmlBase {
      * If this is already a score-partwise MusicXML, the result is this.
      * If this is an opus MusicXML, the result is null.
      * Otherwise, the result is a new MusicXml instance with the converted data.
-     * @return the result or null
+     * @return result or null
      */
     public MusicXml toScorePartwise() {
         if (this.data instanceof ScorePartwise)
@@ -368,7 +368,7 @@ public class MusicXml extends XmlBase {
      * If this is already a score-timewise MusicXML, the result is this.
      * If this is an opus MusicXML, the result is null.
      * Otherwise, the result is a new MusicXml instance with the converted data.
-     * @return the result or null
+     * @return result or null
      */
     public MusicXml toScoreTimewise() {
         if (this.data instanceof ScoreTimewise)
@@ -424,7 +424,7 @@ public class MusicXml extends XmlBase {
 
     /**
      * deterine if this object holds MusicXML data
-     * @return
+     * @return true if no MusicXML data is loaded
      */
     @Override
     public boolean isEmpty() {
@@ -437,7 +437,7 @@ public class MusicXml extends XmlBase {
      * reflect any editings done afterward on the unmarshalled datastructure. The Document should be of type
      * score-partwise or opus. If it is score-timewise, use the from() factory instead to create a new MusicXml
      * instance.
-     * @param document
+     * @param document source XML document
      */
     @Override
     public synchronized void setDocument(Document document) {
@@ -464,7 +464,7 @@ public class MusicXml extends XmlBase {
 
     /**
      * from the MusicXML data in this object construct a Document
-     * @return
+     * @return a new XML document built from the score, or null if parsing fails
      */
     @Override
     public Document getDocument() {
@@ -496,7 +496,7 @@ public class MusicXml extends XmlBase {
 
     /**
      * access the MusicXML data structure in this object
-     * @return
+     * @return underlying score or opus object, or null if none is loaded
      */
     public Object getData() {
         return this.data;
@@ -504,7 +504,7 @@ public class MusicXml extends XmlBase {
 
     /**
      * query the type of MusicXML data in this object
-     * @return
+     * @return score or opus type, or unknown if none is recognized
      */
     public MusicXmlType getType() {
         if (this.data instanceof ScorePartwise)
@@ -518,7 +518,7 @@ public class MusicXml extends XmlBase {
 
     /**
      * get the title of the MusicXML
-     * @return
+     * @return work and movement information or opus title, or an empty string if unavailable
      */
     public String getTitle() {
         if (this.data == null)
@@ -574,7 +574,7 @@ public class MusicXml extends XmlBase {
 
     /**
      * get the part-list of the MusicXML
-     * @return the PartList object or null if none exists
+     * @return PartList object or null if none exists
      */
     public PartList getPartList() {
         switch (this.getType()) {
@@ -592,7 +592,7 @@ public class MusicXml extends XmlBase {
 
     /**
      * convert the MusicXML to an MSM and MPM pair
-     * @return
+     * @return MSM and MPM pair, with null entries if conversion fails
      */
     public KeyValue<Msm, Mpm> exportMsmMpm() {
         return this.exportMsmMpm(720, true);
@@ -602,7 +602,7 @@ public class MusicXml extends XmlBase {
      * convert the MusicXML to an MSM and MPM pair
      * @param ppq pulses per quarter time resolution
      * @param cleanup set true to return a clean msm file or false to keep all the crap from the conversion
-     * @return
+     * @return MSM and MPM pair, with null entries if conversion fails
      */
     public KeyValue<Msm, Mpm> exportMsmMpm(int ppq, boolean cleanup) {
         return (new MusicXml2MsmMpmConverter(ppq, cleanup)).convert(this);
@@ -610,7 +610,7 @@ public class MusicXml extends XmlBase {
 
     /**
      * convert MusicXML to MEI
-     * @return
+     * @return null because MusicXML to MEI conversion is not supported
      */
     public Mei exportMei() {
         System.err.println("MusicXML to MEI conversion is not yet supported.");
@@ -619,7 +619,7 @@ public class MusicXml extends XmlBase {
 
     /**
      * returns the MusicXML data as XML string or null if this is empty
-     * @return
+     * @return serialized score or opus, or null if it cannot be serialized
      */
     @Override
     public synchronized String toXML() {
@@ -660,7 +660,7 @@ public class MusicXml extends XmlBase {
 
     /**
      * check validity of the XML; always true for MusicXML, as XML code is generated via marshalling of the data structure
-     * @return
+     * @return always true; no validation is performed
      */
     @Override
     public boolean isValid() {
@@ -669,8 +669,8 @@ public class MusicXml extends XmlBase {
 
     /**
      * XML validation is not supported for MusicXml instances
-     * @param schema
-     * @return
+     * @param schema requested schema, which is not used
+     * @return a message stating that validation is not supported
      */
     @Override
     public synchronized String validate(URL schema) {
@@ -689,7 +689,7 @@ public class MusicXml extends XmlBase {
 
     /**
      * writes the MusicXML to a file (filename should include the path and the extension)
-     * @param filename the filename string; it should include the path and the extension
+     * @param filename filename string; it should include the path and the extension
      * @return true if success, false if an error occured
      */
     @Override
@@ -718,7 +718,7 @@ public class MusicXml extends XmlBase {
 
     /**
      * writes the MusicXML to a file (filename should include the path and the extension)
-     * @param filename the filename string; it should include the path and the extension
+     * @param filename filename string; it should include the path and the extension
      * @return true if success, false if an error occured
      */
     public synchronized boolean writeMusicXml(String filename) {
@@ -806,7 +806,7 @@ public class MusicXml extends XmlBase {
 
     /**
      * writes the MusicXML to an .mxl file (filename should include the path and the extension)
-     * @param filename the filename string; it should include the path and the extension
+     * @param filename filename string; it should include the path and the extension
      * @return true if success, false if an error occured
      */
     public synchronized boolean writeCompressedMusicXml(String filename) {
@@ -872,7 +872,7 @@ public class MusicXml extends XmlBase {
 
     /**
      * this method is inactive; invoke MusicXml.getDocument().getRootElement() instead
-     * @return
+     * @return null because this operation is not supported
      */
     @Override
     public Element getRootElement() {
@@ -882,8 +882,8 @@ public class MusicXml extends XmlBase {
 
     /**
      * this method is inactive for MusicXml instances
-     * @param localName the elements to be removed
-     * @return
+     * @param localName elements to be removed
+     * @return zero because this operation is not supported
      */
     @Override
     public int removeAllElements(String localName) {
@@ -893,8 +893,8 @@ public class MusicXml extends XmlBase {
 
     /**
      * this method is inactive for MusicXml instances
-     * @param attributeName the attribute name
-     * @return
+     * @param attributeName attribute name
+     * @return zero because this operation is not supported
      */
     @Override
     public int removeAllAttributes(String attributeName) {
@@ -904,7 +904,7 @@ public class MusicXml extends XmlBase {
 
     /**
      * generate an XML document and apply an XSL Transform to it
-     * @param xslt
+     * @param xslt file containing the XSL stylesheet
      * @return result of the transform as XOM Document instance
      */
     @Override
@@ -914,7 +914,7 @@ public class MusicXml extends XmlBase {
 
     /**
      * generate an XML document and apply an XSL Transform to it
-     * @param transform
+     * @param transform compiled XSL transformation to apply
      * @return result of the transform as XOM Document instance
      */
     @Override
@@ -924,7 +924,7 @@ public class MusicXml extends XmlBase {
 
     /**
      * generate an XML document and apply an XSL Transform to it
-     * @param xslt
+     * @param xslt file containing the XSL stylesheet
      * @return result of the transform as String instance
      */
     @Override
@@ -934,7 +934,7 @@ public class MusicXml extends XmlBase {
 
     /**
      * generate an XML document and apply an XSL Transform to it
-     * @param transform
+     * @param transform compiled XSL transformation to apply
      * @return result of the transform as String instance
      */
     @Override

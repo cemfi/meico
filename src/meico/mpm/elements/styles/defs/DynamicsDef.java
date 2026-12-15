@@ -14,9 +14,9 @@ public class DynamicsDef extends AbstractDef {
 
     /**
      * constructor to create a DynamicsDef from its name and value
-     * @param name
-     * @param value
-     * @throws Exception
+     * @param name name of the entry
+     * @param value numeric dynamic level
+     * @throws Exception if the XML, name, or dynamic value is missing
      */
     private DynamicsDef(String name, double value) throws Exception {
         Element e = new Element("dynamicsDef", Mpm.MPM_NAMESPACE);
@@ -27,8 +27,8 @@ public class DynamicsDef extends AbstractDef {
 
     /**
      * contructor to create a DynamicsDef instance from xml
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the XML, name, or dynamic value is missing
      */
     private DynamicsDef(Element xml) throws Exception {
         this.parseData(xml);
@@ -36,9 +36,9 @@ public class DynamicsDef extends AbstractDef {
 
     /**
      * DynamicsDef factory
-     * @param name
-     * @param value
-     * @return
+     * @param name name of the entry
+     * @param value numeric dynamic level
+     * @return new DynamicsDef, or null if creation fails
      */
     public static DynamicsDef createDynamicsDef(String name, double value) {
         DynamicsDef dynamicsDef;
@@ -53,8 +53,8 @@ public class DynamicsDef extends AbstractDef {
 
     /**
      * DynamicsDef factory
-     * @param xml
-     * @return
+     * @param xml XML element defining the DynamicsDef
+     * @return new DynamicsDef, or null if creation fails
      */
     public static DynamicsDef createDynamicsDef(Element xml) {
         DynamicsDef dynamicsDef;
@@ -69,7 +69,7 @@ public class DynamicsDef extends AbstractDef {
 
     /**
      * set the data of this object, this parses the xml element and generates the according data structure
-     * @param xml
+     * @param xml source XML element
      */
     protected void parseData(Element xml) throws Exception {
         super.parseData(xml);
@@ -90,7 +90,7 @@ public class DynamicsDef extends AbstractDef {
 
     /**
      * create a deep copy of this
-     * @return
+     * @return a deep copy of this DynamicsDef
      */
     @Override
     public DynamicsDef clone() {
@@ -100,7 +100,7 @@ public class DynamicsDef extends AbstractDef {
 
     /**
      * get the dynamicsDef's value
-     * @return
+     * @return numeric dynamic level
      */
     public double getValue() {
         return this.value;
@@ -108,7 +108,7 @@ public class DynamicsDef extends AbstractDef {
 
     /**
      * set the dynamicsDef's value
-     * @param value
+     * @param value numeric dynamic level
      */
     public void setValue(double value) {
         this.value = value;
@@ -117,8 +117,8 @@ public class DynamicsDef extends AbstractDef {
 
     /**
      * based on a dynamics name create a default dynamicsDef
-     * @param name
-     * @return
+     * @param name name of the entry
+     * @return new DynamicsDef
      */
     public static DynamicsDef createDefaultDynamicsDef(String name) {
         return DynamicsDef.createDynamicsDef(name, DynamicsDef.getDefaultVolumeLevel(name));
@@ -126,8 +126,8 @@ public class DynamicsDef extends AbstractDef {
 
     /**
      * a convenient getter for some default dynamics values
-     * @param dynamics
-     * @return
+     * @param dynamics dynamic level
+     * @return default numeric level for the dynamic marking
      */
     public static double getDefaultVolumeLevel(String dynamics) {
         switch (dynamics.trim().toLowerCase()) {

@@ -13,7 +13,7 @@ public class FeatureVector {
 
     /**
      * constructor
-     * @param feature the feature vector, i.e. array of FeatureElements
+     * @param feature feature vector, i.e. array of FeatureElements
      */
     public FeatureVector(FeatureElement[] feature) {
         this.feature = feature;
@@ -32,7 +32,7 @@ public class FeatureVector {
 
     /**
      * retrun the getSize of the feature vector
-     * @return
+     * @return number of pitch bins
      */
     public int getSize() {
         return this.feature.length;
@@ -40,8 +40,8 @@ public class FeatureVector {
 
     /**
      * this method returns the element of this vector at the given index
-     * @param index
-     * @return
+     * @param index zero-based pitch-bin index
+     * @return feature element at that index
      */
     public FeatureElement getFeatureElement(int index) {
         return this.feature[index];
@@ -50,8 +50,8 @@ public class FeatureVector {
     /**
      * This adds up the energy and note ids of two feature vectors.
      * But be aware that the vectors should have the same size. Otherwise correctness of this operation cannot be ensured.
-     * @param feature the feature vector to be added
-     * @return
+     * @param feature feature vector to be added
+     * @return true if the lengths match; otherwise only the overlapping bins are updated
      */
     public boolean add(FeatureVector feature) {
         int maxIndex = (this.getSize() < feature.getSize()) ? this.getSize() : feature.getSize();   // to avoid IndexOutOfBounds we can only iterate to the smallest maximum index of both vectors
@@ -68,8 +68,8 @@ public class FeatureVector {
     /**
      * This adds only an energy vector to the feature vector, no ids.
      * But be aware that the vectors should have the same size. Otherwise correctness of this operation cannot be ensured.
-     * @param energy
-     * @return
+     * @param energy energy
+     * @return true if the lengths match; otherwise only the overlapping bins are updated
      */
     public boolean addEnergy(double[] energy) {
         int maxIndex = (this.feature.length < energy.length) ? this.feature.length : energy.length;   // to avoid IndexOutOfBounds we can only iterate to the smallest maximum index of both vectors
@@ -82,7 +82,7 @@ public class FeatureVector {
 
     /**
      * converts this class instance into a JSONObject
-     * @return
+     * @return a JSON object with parallel arrays for energy and contributing note IDs
      */
     protected JsonObject toJson() {
         JsonArray energyVector = new JsonArray();               // the energy vector (e.g. chroma vector)

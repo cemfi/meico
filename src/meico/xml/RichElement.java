@@ -16,7 +16,7 @@ public class RichElement {
 
     /**
      * constructor from an XML Element. The element will be used directly, i.e. changes to the RichElement will change the given element.
-     * @param element
+     * @param element XML element to inspect or process
      */
     public RichElement(Element element) {
         this(element, false);
@@ -24,8 +24,8 @@ public class RichElement {
 
     /**
      * constructor from an XML Element. If deepCopy is true, the given element will be cloned and changes to the RichElement will not change the given element.
-     * @param element
-     * @param deepCopy
+     * @param element XML element to inspect or process
+     * @param deepCopy whether to copy the contents rather than only the element
      */
     public RichElement(Element element, boolean deepCopy) {
         if(deepCopy) {
@@ -37,7 +37,7 @@ public class RichElement {
     }
     /**
      * constructor from a given XML Element name. The element will be created with name and a new id will be set.
-     * @param localName
+     * @param localName local name of the XML element
      */
     public RichElement(String localName)  {
         this.element = Helper.createElement(localName, false);
@@ -56,7 +56,7 @@ public class RichElement {
 
     /**
      * returns the id of this element
-     * @return
+     * @return XML ID of the wrapped element
      */
     public String getId() {
         return this.id;
@@ -64,7 +64,7 @@ public class RichElement {
 
     /**
      * sets the id of this element and adds it as an attribute to the element. The id will be set in the xml namespace.
-     * @param id
+     * @param id XML ID of the element
      */
     public void setId(String id) {
         if(id == null) return;
@@ -76,7 +76,7 @@ public class RichElement {
 
     /**
      * generates a new id and sets it to the element. The id will be set in the xml namespace.
-     * @return
+     * @return new XML ID assigned to the element
      */
     public String createNewId() {
         this.id = Helper.addUUID(this.element, true, true);
@@ -85,13 +85,13 @@ public class RichElement {
 
     /**
      * returns the XML Element
-     * @return
+     * @return wrapped XML element itself
      */
     public Element getElement() { return element; }
 
     /**
      * returns a clone of the XML Element
-     * @return
+     * @return a copy of the wrapped XML element
      */
     public Element getClonedElement() {
         return element.copy();
@@ -99,13 +99,13 @@ public class RichElement {
 
     /**
      * returns the Elements tag-name, i.e. the name in MEI
-     * @return
+     * @return local name of the wrapped element
      */
     public String getName() { return element.getLocalName(); }
 
     /**
      * sets namespace URI
-     * @param namespace
+     * @param namespace namespace URI
      */
     public void setNamespace(String namespace) {
         element.setNamespaceURI(namespace);
@@ -113,8 +113,8 @@ public class RichElement {
 
     /**
      * checks whether the Attribute with attributeName exists
-     * @param attributeName
-     * @return
+     * @param attributeName name of the XML attribute
+     * @return true if the element has the named attribute
      */
     public boolean has(String attributeName) {
         return Helper.getAttribute(attributeName, this.element) != null;
@@ -122,7 +122,7 @@ public class RichElement {
 
     /**
      * returns the value of attributeName if the element has it.
-     * @param attributeName
+     * @param attributeName name of the XML attribute
      * @return value of attributeName or null if this attribute is not set.
      */
     public String get(String attributeName) {
@@ -133,8 +133,8 @@ public class RichElement {
     }
     /**
      * returns the value of attributeName as Double. Hereby ".ges" (e.g. "accid.ges") is preferred.
-     * If the element does not have such an Attribute, the matching child (e.g. <accid/>) will be searched.
-     * @param attributeName
+     * If the element does not have such an Attribute, the matching child (e.g. "accid") will be searched.
+     * @param attributeName name of the XML attribute
      * @return value of attributeName (preferring ".ges") or null if this attribute is not set.
      */
     public Double getAsDouble(String attributeName) {
@@ -145,8 +145,8 @@ public class RichElement {
     }
     /**
      * returns the value of attributeName as Integer. Hereby ".ges" (e.g. "accid.ges") is preferred.
-     * If the element does not have such an Attribute, the matching child (e.g. <accid/>) will be searched.
-     * @param attributeName
+     * If the element does not have such an Attribute, the matching child (e.g. "accid") will be searched.
+     * @param attributeName name of the XML attribute
      * @return value of attributeName (preferring ".ges") or null if this attribute is not set.
      */
     public Integer getAsInteger(String attributeName) {
@@ -158,7 +158,7 @@ public class RichElement {
 
     /**
      * returns the value of a boolean Attribute. Example: turn.is("delayed");
-     * @param attributeName
+     * @param attributeName name of the XML attribute
      * @return defaults to false
      */
     public boolean is(String attributeName) {
@@ -169,24 +169,24 @@ public class RichElement {
 
     /**
      * sets (adds/overrides) the Attribute attributeName with value
-     * @param attributeName
-     * @param value
+     * @param attributeName name of the XML attribute
+     * @param value new XML attribute value
      */
     public void set(String attributeName, String value) {
         this.element.addAttribute(new Attribute(attributeName, value));
     }
     /**
      * sets (adds/overrides) the Attribute attributeName with value
-     * @param attributeName
-     * @param value
+     * @param attributeName name of the XML attribute
+     * @param value new XML attribute value
      */
     public void set(String attributeName, double value) {
         this.element.addAttribute(new Attribute(attributeName, Double.toString(value)));
     }
     /**
      * sets (adds/overrides) the Attribute attributeName with value
-     * @param attributeName
-     * @param value
+     * @param attributeName name of the XML attribute
+     * @param value new XML attribute value
      */
     public void set(String attributeName, int value) {
         this.element.addAttribute(new Attribute(attributeName, Integer.toString(value)));
@@ -194,7 +194,7 @@ public class RichElement {
 
     /**
      * Removes the named attribute from this XML element.
-     * @param attributeName the attribute name.
+     * @param attributeName attribute name.
      */
     public void remove(String attributeName) {
         Attribute attribute = Helper.getAttribute(attributeName, this.element);
@@ -203,8 +203,8 @@ public class RichElement {
     }
     /**
      * sets (adds/overrides) the Attribute attributeName fromThis
-     * @param attributeName
-     * @param fromThis
+     * @param attributeName name of the XML attribute
+     * @param fromThis source element
      */
     public void copyValue(String attributeName, RichElement fromThis) {
         String value = fromThis.get(attributeName);
@@ -214,7 +214,7 @@ public class RichElement {
     }
     /**
      * appends the child to this element. If the child already has a parent, it will be removed from it.
-     * @param child
+     * @param child child XML element
      */
     public void appendChild(Element child) {
         child.setNamespaceURI(this.element.getNamespaceURI());
@@ -222,7 +222,7 @@ public class RichElement {
     }
     /**
      * appends the child to this element. If the child already has a parent, it will be removed from it.
-     * @param child
+     * @param child child XML element
      */
     public void appendChild(RichElement child) {
         child.removeParent();
@@ -230,8 +230,8 @@ public class RichElement {
     }
     /**
      * returns the first child with the given name as RichElement
-     * @param name
-     * @return
+     * @param name name of the entry
+     * @return first matching child, or null if none exists
      */
     public RichElement getFirstChildByName(String name) {
         Element child = Helper.getFirstChildElement(name, this.element);
@@ -242,7 +242,7 @@ public class RichElement {
 
     /**
      * returns all children as RichElements
-     * @return
+     * @return wrapped child elements in document order
      */
     public ArrayList<RichElement> getChildren() {
         LinkedList<Element> elements = Helper.getAllChildElements(this.element);
@@ -253,8 +253,8 @@ public class RichElement {
 
     /**
      * returns all children with the given name as RichElements
-     * @param name
-     * @return
+     * @param name name of the entry
+     * @return wrapped children that match the specified element name
      */
     public ArrayList<RichElement> getChildrenOfType(String name) {
         LinkedList<Element> elements = Helper.getAllChildElements(name, this.element);
@@ -265,8 +265,8 @@ public class RichElement {
 
     /**
      * direct attribute access without .ges fallback or child search, returns null if not found
-     * @param attributeName
-     * @return
+     * @param attributeName name of the XML attribute
+     * @return attribute value, or null if the attribute is absent
      */
     public String getAttributeValue(String attributeName) {
         Attribute a = Helper.getAttribute(attributeName, this.element);
@@ -276,19 +276,19 @@ public class RichElement {
     }
 
     /**
-     * returns the Attribute's value from a child with same name like attributeName (Example: attributeName = "accid" -> find child <accid accid="n"/>)
-     * @param attributeName
-     * @return
+     * returns the Attribute's value from a child with same name like attributeName (Example: attributeName = "accid" - find child "accid" with attribute "accid")
+     * @param attributeName name of the XML attribute
+     * @return first matching descendant attribute value, or null if none is found
      */
     public String getFromChild(String attributeName) {
         return getFromChild(attributeName, Collections.emptyList());
     }
 
     /**
-     * returns the Attribute's value from a child with same name like attributeName (Example: attributeName = "accid" -> find child <accid accid="n"/>)
-     * @param attributeName
-     * @param ignoredElementNames a List of Elements where not to search for the correct child (e.g. if it is within <del/>, thereby marked as deleted)
-     * @return
+     * returns the Attribute's value from a child with same name like attributeName (Example: attributeName = "accid" - find child "accid" with attribute "accid")
+     * @param attributeName name of the XML attribute
+     * @param ignoredElementNames a List of Elements where not to search for the correct child (e.g. if it is within "del", thereby marked as deleted)
+     * @return first matching descendant attribute value, or null if none is found
      */
     public String getFromChild(String attributeName, List<String> ignoredElementNames) {
         java.util.LinkedList<Element> children = Helper.getAllChildElements(this.element);
@@ -312,7 +312,7 @@ public class RichElement {
 
     /**
      * returns the parent as RichElement
-     * @return
+     * @return wrapped parent element, or null if there is none
      */
     public RichElement getParent() {
         Element parent = Helper.getParentElement(this.element);
@@ -322,7 +322,7 @@ public class RichElement {
     }
     /**
      * checks whether this element has a parent
-     * @return
+     * @return true if the element has an XML element as its parent
      */
     public boolean hasParent() {
         RichElement parent = getParent();

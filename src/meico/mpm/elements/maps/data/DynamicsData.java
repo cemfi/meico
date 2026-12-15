@@ -86,7 +86,7 @@ public class DynamicsData {
 
     /**
      * create a copy of this object
-     * @return
+     * @return a deep copy of this DynamicsData
      */
     @Override
     public DynamicsData clone() {
@@ -113,7 +113,7 @@ public class DynamicsData {
 
     /**
      * check whether this represents a constant dynamics instruction
-     * @return
+     * @return true if the instruction does not change the dynamic level
      */
     public boolean isConstantDynamics() {
         return (this.transitionTo == null) || (this.volume == null)  || this.transitionTo.equals(this.volume);
@@ -143,7 +143,7 @@ public class DynamicsData {
     /**
      * compute parameter t of the Bézier curve that corresponds to time position date
      * @param date time position
-     * @return
+     * @return curve parameter for the date, between zero and one
      */
     private double getTForDate(double date) {
         // computational solution (exact but inefficient)
@@ -188,8 +188,8 @@ public class DynamicsData {
 
     /**
      * compute the dynamics value at the given tick position
-     * @param date
-     * @return
+     * @param date position on the musical timeline, in ticks
+     * @return dynamic level at the specified date
      */
     public double getDynamicsAt(double date) {
         if ((date < this.startDate) || this.isConstantDynamics())
@@ -205,8 +205,8 @@ public class DynamicsData {
     /**
      * this method works directly with the parameter t to specify a point on the Bézier curve
      * and returns a tuplet [date, volume]
-     * @param t
-     * @return
+     * @param t time at which to evaluate the transition
+     * @return date and dynamic level at the given point on the transition curve
      */
     private double[] getDateDynamics(double t) {
         double[] result = new double[2];
@@ -225,7 +225,7 @@ public class DynamicsData {
     /**
      * This method generates a list of [date, volume] tuplets that can be rendered into a sequence of channelVolume events.
      * @param maxStepSize this sets the maximum volume step size between two adjacent tuplets
-     * @return
+     * @return series of dynamic values for the transition
      */
     public ArrayList<double[]> getSubNoteDynamicsSegment(double maxStepSize) {
         if (this.x1 == null)    // ||(x2 == null)

@@ -21,7 +21,7 @@ public class Header extends AbstractXmlSubtree {
 
     /**
      * constructor
-     * @throws Exception
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private Header() throws Exception {
         this.parseData(new Element("header", Mpm.MPM_NAMESPACE));
@@ -29,8 +29,8 @@ public class Header extends AbstractXmlSubtree {
 
     /**
      * this constructor instantiates the Header object from an existing xml source handed over as XOM Element
-     * @param xml
-     * @throws Exception
+     * @param xml xml data
+     * @throws Exception if the XML element is null
      */
     private Header(Element xml) throws Exception {
         this.parseData(xml);
@@ -38,7 +38,7 @@ public class Header extends AbstractXmlSubtree {
 
     /**
      * header factory
-     * @return
+     * @return Header or null
      */
     public static Header createHeader() {
         Header header;
@@ -53,8 +53,8 @@ public class Header extends AbstractXmlSubtree {
 
     /**
      * header factory
-     * @param xml
-     * @return
+     * @param xml xml data
+     * @return Header or null
      */
     public static Header createHeader(Element xml) {
         Header header;
@@ -69,7 +69,8 @@ public class Header extends AbstractXmlSubtree {
 
     /**
      * set the data of this object, this parses the xml element and generates the according data structure
-     * @param xml
+     * @param xml xml data
+     * @throws Exception if the XML element is null
      */
     @Override
     protected void parseData(Element xml) throws Exception {
@@ -94,8 +95,8 @@ public class Header extends AbstractXmlSubtree {
     /**
      * add a new empty style type to the header,
      * if a type with this name is already existent, it will be replaced
-     * @param type the local name of the type, e.g. "tempoStyles" or "articulationStyles", use the constants in Mpm (e.g. Mpm.ARTICULATION_STYLE)
-     * @return the style collection just added, converted into a hashmap
+     * @param type local name of the type, e.g. "tempoStyles" or "articulationStyles", use the constants in Mpm (e.g. Mpm.ARTICULATION_STYLE)
+     * @return style collection just added, converted into a hashmap
      */
     public HashMap<String, GenericStyle> addStyleType(String type) {
         if ((type == null) || type.isEmpty())
@@ -106,8 +107,8 @@ public class Header extends AbstractXmlSubtree {
     /**
      * add a style type and all its children to the header,
      * if a type with this name is already existent, it will be replaced
-     * @param xml the element to be added
-     * @return the style collection just added, converted into a hashmap
+     * @param xml element to be added
+     * @return style collection just added, converted into a hashmap
      */
     public HashMap<String, GenericStyle> addStyleType(Element xml) {
         String type = xml.getLocalName();
@@ -159,7 +160,7 @@ public class Header extends AbstractXmlSubtree {
 
     /**
      * remove a style type
-     * @param type
+     * @param type local name of the type
      */
     public void removeStyleType(String type) {
         if (this.styleDefs.remove(type) != null) {
@@ -171,7 +172,7 @@ public class Header extends AbstractXmlSubtree {
 
     /**
      * access all style types and their subsequent style definitions
-     * @return
+     * @return style definitions grouped by type and then by name
      */
     public HashMap<String, HashMap<String, GenericStyle>> getAllStyleTypes() {
         return this.styleDefs;
@@ -179,8 +180,8 @@ public class Header extends AbstractXmlSubtree {
 
     /**
      * access all style definitions of the specified type
-     * @param type
-     * @return
+     * @param type identifier of the requested type
+     * @return style definitions keyed by name, or null if the type is absent
      */
     public HashMap<String, GenericStyle> getAllStyleDefs(String type) {
         return this.styleDefs.get(type);
@@ -188,9 +189,9 @@ public class Header extends AbstractXmlSubtree {
 
     /**
      * access the specified styleDef
-     * @param type
-     * @param name
-     * @return
+     * @param type identifier of the requested type
+     * @param name name of the entry
+     * @return requested style definition, or null if it is absent
      */
     public GenericStyle getStyleDef(String type, String name) {
         HashMap<String, GenericStyle> styleType = this.styleDefs.get(type);
@@ -227,7 +228,7 @@ public class Header extends AbstractXmlSubtree {
      * generate a new empty styleDef in the specified style type/collection
      * @param type if the type doe not exist it will be generated
      * @param name if there is already a styleDef with this name it will be replaced
-     * @return the styleDef just added, this is a GenericStyle object, you should cast it to its specific type before working with it
+     * @return styleDef just added, this is a GenericStyle object, you should cast it to its specific type before working with it
      */
     public GenericStyle addStyleDef(String type, String name) {
         GenericStyle styleDef;
@@ -262,8 +263,8 @@ public class Header extends AbstractXmlSubtree {
 
     /**
      * remove the specified styleDef from the specified collection of styleDefs (style type)
-     * @param type
-     * @param name
+     * @param type identifier of the requested type
+     * @param name name of the entry
      */
     public void removeStyleDef(String type, String name) {
         if (type.isEmpty())
@@ -283,10 +284,10 @@ public class Header extends AbstractXmlSubtree {
     /**
      * Rename a styleDef.
      * Caution: If there is already a styleDef with the newName it will be overwritten!
-     * @param type
-     * @param currentName
-     * @param newName
-     * @return
+     * @param type identifier of the requested type
+     * @param currentName existing name
+     * @param newName replacement name
+     * @return style under its new name, or null if the original does not exist
      */
     public GenericStyle renameStyleDef(String type, String currentName, String newName) {
         if (currentName.equals(newName))
@@ -322,7 +323,7 @@ public class Header extends AbstractXmlSubtree {
 
     /**
      * merge the contents of the provided object into this
-     * @param header the object to be merged into this one
+     * @param header object to be merged into this one
      */
     public void merge(Header header) {
         for (Map.Entry<String, HashMap<String, GenericStyle>> st : header.getAllStyleTypes().entrySet()) {  // for each style type

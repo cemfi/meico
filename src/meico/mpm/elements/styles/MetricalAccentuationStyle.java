@@ -16,8 +16,8 @@ import java.util.LinkedList;
 public class MetricalAccentuationStyle extends GenericStyle<AccentuationPatternDef> {
     /**
      * this constructor generates an empty styleDef for AccentuationPatternDefs to be added subsequently
-     * @param name
-     * @throws Exception
+     * @param name name of the entry
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private MetricalAccentuationStyle(String name) throws Exception {
         super(name);
@@ -25,8 +25,8 @@ public class MetricalAccentuationStyle extends GenericStyle<AccentuationPatternD
 
     /**
      * this constructor generates the object from xml input
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private MetricalAccentuationStyle(Element xml) throws Exception {
         super(xml);
@@ -34,8 +34,8 @@ public class MetricalAccentuationStyle extends GenericStyle<AccentuationPatternD
 
     /**
      * MetricalAccentuationStyle factory
-     * @param name
-     * @return
+     * @param name name of the entry
+     * @return new MetricalAccentuationStyle, or null if creation fails
      */
     public static MetricalAccentuationStyle createMetricalAccentuationStyle(String name) {
         MetricalAccentuationStyle metricalAccentuationStyle;
@@ -50,9 +50,9 @@ public class MetricalAccentuationStyle extends GenericStyle<AccentuationPatternD
 
     /**
      * MetricalAccentuationStyle factory
-     * @param name
-     * @param id
-     * @return
+     * @param name name of the entry
+     * @param id XML ID of the element
+     * @return new MetricalAccentuationStyle, or null if creation fails
      */
     public static MetricalAccentuationStyle createMetricalAccentuationStyle(String name, String id) {
         MetricalAccentuationStyle metricalAccentuationStyle;
@@ -68,8 +68,8 @@ public class MetricalAccentuationStyle extends GenericStyle<AccentuationPatternD
 
     /**
      * MetricalAccentuationStyle factory
-     * @param xml
-     * @return
+     * @param xml XML element defining the MetricalAccentuationStyle
+     * @return new MetricalAccentuationStyle, or null if creation fails
      */
     public static MetricalAccentuationStyle createMetricalAccentuationStyle(Element xml) {
         MetricalAccentuationStyle metricalAccentuationStyle;
@@ -84,7 +84,7 @@ public class MetricalAccentuationStyle extends GenericStyle<AccentuationPatternD
 
     /**
      * set the data of this object, this parses the xml element and generates the according data structure
-     * @param xml
+     * @param xml source XML element
      */
     protected void parseData(Element xml) throws Exception {
         super.parseData(xml);

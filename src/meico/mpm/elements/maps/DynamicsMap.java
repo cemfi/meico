@@ -17,7 +17,7 @@ import java.util.ArrayList;
 public class DynamicsMap extends GenericMap {
     /**
      * constructor, generates an empty dynamicsMap
-     * @throws Exception
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private DynamicsMap() throws Exception {
         super("dynamicsMap");
@@ -25,8 +25,8 @@ public class DynamicsMap extends GenericMap {
 
     /**
      * constructor, generates an instance from xml code
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private DynamicsMap(Element xml) throws Exception {
         super(xml);
@@ -34,7 +34,7 @@ public class DynamicsMap extends GenericMap {
 
     /**
      * DynamicsMap factory
-     * @return
+     * @return new DynamicsMap, or null if creation fails
      */
     public static DynamicsMap createDynamicsMap() {
         DynamicsMap d;
@@ -49,8 +49,8 @@ public class DynamicsMap extends GenericMap {
 
     /**
      * DynamicsMap factory
-     * @param xml
-     * @return
+     * @param xml XML element defining the DynamicsMap
+     * @return new DynamicsMap, or null if creation fails
      */
     public static DynamicsMap createDynamicsMap(Element xml) {
         DynamicsMap d;
@@ -65,7 +65,7 @@ public class DynamicsMap extends GenericMap {
 
     /**
      * set the data of this object, this parses the xml element and generates the according data structure
-     * @param xml
+     * @param xml source XML element
      */
     protected void parseData(Element xml) throws Exception {
         super.parseData(xml);
@@ -74,14 +74,14 @@ public class DynamicsMap extends GenericMap {
 
     /**
      * add a dynamics element to the dynamicsMap
-     * @param date
+     * @param date position on the musical timeline, in ticks
      * @param volume a numeric or literal string, the latter should have a corresponding dynamicsDef in the dynamicsStyles/styleDef
      * @param transitionTo a numeric or literal string, the latter should have a corresponding dynamicsDef in the dynamicsStyles/styleDef
-     * @param curvature
-     * @param protraction
-     * @param subNoteDynamics
-     * @param id
-     * @return the index at which it has been inserted
+     * @param curvature curvature of the dynamic transition
+     * @param protraction skew of the dynamic transition curve
+     * @param subNoteDynamics dynamic adjustment for a subordinate ornament note
+     * @param id XML ID of the element
+     * @return index at which it has been inserted
      */
     public int addDynamics(double date, String volume, String transitionTo, double curvature, double protraction, boolean subNoteDynamics, String id) {
         Element e = new Element("dynamics", Mpm.MPM_NAMESPACE);
@@ -100,13 +100,13 @@ public class DynamicsMap extends GenericMap {
 
     /**
      * add a dynamics element to the dynamicsMap
-     * @param date
+     * @param date position on the musical timeline, in ticks
      * @param volume a numeric or literal string, the latter should have a corresponding dynamicsDef in the dynamicsStyles/styleDef
      * @param transitionTo a numeric or literal string, the latter should have a corresponding dynamicsDef in the dynamicsStyles/styleDef
-     * @param curvature
-     * @param protraction
-     * @param subNoteDynamics
-     * @return the index at which it has been inserted
+     * @param curvature curvature of the dynamic transition
+     * @param protraction skew of the dynamic transition curve
+     * @param subNoteDynamics dynamic adjustment for a subordinate ornament note
+     * @return index at which it has been inserted
      */
     public int addDynamics(double date, String volume, String transitionTo, double curvature, double protraction, boolean subNoteDynamics) {
         Element e = new Element("dynamics", Mpm.MPM_NAMESPACE);
@@ -124,13 +124,13 @@ public class DynamicsMap extends GenericMap {
 
     /**
      * add a dynamics element to the dynamicsMap, this one features no subNotDynamics
-     * @param date
+     * @param date position on the musical timeline, in ticks
      * @param volume a numeric or literal string, the latter should have a corresponding dynamicsDef in the dynamicsStyles/styleDef
      * @param transitionTo a numeric or literal string, the latter should have a corresponding dynamicsDef in the dynamicsStyles/styleDef
-     * @param curvature
-     * @param protraction
-     * @param id
-     * @return the index at which it has been inserted
+     * @param curvature curvature of the dynamic transition
+     * @param protraction skew of the dynamic transition curve
+     * @param id XML ID of the element
+     * @return index at which it has been inserted
      */
     public int addDynamics(double date, String volume, String transitionTo, double curvature, double protraction, String id) {
         Element e = new Element("dynamics", Mpm.MPM_NAMESPACE);
@@ -147,12 +147,12 @@ public class DynamicsMap extends GenericMap {
 
     /**
      * add a dynamics element to the dynamicsMap, this one features no subNotDynamics
-     * @param date
+     * @param date position on the musical timeline, in ticks
      * @param volume a numeric or literal string, the latter should have a corresponding dynamicsDef in the dynamicsStyles/styleDef
      * @param transitionTo a numeric or literal string, the latter should have a corresponding dynamicsDef in the dynamicsStyles/styleDef
-     * @param curvature
-     * @param protraction
-     * @return the index at which it has been inserted
+     * @param curvature curvature of the dynamic transition
+     * @param protraction skew of the dynamic transition curve
+     * @return index at which it has been inserted
      */
     public int addDynamics(double date, String volume, String transitionTo, double curvature, double protraction) {
         Element e = new Element("dynamics", Mpm.MPM_NAMESPACE);
@@ -168,10 +168,10 @@ public class DynamicsMap extends GenericMap {
 
     /**
      * add a dynamics element to the dynamicsMap
-     * @param date
+     * @param date position on the musical timeline, in ticks
      * @param volume a numeric or literal string, the latter should have a corresponding dynamicsDef in the dynamicsStyles/styleDef
-     * @param id
-     * @return the index at which it has been inserted
+     * @param id XML ID of the element
+     * @return index at which it has been inserted
      */
     public int addDynamics(double date, String volume, String id) {
         Element e = new Element("dynamics", Mpm.MPM_NAMESPACE);
@@ -185,9 +185,9 @@ public class DynamicsMap extends GenericMap {
 
     /**
      * add a dynamics element to the dynamicsMap
-     * @param date
+     * @param date position on the musical timeline, in ticks
      * @param volume a numeric or literal string, the latter should have a corresponding dynamicsDef in the dynamicsStyles/styleDef
-     * @return the index at which it has been inserted
+     * @return index at which it has been inserted
      */
     public int addDynamics(double date, String volume) {
         Element e = new Element("dynamics", Mpm.MPM_NAMESPACE);
@@ -201,7 +201,7 @@ public class DynamicsMap extends GenericMap {
     /**
      * add a dynamics element to the dynamicsMap
      * @param data xml data will be ignored (use addElement() instead to add an xml representation)
-     * @return
+     * @return index of the new dynamics instruction, or -1 if it cannot be added
      */
     public int addDynamics(DynamicsData data) {
         Element e = new Element("dynamics", Mpm.MPM_NAMESPACE);
@@ -243,8 +243,8 @@ public class DynamicsMap extends GenericMap {
 
     /**
      * this little helper method makes sure that the curvature value is valid
-     * @param curvature
-     * @return
+     * @param curvature curvature of the dynamic transition
+     * @return curvature constrained to the range from zero to one
      */
     private static double ensureCurvatureBoundaries(double curvature) {
         if (curvature < 0.0) {
@@ -260,8 +260,8 @@ public class DynamicsMap extends GenericMap {
 
     /**
      * this little helper method makes sure that the protraction value is valid
-     * @param protraction
-     * @return
+     * @param protraction skew of the dynamic transition curve
+     * @return protraction constrained to the range from -1 to 1
      */
     private static double ensureProtractionBoundaries(double protraction) {
         if (protraction < -1.0) {
@@ -277,8 +277,8 @@ public class DynamicsMap extends GenericMap {
 
     /**
      * collect all data that is needed to compute the dynamics at the specified date
-     * @param date
-     * @return
+     * @param date position on the musical timeline, in ticks
+     * @return dynamics instruction active at the date, or null if none applies
      */
     private DynamicsData getDynamicsDataAt(double date){
         for (int i = this.getElementIndexBeforeAt(date); i >= 0; --i) {
@@ -291,8 +291,8 @@ public class DynamicsMap extends GenericMap {
 
     /**
      * this collects the dynamics data of a specific element of this dynamicsMap, given via the index
-     * @param index
-     * @return the dynamics data or null if the indexed element is invalid, if the index is lower than 0 or the dynamicsMap is empty default dynamics data is returned
+     * @param index zero-based index
+     * @return dynamics data or null if the indexed element is invalid, if the index is lower than 0 or the dynamicsMap is empty default dynamics data is returned
      */
     public DynamicsData getDynamicsDataOf(int index) {
         if (this.elements.isEmpty() || (index < 0))
@@ -369,7 +369,7 @@ public class DynamicsMap extends GenericMap {
     /**
      * a helper method to retrieve the date at which the indexed dynamics instruction ends, which is either the date of the subsequent instruction or Double.MAX_VALUE
      * @param index index of the current dynamics instruction for which the endDate is needed
-     * @return
+     * @return date where the instruction ends
      */
     private double getEndDate(int index) {
         // get the date of the subsequent dynamics element
@@ -386,8 +386,8 @@ public class DynamicsMap extends GenericMap {
     /**
      * On the basis of this dynamicsMap, add the corresponding dynamics data to all note elements of the specified map.
      * Basically, that map should be an MSM score.
-     * @param map
-     * @return the channelVolumeMap with su-note dynamics data or null if there is none; this channelVolumeMap should be added to the MSM part
+     * @param map map to read or update
+     * @return channelVolumeMap with su-note dynamics data or null if there is none; this channelVolumeMap should be added to the MSM part
      */
     public GenericMap renderDynamicsToMap(GenericMap map) {
         if ((map == null) || this.elements.isEmpty())
@@ -455,9 +455,9 @@ public class DynamicsMap extends GenericMap {
     /**
      * On the basis of the specified dynamicsMap, add the corresponding dynamics data to all note elements of the specified map.
      * Basically, that map should be an MSM score because only note elements will be processed.
-     * @param map
-     * @param dynamicsMap
-     * @return the channelVolumeMap with sub-note dynamics data or null if there is none; this channelVolumeMap should be added to the MSM part
+     * @param map map to read or update
+     * @param dynamicsMap map of dynamic levels and changes
+     * @return channelVolumeMap with sub-note dynamics data or null if there is none; this channelVolumeMap should be added to the MSM part
      */
     public static GenericMap renderDynamicsToMap(GenericMap map, DynamicsMap dynamicsMap) {
         if (dynamicsMap != null) {
@@ -483,8 +483,8 @@ public class DynamicsMap extends GenericMap {
      * a helper method for the implementation of sub-note dynamics,
      * it generates a series volume events (the MSM pendant to the eponimous MIDI events) and adds them to the specified channelVolumeMap,
      * the basis for this is the specified DynamicsData object
-     * @param dynamicsData
-     * @param channelVolumeMap
+     * @param dynamicsData dynamics instruction and its transition settings
+     * @param channelVolumeMap map of MIDI channel volume changes
      */
     private static void generateSubNoteDynamics(DynamicsData dynamicsData, GenericMap channelVolumeMap) {
         ArrayList<double[]> subNoteDynamicsSegment = dynamicsData.getSubNoteDynamicsSegment(2.0);

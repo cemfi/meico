@@ -29,7 +29,7 @@ public class Svg extends XmlBase {
     /**
      * constructor
      *
-     * @param document the data as XOM Document
+     * @param document data as XOM Document
      */
     public Svg(Document document) {
         super(document);
@@ -38,9 +38,11 @@ public class Svg extends XmlBase {
     /**
      * constructor
      *
-     * @param file the data file to be read, should be an uncompressed SVG file!
-     * @throws IOException
-     * @throws ParsingException
+     * @param file data file to be read, should be an uncompressed SVG file!
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
+     * @throws SAXException if a SAX parser cannot be initialized
+     * @throws ParserConfigurationException if a parser with the required settings cannot be created
      */
     public Svg(File file) throws IOException, ParsingException, SAXException, ParserConfigurationException {
         super(file);
@@ -48,11 +50,13 @@ public class Svg extends XmlBase {
 
     /**
      * constructor
-     * @param file the data file to be read, should be an uncompressed SVG file!
-     * @param validate
+     * @param file data file to be read, should be an uncompressed SVG file!
+     * @param validate whether to validate the XML against the schema
      * @param schema can be null
-     * @throws IOException
-     * @throws ParsingException
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
+     * @throws SAXException if a SAX parser cannot be initialized
+     * @throws ParserConfigurationException if a parser with the required settings cannot be created
      */
     public Svg(File file, boolean validate, URL schema) throws IOException, ParsingException, SAXException, ParserConfigurationException {
         super(file, validate, schema);
@@ -61,8 +65,10 @@ public class Svg extends XmlBase {
     /**
      * constructor
      * @param svg xml code as UTF8 String
-     * @throws IOException
-     * @throws ParsingException
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
+     * @throws ParserConfigurationException if a parser with the required settings cannot be created
+     * @throws SAXException if a SAX parser cannot be initialized
      */
     public Svg(String svg) throws IOException, ParsingException, ParserConfigurationException, SAXException {
         super(svg);
@@ -73,8 +79,10 @@ public class Svg extends XmlBase {
      * @param svg xml code as UTF8 String
      * @param validate validate the code?
      * @param schema can be null
-     * @throws IOException
-     * @throws ParsingException
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
+     * @throws ParserConfigurationException if a parser with the required settings cannot be created
+     * @throws SAXException if a SAX parser cannot be initialized
      */
     public Svg(String svg, boolean validate, URL schema) throws IOException, ParsingException, ParserConfigurationException, SAXException {
         super(svg, validate, schema);
@@ -83,8 +91,8 @@ public class Svg extends XmlBase {
     /**
      * constructor
      * @param inputStream read from this input stream
-     * @throws IOException
-     * @throws ParsingException
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
      */
     public Svg(InputStream inputStream) throws IOException, ParsingException {
         super(inputStream);
@@ -93,10 +101,10 @@ public class Svg extends XmlBase {
     /**
      * constructor
      * @param inputStream read from this input stream
-     * @param validate
+     * @param validate whether to validate the XML against the schema
      * @param schema can be null
-     * @throws IOException
-     * @throws ParsingException
+     * @throws IOException if an I/O error occurs while reading the input
+     * @throws ParsingException if the input cannot be parsed as XML
      */
     public Svg(InputStream inputStream, boolean validate, URL schema) throws IOException, ParsingException {
         super(inputStream, validate, schema);
@@ -115,7 +123,7 @@ public class Svg extends XmlBase {
     /**
      * writes the document to a file (filename should include the path and the extension)
      *
-     * @param filename the filename string; it should include the path and the extension
+     * @param filename filename string; it should include the path and the extension
      * @return true if success, false if an error occured
      */
     public synchronized boolean writeSvg(String filename) {

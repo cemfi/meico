@@ -326,9 +326,9 @@ public class EventMaker {
 
     /**
      * a little helper to convert int numbers into 4-byte arrays
-     * @param value
+     * @param value integer to encode
      * @param isBigEndian false=return in little endian format, true= return in big endian format
-     * @return
+     * @return four bytes of the integer in the selected order
      */
     public static byte[] intToByteArray(int value, boolean isBigEndian) {
         byte[] byteArray;
@@ -347,8 +347,8 @@ public class EventMaker {
 
     /**
      * a little helper to convert a byte array into an integer number
-     * @param bytes
-     * @return
+     * @param bytes bytes representing the integer
+     * @return integer represented by the byte array
      */
     public static int byteArrayToInt(byte[] bytes) {
         return new BigInteger(bytes).intValue();
@@ -365,8 +365,8 @@ public class EventMaker {
 
     /**
      * convert a short to a byte array
-     * @param value
-     * @return
+     * @param value short whose low byte is encoded
+     * @return an array containing the low byte of the short
      */
     public static byte[] shortToByteArray(short value) {
         return new byte[] {(byte) value};
@@ -374,8 +374,8 @@ public class EventMaker {
 
     /**
      * convert byte to short ... trivial but good to keep it present
-     * @param b
-     * @return
+     * @param b byte to convert
+     * @return byte widened to a signed short
      */
     public static short byteToShort(byte b) {
         return (short) b;
@@ -384,11 +384,11 @@ public class EventMaker {
     /**
      * create a note off event
      *
-     * @param chan
-     * @param date
-     * @param pitch
-     * @param vel
-     * @return
+     * @param chan MIDI channel number
+     * @param date position on the musical timeline, in ticks
+     * @param pitch MIDI note number
+     * @param vel MIDI velocity
+     * @return new MIDI event, or null if the message cannot be created
      */
     public static MidiEvent createNoteOff(int chan, long date, int pitch, int vel) {
         if (chan < 0)
@@ -421,11 +421,11 @@ public class EventMaker {
     /**
      * create a note on event
      *
-     * @param chan
-     * @param date
-     * @param pitch
-     * @param vel
-     * @return
+     * @param chan MIDI channel number
+     * @param date position on the musical timeline, in ticks
+     * @param pitch MIDI note number
+     * @param vel MIDI velocity
+     * @return new MIDI event, or null if the message cannot be created
      */
     public static MidiEvent createNoteOn(int chan, long date, int pitch, int vel) {
         if (chan < 0)
@@ -457,10 +457,10 @@ public class EventMaker {
 
     /**
      * create a program change event by parsing the name string and finding a known substring
-     * @param chan
-     * @param date
-     * @param name
-     * @return
+     * @param chan MIDI channel number
+     * @param date position on the musical timeline, in ticks
+     * @param name instrument name used to select a program
+     * @return new MIDI event, or null if the message cannot be created
      */
     public static MidiEvent createProgramChange(int chan, long date, String name) {
         InstrumentsDictionary dict;
@@ -475,10 +475,10 @@ public class EventMaker {
 
     /**
      * create a program change event with the program change number
-     * @param chan
-     * @param date
-     * @param programNumber
-     * @return
+     * @param chan MIDI channel number
+     * @param date position on the musical timeline, in ticks
+     * @param programNumber MIDI program number
+     * @return new MIDI event, or null if the message cannot be created
      */
     public static MidiEvent createProgramChange(int chan, long date, short programNumber) {
         if (chan < 0)
@@ -496,11 +496,11 @@ public class EventMaker {
 
     /**
      * create a control change event
-     * @param chan
-     * @param date
-     * @param controllerNumber
-     * @param controllerValue
-     * @return
+     * @param chan MIDI channel number
+     * @param date position on the musical timeline, in ticks
+     * @param controllerNumber MIDI controller number
+     * @param controllerValue new MIDI controller value
+     * @return new MIDI event, or null if the message cannot be created
      */
     public static MidiEvent createControlChange(int chan, long date, int controllerNumber, int controllerValue) {
         if (chan < 0)
@@ -523,9 +523,9 @@ public class EventMaker {
 
     /**
      * create a key signature event
-     * @param date
-     * @param accids
-     * @return
+     * @param date position on the musical timeline, in ticks
+     * @param accids signed number of sharps or flats
+     * @return new MIDI event, or null if the message cannot be created
      */
     public static MidiEvent createKeySignature(long date, int accids) {
         try {
@@ -538,10 +538,10 @@ public class EventMaker {
 
     /**
      * create a time signature event
-     * @param date
-     * @param numerator
-     * @param denominator
-     * @return
+     * @param date position on the musical timeline, in ticks
+     * @param numerator number of beats in a measure
+     * @param denominator note value that counts as one beat
+     * @return new MIDI event, or null if the message cannot be created
      */
     public static MidiEvent createTimeSignature(long date, int numerator, int denominator) {
         int p = 1;
@@ -561,10 +561,10 @@ public class EventMaker {
 
     /**
      * create tempo event
-     * @param date
-     * @param bpm
+     * @param date position on the musical timeline, in ticks
+     * @param bpm tempo in beats per minute
      * @param beatlength length of one beat in floating point format (e.g. quarter=0.25, whole=1; eight=0.125)
-     * @return
+     * @return new MIDI event, or null if the message cannot be created
      */
     public static MidiEvent createTempo(long date, double bpm, double beatlength) {
         int mpq = (int)(60000000 / (bpm * beatlength * 4));         // compute microseconds per quarter note from bpm
@@ -580,9 +580,9 @@ public class EventMaker {
 
     /**
      * create a track name event
-     * @param date
-     * @param name
-     * @return
+     * @param date position on the musical timeline, in ticks
+     * @param name name stored in the MIDI track name event
+     * @return new MIDI event, or null if the message cannot be created
      */
     public static MidiEvent createTrackName(long date, String name) {
         byte[] text = name.getBytes();
@@ -596,9 +596,9 @@ public class EventMaker {
 
     /**
      * create a instrument name event
-     * @param date
-     * @param name
-     * @return
+     * @param date position on the musical timeline, in ticks
+     * @param name name stored in the MIDI instrument name event
+     * @return new MIDI event, or null if the message cannot be created
      */
     public static MidiEvent createInstrumentName(long date, String name) {
         byte[] text = name.getBytes();
@@ -612,9 +612,9 @@ public class EventMaker {
 
     /**
      * create a marker event
-     * @param date
-     * @param markerText
-     * @return
+     * @param date position on the musical timeline, in ticks
+     * @param markerText text of the MIDI marker
+     * @return new MIDI event, or null if the message cannot be created
      */
     public static MidiEvent createMarker(long date, String markerText) {
         byte[] text = markerText.getBytes();
@@ -628,9 +628,9 @@ public class EventMaker {
 
     /**
      * this creates a channel prefix event, it indicates that all subsequent meta messages go to this channel
-     * @param date
-     * @param channel
-     * @return
+     * @param date position on the musical timeline, in ticks
+     * @param channel MIDI channel number
+     * @return new MIDI event, or null if the message cannot be created
      */
     public static MidiEvent createChannelPrefix(long date, short channel) {
         try {
@@ -643,9 +643,9 @@ public class EventMaker {
 
     /**
      * this creates a midi port event
-     * @param date
-     * @param port
-     * @return
+     * @param date position on the musical timeline, in ticks
+     * @param port MIDI port number
+     * @return new MIDI event, or null if the message cannot be created
      */
     public static MidiEvent createMidiPortEvent(long date, short port) {
         try {

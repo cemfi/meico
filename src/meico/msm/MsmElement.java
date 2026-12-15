@@ -15,7 +15,7 @@ public class MsmElement extends RichElement {
 
     /**
      * constructor from XML element
-     * @param element
+     * @param element XML element to inspect or process
      */
     public MsmElement(Element element) {
         super(element);
@@ -23,15 +23,15 @@ public class MsmElement extends RichElement {
 
     /**
      * constructor from XML element with option for deep copy
-     * @param element
-     * @param deepCopy
+     * @param element XML element to inspect or process
+     * @param deepCopy whether to copy the contents rather than only the element
      */
     public MsmElement(Element element, boolean deepCopy) {
         super(element, deepCopy);
     }
     /**
      * constructor from local name
-     * @param localName
+     * @param localName local name of the XML element
      */
     public MsmElement(String localName)  {
         super(localName);
@@ -39,7 +39,7 @@ public class MsmElement extends RichElement {
 
     /**
      * creates a new id for the element and assigns it to the element. The new id is generated using the Helper.addUUID function.
-     * @return
+     * @return new XML ID assigned to the element
      */
     public String createNewId() {
         this.id = Helper.addUUID(this.element, true, true);
@@ -48,7 +48,7 @@ public class MsmElement extends RichElement {
 
     /**
      * returns the date
-     * @return
+     * @return onset in ticks
      */
     public Double getDate() {
         return getAsDouble("date");
@@ -57,7 +57,7 @@ public class MsmElement extends RichElement {
 
     /**
      * returns the pitchname
-     * @return
+     * @return notated pitch name
      */
     public String getNoteName() {
         return get("pitchname");
@@ -65,7 +65,7 @@ public class MsmElement extends RichElement {
 
     /**
      * returns the duration
-     * @return
+     * @return duration in ticks
      */
     public Double getDuration() {
         return getAsDouble("duration");
@@ -73,7 +73,7 @@ public class MsmElement extends RichElement {
 
     /**
      * returns the octave
-     * @return
+     * @return notated octave number
      */
     public Double getOctave() {
         return getAsDouble("octave");
@@ -81,8 +81,8 @@ public class MsmElement extends RichElement {
 
     /**
      * compares this note to another note and returns true if they have the same pitchname and octave, false otherwise
-     * @param note
-     * @return
+     * @param note note to process
+     * @return true if both elements have the same pitch name and octave
      */
     public boolean isSameNote(MsmElement note) {
         if (note == null) return false;
@@ -93,7 +93,7 @@ public class MsmElement extends RichElement {
 
     /**
      * returns all children as MsmElements
-     * @return
+     * @return child elements wrapped as MSM elements in document order
      */
     public ArrayList<MsmElement> getChildrenAsMsmElements() {
         LinkedList<Element> elements = Helper.getAllChildElements(this.element);

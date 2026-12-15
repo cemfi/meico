@@ -18,7 +18,7 @@ public class Global extends AbstractXmlSubtree {
 
     /**
      * constructor
-     * @throws Exception
+     * @throws Exception if the XML is missing or the dated environment cannot be created
      */
     private Global() throws Exception {
         this.parseData(new Element("global", Mpm.MPM_NAMESPACE));
@@ -26,8 +26,8 @@ public class Global extends AbstractXmlSubtree {
 
     /**
      * this constructor instantiates the Global object from an existing xml source handed over as XOM Element
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the XML is missing or the dated environment cannot be created
      */
     private Global(Element xml) throws Exception {
         this.parseData(xml);
@@ -50,7 +50,7 @@ public class Global extends AbstractXmlSubtree {
 
     /**
      * global factory
-     * @param xml the XML element from which it is created
+     * @param xml XML element from which it is created
      * @return a Global Object
      */
     public static Global createGlobal(Element xml) {
@@ -66,7 +66,7 @@ public class Global extends AbstractXmlSubtree {
 
     /**
      * set the data of this object, this parses the xml element and generates the according data structure
-     * @param xml
+     * @param xml source XML element
      */
     @Override
     protected void parseData(Element xml) throws Exception {
@@ -106,7 +106,7 @@ public class Global extends AbstractXmlSubtree {
 
     /**
      * access the header environment
-     * @return
+     * @return header containing style definitions
      */
     public Header getHeader() {
         return this.header;
@@ -114,7 +114,7 @@ public class Global extends AbstractXmlSubtree {
 
     /**
      * access the dated environment
-     * @return
+     * @return environment containing the dated maps
      */
     public Dated getDated() {
         return this.dated;
@@ -130,7 +130,7 @@ public class Global extends AbstractXmlSubtree {
 
     /**
      * merge the contents of the provided global environment into this one
-     * @param global the global environment to be merged into this one
+     * @param global global environment to be merged into this one
      */
     public void merge(Global global) {
         this.getHeader().merge(global.getHeader());

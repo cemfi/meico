@@ -25,8 +25,8 @@ public class Key {
 
     /**
      * constructor
-     * @param referenceFrequencies
-     * @param octaveModulo
+     * @param referenceFrequencies reference frequency in hertz for each pitch bin
+     * @param octaveModulo true for pitch classes, false for absolute pitches
      */
     public Key(double[] referenceFrequencies, boolean octaveModulo) {
         this.octaveModulo = octaveModulo;
@@ -35,7 +35,7 @@ public class Key {
 
     /**
      * a getter for the reference frequencies
-     * @return
+     * @return reference frequencies
      */
     public double[] getReferenceFrequencies() {
         return this.referenceFrequencies;
@@ -43,7 +43,7 @@ public class Key {
 
     /**
      * this getter returns the length/size of the vector of reference frequencies
-     * @return
+     * @return number of pitch bins
      */
     public int getSize() {
         return this.referenceFrequencies.length;
@@ -51,7 +51,7 @@ public class Key {
 
     /**
      * a getter to return whether the chroma features represent pitch classes (true) or absolute pitches (false)
-     * @return
+     * @return true for pitch classes and false for absolute pitches
      */
     public boolean getOctaveModulo() {
         return this.octaveModulo;
@@ -59,7 +59,7 @@ public class Key {
 
     /**
      * this returns a JSONObject of this class
-     * @return
+     * @return a JSON object containing the frequency array and the octave-modulo flag
      */
     public JsonObject toJson() {
         // convert referenceFrequencies to JSONArray

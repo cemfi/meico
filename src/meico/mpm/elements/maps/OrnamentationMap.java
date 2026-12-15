@@ -20,7 +20,7 @@ import java.util.*;
 public class OrnamentationMap extends GenericMap {
     /**
      * constructor, generates an empty OrnamentationMap
-     * @throws Exception
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private OrnamentationMap() throws Exception {
         super("ornamentationMap");
@@ -28,8 +28,8 @@ public class OrnamentationMap extends GenericMap {
 
     /**
      * constructor, generates an instance from xml code
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the XML cannot be used to initialize the object
      */
     private OrnamentationMap(Element xml) throws Exception {
         super(xml);
@@ -37,7 +37,7 @@ public class OrnamentationMap extends GenericMap {
 
     /**
      * OrnamentationMap factory
-     * @return
+     * @return new OrnamentationMap, or null if creation fails
      */
     public static OrnamentationMap createOrnamentationMap() {
         OrnamentationMap d;
@@ -52,8 +52,8 @@ public class OrnamentationMap extends GenericMap {
 
     /**
      * OrnamentationMap factory
-     * @param xml
-     * @return
+     * @param xml XML element defining the OrnamentationMap
+     * @return new OrnamentationMap, or null if creation fails
      */
     public static OrnamentationMap createOrnamentationMap(Element xml) {
         OrnamentationMap d;
@@ -86,7 +86,7 @@ public class OrnamentationMap extends GenericMap {
 
     /**
      * set the data of this object, this parses the xml element and generates the according data structure
-     * @param xml
+     * @param xml source XML element
      */
     protected void parseData(Element xml) throws Exception {
         super.parseData(xml);
@@ -95,15 +95,15 @@ public class OrnamentationMap extends GenericMap {
 
     /**
      * add an ornament element to the ornamentationMap
-     * @param date
-     * @param nameRef
+     * @param date position on the musical timeline, in ticks
+     * @param nameRef name used to look up the definition
      * @param scale set this to 1.0 to omit it from the xml code
      * @param noteOrder set this null or leave it empty to omit it from the xml code; provide just one string with "ascending pitch" or "descending pitch" to set this
      * @param id set this null or leave it empty to omit it from the xml code
-     * @return the index at which the element has been added
-     * @param childNotes the ornament's child notes.
-     * @param repetitions the number of ornament repetitions.
-     * @param correspondence the mapping between source and generated notes.
+     * @return index at which the element has been added
+     * @param childNotes ornament's child notes.
+     * @param repetitions number of ornament repetitions.
+     * @param correspondence mapping between source and generated notes.
      */
     public int addOrnament(double date, String nameRef, double scale, ArrayList<String> noteOrder, ArrayList<Element> childNotes, int repetitions, String id, String correspondence) {
         Element ornament = new Element("ornament", Mpm.MPM_NAMESPACE);
@@ -146,12 +146,12 @@ public class OrnamentationMap extends GenericMap {
 
     /**
      * add an ornament element to the ornamentationMap
-     * @param date
-     * @param nameRef
-     * @param scale
-     * @param noteOrder
-     * @param id
-     * @return the index at which the element has been added
+     * @param date position on the musical timeline, in ticks
+     * @param nameRef name used to look up the definition
+     * @param scale multiplier to apply
+     * @param noteOrder order in which the notes are played
+     * @param id XML ID of the element
+     * @return index at which the element has been added
      */
     public int addOrnament(double date, String nameRef, double scale, ArrayList<String> noteOrder, String id) {
         return this.addOrnament(date, nameRef, scale, noteOrder, null, 0, id, null);
@@ -159,9 +159,9 @@ public class OrnamentationMap extends GenericMap {
 
     /**
      * add an ornament element to the ornamentationMap
-     * @param date
-     * @param nameRef
-     * @return the index at which the element has been added
+     * @param date position on the musical timeline, in ticks
+     * @param nameRef name used to look up the definition
+     * @return index at which the element has been added
      */
     public int addOrnament(double date, String nameRef) {
         return this.addOrnament(date, nameRef, 1.0, null, null, 0, null, null);
@@ -170,7 +170,7 @@ public class OrnamentationMap extends GenericMap {
     /**
      * add an ornament element to the ornamentationMap
      * @param data xml data will be ignored (use addElement() instead to add an xml representation)
-     * @return
+     * @return index of the new ornament, or -1 if it cannot be added
      */
     public int addOrnament(OrnamentData data) {
         if (data.ornamentDef != null)
@@ -184,8 +184,8 @@ public class OrnamentationMap extends GenericMap {
 
     /**
      * this collects the ornament data of a specified element in this map, given via the index number
-     * @param index
-     * @return the ornament data or null if the indexed element is no ornament element or invalid
+     * @param index zero-based index
+     * @return ornament data or null if the indexed element is no ornament element or invalid
      */
     public OrnamentData getOrnamentDataOf(int index) {
         if (this.elements.isEmpty() || (index < 0))
@@ -257,8 +257,8 @@ public class OrnamentationMap extends GenericMap {
      * On the basis of this ornamentationMap, edit the maps (MSM scores!).
      * This method is meant to be applied BEFORE the other transformations.
      * It will add only attributes to the MSM note elements which will be applied to the performance attributes later.
-     * @param parts the MSM part elements which the ornamentationMap is applied to
-     * @param ornamentationMap the global ornamentationMap
+     * @param parts MSM part elements which the ornamentationMap is applied to
+     * @param ornamentationMap global ornamentationMap
      * @return returns a map of principal note IDs and the IDs of the notes that have been added to the map for that principal note
      */
     public static Map<String, ArrayList<String>> renderGlobalOrnamentationToParts(ArrayList<Element> parts, OrnamentationMap ornamentationMap) {
@@ -284,7 +284,7 @@ public class OrnamentationMap extends GenericMap {
      * On the basis of this ornamentationMap, edit the maps (MSM scores!).
      * This method is meant to be applied BEFORE the other transformations.
      * It will add only attributes to the MSM note elements which will be applied to the performance attributes later.
-     * @param maps the MSM scores to which the ornamentationMap is applied
+     * @param maps MSM scores to which the ornamentationMap is applied
      * @return returns a map of principal note IDs and the IDs of the notes that have been added to the map for that principal note
      */
     public Map<String, ArrayList<String>> renderGlobalOrnamentationMap(ArrayList<GenericMap> maps) {
@@ -298,7 +298,7 @@ public class OrnamentationMap extends GenericMap {
      * On the basis of the specified ornamentationMap, add/edit the corresponding data to all note elements of the specified map.
      * Basically, that map should be an MSM score because only note elements will be processed.
      * @param map MSM score
-     * @param ornamentationMap
+     * @param ornamentationMap map of ornaments to apply or populate
      * @return returns a map of principal note IDs and the IDs of the notes that have been added to the map for that principal note
      */
     public static Map<String, ArrayList<String>> renderOrnamentationToMap(GenericMap map, OrnamentationMap ornamentationMap) {
@@ -337,7 +337,7 @@ public class OrnamentationMap extends GenericMap {
      * and the performance attributes of the notes are set according to the ornamentation data.
      * This is meant to be applied before all other transformations,
      * as it will add new notes to the map which might be processed by the other transformations as well.
-     * @param map
+     * @param map map to read or update
      * @return returns a map of principal note IDs and the IDs of the notes that have been added to the map for that principal note
      */
     public Map<String, ArrayList<String>> applyNotesToMaps(GenericMap map) {
@@ -521,8 +521,8 @@ public class OrnamentationMap extends GenericMap {
 
     /**
      * returns the element with id from givin elements.
-     * @param elements
-     * @param id
+     * @param elements XML elements to process
+     * @param id XML ID of the element
      * @return possibly null if not found
      */
     private static MsmNoteElement getElementById(ArrayList<KeyValue<Double, Element>> elements, String id) {
@@ -541,8 +541,8 @@ public class OrnamentationMap extends GenericMap {
 
     /**
      * Removes a leading hash from an XML note reference, if present.
-     * @param reference the note reference to normalize.
-     * @return the reference without a leading hash, if present.
+     * @param reference note reference to normalize.
+     * @return reference without a leading hash, if present.
      */
     private static String normalizeNoteReference(String reference) {
         return (reference != null && reference.startsWith("#")) ? reference.substring(1) : reference;
@@ -550,8 +550,8 @@ public class OrnamentationMap extends GenericMap {
 
     /**
      * copy the performance attributes of the original note to the ornament note.
-     * @param note
-     * @param principalNote
+     * @param note note to process
+     * @param principalNote principal note to ornament
      */
     private static void copyNotePerfInformation(MsmNoteElement note, MsmNoteElement principalNote) {
         note.createNewId(); // we want a new ID as we might generated multiple notes from the seed note
@@ -576,7 +576,7 @@ public class OrnamentationMap extends GenericMap {
      * add attributes that will later be used to set the performance attributes.
      * It also adds new notes and marks notes to be deleted from the performance via the respective OrnamentData.apply() invocation.
      * @param maps list of MSM scores
-     * @return the apply
+     * @return apply
      */
     private ArrayList<OrnamentEntry> apply(ArrayList<GenericMap> maps) {
         ArrayList<OrnamentEntry> ornamentEntries = new ArrayList<>();
@@ -717,8 +717,8 @@ public class OrnamentationMap extends GenericMap {
 
     /**
      * returns a map with note ids to their note element
-     * @param maps the genericMap from where we collect the notes
-     * @return
+     * @param maps genericMap from where we collect the notes
+     * @return score notes to which the ornament applies
      */
     private static HashMap<String, Element> getNotes(ArrayList<GenericMap> maps) {
         HashMap<String, Element> notes = new HashMap<>();
@@ -739,9 +739,9 @@ public class OrnamentationMap extends GenericMap {
 
     /**
      * spaces ornaments across the principal note's duration
-     * @param maps
-     * @return
-     * @param ornamentEntries the ornament entries to process
+     * @param maps maps to process
+     * @return notes added while fitting the ornaments into the available time
+     * @param ornamentEntries ornament entries to process
      */
     private Map<String, ArrayList<String>> spaceOrnaments(ArrayList<GenericMap> maps, ArrayList<OrnamentEntry> ornamentEntries) {
         Map<String, ArrayList<String>> addedNotes = new HashMap<>();
@@ -982,7 +982,7 @@ public class OrnamentationMap extends GenericMap {
      * The earlier note is extended and retained; the later note is removed from its map.
      * @param entries ornament entries in chronological order
      * @param maps maps containing the rendered ornament notes
-     * @param principalNote the note shared by the ornaments
+     * @param principalNote note shared by the ornaments
      * @param principalLeftovers intervals occupied by the principal note
      */
     private static void mergeAdjacentOrnaments(ArrayList<OrnamentEntry> entries, ArrayList<GenericMap> maps,
@@ -1044,11 +1044,11 @@ public class OrnamentationMap extends GenericMap {
 
     /**
      * returns the total raw length of all ornament entries of the group that is within the duration
-     * @param group
-     * @param duration
+     * @param group group of notes to process
+     * @param duration principal note duration used to resolve relative lengths
      * @param rawLengths will be filled
      * @param rawStarts will be filled
-     * @return
+     * @return sum of the durations before ornament timing is applied
      */
     private static double getTotalRawLength(ArrayList<OrnamentEntry> group, double duration, ArrayList<Double> rawLengths, ArrayList<Double> rawStarts) {
         double totalRawLength = 0.0f;
@@ -1087,7 +1087,7 @@ public class OrnamentationMap extends GenericMap {
 
         /**
          * returns the first note of the chord sequence (date-wise), or null if none found
-         * @return the first note, or null if none found
+         * @return first note, or null if none found
          */
         private MsmNoteElement getFirstNote () {
             Element candidate = null;
@@ -1111,7 +1111,7 @@ public class OrnamentationMap extends GenericMap {
 
     /**
      * get the principal note's duration from the first note in the chord sequence
-     * @param chordSequence
+     * @param chordSequence ordered chords to process
      * @return duration in milliseconds, or 0.0 if not found
      */
     private static double getPrincipalDuration(ArrayList<ArrayList<Element>> chordSequence) {
@@ -1129,7 +1129,7 @@ public class OrnamentationMap extends GenericMap {
     /**
      * check whether the ornament is anchored at the end of the principal note,
      * as defined by its OrnamentDef's TemporalSpread alignment
-     * @param od the ornament data
+     * @param od ornament data
      * @return true if alignment is "atEnd"
      */
     private static boolean isAtEnd(OrnamentData od) {
@@ -1141,8 +1141,8 @@ public class OrnamentationMap extends GenericMap {
     /**
      * Resolve relative frameStart and frameLength values against the principal duration.
      * Absolute values are returned unchanged.
-     * @param od
-     * @param principalDuration
+     * @param od ornament definition
+     * @param principalDuration duration of the principal note
      * @return double[2] with [frameStart, frameLength]
      */
     private static double[] resolveFrameValues(OrnamentData od, double principalDuration) {
@@ -1170,7 +1170,7 @@ public class OrnamentationMap extends GenericMap {
      *      - ornament.date.offset (an offset) ... ornament.milliseconds.date.offset comes later in the rendering pipeline,
      *      - ornament.duration (absolute duration) ... ornament.milliseconds.duration comes later in the rendering pipeline,
      *      - ornament.noteoff.shift (true or absent=false),
-     * @param map
+     * @param map map to read or update
      */
     private void renderAllNonmillisecondsModifiersToMap(GenericMap map) {
         for (KeyValue<Double, Element> e : map.getAllElementsOfType("note")) {
@@ -1227,8 +1227,8 @@ public class OrnamentationMap extends GenericMap {
      *      - ornament.milliseconds.date.offset into milliseconds.date
      *      - ornament.milliseconds.duration into milliseconds.date.end
      *      - ornament.noteoff.shift (true/false)
-     * @param map
-     * @param ornamentationMap
+     * @param map map to read or update
+     * @param ornamentationMap map of ornaments to apply or populate
      */
     public static void renderMillisecondsModifiersToMap(GenericMap map, OrnamentationMap ornamentationMap) {
         if ((ornamentationMap == null) || (map == null))
@@ -1275,7 +1275,7 @@ public class OrnamentationMap extends GenericMap {
 
     /**
      * Shortens or removes overlapping notes with the same MIDI pitch.
-     * @param map the map whose note overlaps to sanitize
+     * @param map map whose note overlaps to sanitize
      */
     public static void sanitizeOverlaps(GenericMap map) {
         // sanitize overlapping notes with same midi.pitch

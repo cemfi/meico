@@ -11,9 +11,9 @@ import java.io.InputStream;
 public class InputStream2StringConverter {
     /**
      * Convert the provided InputsStream into a String.
-     * @param inputStream
-     * @return the String representation of the InputStream
-     * @throws IOException
+     * @param inputStream stream to read from its current position to the end
+     * @return String representation of the InputStream
+     * @throws IOException if reading from the stream fails
      */
     public static String convert(InputStream inputStream) throws IOException {
         ByteArrayOutputStream result = new ByteArrayOutputStream();

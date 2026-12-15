@@ -20,6 +20,7 @@ public class MidiPlayer {
 
     /**
      * constructor
+     * @throws MidiUnavailableException if the requested MIDI device cannot be opened
      */
     public MidiPlayer() throws MidiUnavailableException {
         this.initSynthesizer();
@@ -28,8 +29,8 @@ public class MidiPlayer {
 
     /**
      * constructor
-     * @param midi
-     * @throws MidiUnavailableException
+     * @param midi MIDI data to use
+     * @throws MidiUnavailableException if the requested MIDI device cannot be opened
      */
     public MidiPlayer(Midi midi) throws MidiUnavailableException {
         this();
@@ -42,7 +43,7 @@ public class MidiPlayer {
 
     /**
      * initialize the synthesizer
-     * @throws MidiUnavailableException
+     * @throws MidiUnavailableException if the MIDI synthesizer cannot be opened
      */
     private void initSynthesizer() throws MidiUnavailableException {
         if (this.synthesizer == null) {
@@ -59,6 +60,7 @@ public class MidiPlayer {
 
     /**
      * initialize the sequencer for Midi playback;
+     * @throws MidiUnavailableException if the MIDI sequencer cannot be opened
      */
     private void initSequencer() throws MidiUnavailableException {
         if (this.sequencer == null)
@@ -81,7 +83,7 @@ public class MidiPlayer {
 
     /**
      * load a soundbank into a synthesizer for midi playback and audio rendering from a url
-     * @param soundbankUrl
+     * @param soundbankUrl URL of the soundbank
      * @return true (success), false (failed)
      */
     public synchronized boolean loadSoundbank(URL soundbankUrl) {
@@ -103,7 +105,7 @@ public class MidiPlayer {
     /**
      * load a soundbank into a synthesizer for midi playback and audio rendering from a file
      *
-     * @param soundbankFile
+     * @param soundbankFile file containing the soundbank
      * @return true (success), false (failed)
      */
     public synchronized boolean loadSoundbank(File soundbankFile) {
@@ -134,7 +136,7 @@ public class MidiPlayer {
 
     /**
      * loads Java's default soundbank into the synthesizer
-     * @return
+     * @return true if the synthesizer loaded all instruments in the default soundbank
      */
     public synchronized boolean loadDefaultSoundbank() {
         if (this.synthesizer == null)
@@ -148,7 +150,7 @@ public class MidiPlayer {
 
     /**
      * a getter for the soundbank that is used for midi playback
-     * @return
+     * @return soundbank used for instrument playback
      */
     public synchronized Soundbank getSoundbank() {
         return this.soundbank;
@@ -157,7 +159,7 @@ public class MidiPlayer {
     /**
      * a getter for the sequencer object
      *
-     * @return
+     * @return sequencer used for MIDI playback
      */
     public synchronized Sequencer getSequencer() {
         return this.sequencer;
@@ -165,7 +167,7 @@ public class MidiPlayer {
 
     /**
      * a sequencer setter
-     * @param sequencer
+     * @param sequencer MIDI sequencer
      */
     public synchronized void setSequencer(Sequencer sequencer) {
         this.sequencer = sequencer;
@@ -173,7 +175,7 @@ public class MidiPlayer {
 
     /**
      * a getter for the synthesizer
-     * @return
+     * @return synthesizer used for MIDI playback
      */
     public synchronized Synthesizer getSynthesizer() {
         return this.synthesizer;
@@ -181,7 +183,7 @@ public class MidiPlayer {
 
     /**
      * switch the MIDI output to another output port
-     * @param midiDevice
+     * @param midiDevice MIDI device to connect
      * @return success
      */
     public synchronized boolean setMidiOutputPort(MidiDevice midiDevice) {
@@ -253,7 +255,7 @@ public class MidiPlayer {
 
     /**
      * start playback at current playback position
-     * @param playbackPositionInTicks
+     * @param playbackPositionInTicks playback position in MIDI ticks
      */
     public synchronized void play(long playbackPositionInTicks) {
         this.setTickPosition(playbackPositionInTicks);
@@ -263,7 +265,7 @@ public class MidiPlayer {
 
     /**
      * start playback at current playback position
-     * @param playbackPositionInMicroseconds
+     * @param playbackPositionInMicroseconds playback position in microseconds
      */
     public synchronized void play(int playbackPositionInMicroseconds) {
         this.setMicrosecondPosition(playbackPositionInMicroseconds);
@@ -274,7 +276,7 @@ public class MidiPlayer {
     /**
      * start playing the midi sequence
      * @param sequence midi sequence
-     * @throws InvalidMidiDataException
+     * @throws InvalidMidiDataException if the MIDI data is invalid
      */
     public synchronized void play(Sequence sequence) throws InvalidMidiDataException {
         this.play(sequence, 0);
@@ -282,8 +284,8 @@ public class MidiPlayer {
 
     /**
      * start playing the midi sequence
-     * @param midi the Midi instance to be played back
-     * @throws InvalidMidiDataException
+     * @param midi Midi instance to be played back
+     * @throws InvalidMidiDataException if the MIDI data is invalid
      */
     public synchronized void play(Midi midi) throws InvalidMidiDataException {
         this.play(midi.getSequence(), 0);
@@ -293,7 +295,7 @@ public class MidiPlayer {
      * start playing the midi sequence at the given relative position (between 0.0 and 1.0)
      * @param sequence midi sequence
      * @param relativePlaybackPosition relative playback position to start, should be in [0.0, 1.0]
-     * @throws InvalidMidiDataException
+     * @throws InvalidMidiDataException if the MIDI data is invalid
      */
     public synchronized void play(Sequence sequence, double relativePlaybackPosition) throws InvalidMidiDataException {
         long startDate = (long)((double)sequence.getTickLength() * relativePlaybackPosition);
@@ -302,9 +304,9 @@ public class MidiPlayer {
 
     /**
      * start playing the midi sequence at the given relative position (between 0.0 and 1.0)
-     * @param midi the Midi instance to be played back
+     * @param midi Midi instance to be played back
      * @param relativePlaybackPosition relative playback position to start, should be in [0.0, 1.0]
-     * @throws InvalidMidiDataException
+     * @throws InvalidMidiDataException if the MIDI data is invalid
      */
     public synchronized void play(Midi midi, double relativePlaybackPosition) throws InvalidMidiDataException {
         Sequence sequence = midi.getSequence();
@@ -314,9 +316,9 @@ public class MidiPlayer {
 
     /**
      * start playing the midi sequence at the given relative position (between 0.0 and 1.0)
-     * @param midi the Midi instance to be played back
+     * @param midi Midi instance to be played back
      * @param playbackPositionInTicks this sets the tick position where to start the playback
-     * @throws InvalidMidiDataException
+     * @throws InvalidMidiDataException if the MIDI data is invalid
      */
     public synchronized void play(Midi midi, long playbackPositionInTicks) throws InvalidMidiDataException {
         this.play(midi.getSequence(), playbackPositionInTicks);
@@ -326,7 +328,7 @@ public class MidiPlayer {
      * start playing the midi sequence
      * @param sequence midi sequence
      * @param playbackPositionInTicks this sets the tick position where to start the playback
-     * @throws InvalidMidiDataException
+     * @throws InvalidMidiDataException if the MIDI data is invalid
      */
     public synchronized void play(Sequence sequence, long playbackPositionInTicks) throws InvalidMidiDataException {
         if (this.sequencer.isRunning())
@@ -369,7 +371,7 @@ public class MidiPlayer {
 
     /**
      * indicates whether the playback/sequencer is currently running
-     * @return
+     * @return true if playback is active
      */
     public synchronized boolean isPlaying() {
         if (this.sequencer != null)
@@ -379,7 +381,7 @@ public class MidiPlayer {
 
     /**
      * obtains the current position in the sequence, expressed in MIDI ticks
-     * @return
+     * @return playback position in MIDI ticks, or zero if none is loaded
      */
     public synchronized long getTickPosition() {
         if (this.sequencer != null)
@@ -389,7 +391,7 @@ public class MidiPlayer {
 
     /**
      * obtains the current position in the sequence, expressed in micoroseconds
-     * @return
+     * @return playback position in microseconds, or zero if none is loaded
      */
     public synchronized long getMicrosecondPosition() {
         if (this.sequencer != null)
@@ -399,7 +401,7 @@ public class MidiPlayer {
 
     /**
      * obtains the current position in the sequence, expressed as relative value between 0.0 (beginning) and 1.0 (end)
-     * @return
+     * @return fraction of the clip or sequence reached, or zero if none is loaded
      */
     public synchronized double getRelativePosition() {
         if (this.sequencer != null)
@@ -409,7 +411,7 @@ public class MidiPlayer {
 
     /**
      * a setter for the playback position
-     * @param ticks
+     * @param ticks position in ticks
      */
     public synchronized void setTickPosition(long ticks) {
         this.playbackPositionInTicks = ticks;
@@ -419,7 +421,7 @@ public class MidiPlayer {
 
     /**
      * a setter for the playback position
-     * @param microseconds
+     * @param microseconds playback time in microseconds
      */
     public synchronized void setMicrosecondPosition(long microseconds) {
         if (this.sequencer != null) {
@@ -430,7 +432,7 @@ public class MidiPlayer {
 
     /**
      * a setter for the playback position (0.0 start, 1.0 end)
-     * @param relativePosition
+     * @param relativePosition position as a fraction of the relevant interval
      */
     public synchronized void setRelativePosition(double relativePosition) {
         if ((this.sequencer == null) || (this.sequencer.getSequence() == null)) {
@@ -449,7 +451,7 @@ public class MidiPlayer {
 
     /**
      * returns the length of the midi sequence in microseconds or 0 if none is loaded
-     * @return
+     * @return length of the MIDI sequence in microseconds, or zero if none is loaded
      */
     public synchronized long getMicrosecondLength() {
         if (this.sequencer != null)
@@ -459,7 +461,7 @@ public class MidiPlayer {
 
     /**
      * returns the length of the midi sequence in ticks or 0 if none is loaded
-     * @return
+     * @return length of the MIDI sequence in ticks
      */
     public synchronized long getTickLength() {
         if (this.sequencer != null)

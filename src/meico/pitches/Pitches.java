@@ -30,7 +30,7 @@ public class Pitches {
     /**
      * constructor
      * creates an empty Pitches object with the given key
-     * @param key
+     * @param key tuning and bin layout for the feature vectors
      */
     public Pitches(meico.pitches.Key key) {
         this.key = key;
@@ -49,7 +49,7 @@ public class Pitches {
     /**
      * with this setter a new filename can be set
      *
-     * @param filename the filename including the full path and .pch extension
+     * @param filename filename including the full path and .pch extension
      */
     public void setFile(String filename) {
         this.file = new File(filename);
@@ -57,7 +57,7 @@ public class Pitches {
 
     /**
      * a getter for the key
-     * @return
+     * @return key that defines the reference
      */
     public Key getKey() {
         return this.key;
@@ -65,7 +65,7 @@ public class Pitches {
 
     /**
      * this getter returns the whole features ArrayList
-     * @return
+     * @return list of pitch feature vectors
      */
     public ArrayList<FeatureVector> getFeatures() {
         return this.features;
@@ -73,7 +73,7 @@ public class Pitches {
 
     /**
      * a getter that returns the number of pitch features.
-     * @return
+     * @return number of features
      */
     public int getFeatureCount() {
         return this.features.size();        // return the size of the features list
@@ -81,8 +81,8 @@ public class Pitches {
 
     /**
      * returns the pitch feature vector at the given index or null if index out of bounds
-     * @param index the index of the pitch feature should be in [0, features.getSize()-1], otherwise null is returned
-     * @return
+     * @param index index of the pitch feature should be in [0, features.getSize()-1], otherwise null is returned
+     * @return feature vector at that index, or null if it is out of bounds
      */
     public FeatureVector getFeatureAt(int index) {
         try {
@@ -95,8 +95,8 @@ public class Pitches {
     /**
      * add a pitch feature vector at the given index;
      * if there is already a vector at that index, their values will be added
-     * @param index
-     * @param feature
+     * @param index zero-based time-frame index; gaps are filled with zero vectors
+     * @param feature vector to add, with the same dimension as this collection's key
      * @return true if the operation has been performed successfully, otherwise false
      */
     public boolean addFeatureAt(int index, FeatureVector feature) {
@@ -122,7 +122,7 @@ public class Pitches {
 
     /**
      * converts this class instance into a JsonObject, including the key
-     * @return
+     * @return a JSON object containing the key and all feature vectors
      */
     private JsonObject toJson() {
         JsonObject pitches = new JsonObject();      // the JSON instance of this class
@@ -150,8 +150,8 @@ public class Pitches {
 
     /**
      * write the pitch features to a file with default filename and the specified text layouting option
-     * @param prettyPrint
-     * @return
+     * @param prettyPrint whether to add indentation and line breaks to the JSON
+     * @return true if the file was written, false if the path is unset or writing fails
      */
     public boolean writePitches(boolean prettyPrint) {
         if (this.file == null) {
@@ -164,8 +164,8 @@ public class Pitches {
     /**
      * write the pitch features to a file with the specified filename,
      * prettyPrint is set false for memory efficiency
-     * @param filename
-     * @return
+     * @param filename output path, including the filename and extension
+     * @return true if the file was written successfully
      */
     public boolean writePitches(String filename) {
         return this.writePitches(filename, false);
@@ -173,7 +173,7 @@ public class Pitches {
 
     /**
      * write pitch features to a file with specified filename (filename should include the path and the extension .pch)
-     * @param filename the filename string; it should include the path and the extension .json
+     * @param filename filename string; it should include the path and the extension .json
      * @param prettyPrint set true for better readability, set false for better memory efficiency
      * @return true if success, false if an error occured
      */
@@ -207,8 +207,8 @@ public class Pitches {
 
     /**
      * returns the json string
-     * @param prettyPrint
-     * @return
+     * @param prettyPrint whether to add indentation and line breaks to the JSON
+     * @return serialized key and pitch feature vectors
      */
     public String getAsString(boolean prettyPrint) {
         String json = this.toJson().toJson();           // generate output String
@@ -219,7 +219,7 @@ public class Pitches {
 
     /**
      * returns the json string in its compact form (pretty print = false)
-     * @return
+     * @return key and pitch feature vectors as compact JSON
      */
     public String getAsString() {
         return this.getAsString(false);

@@ -24,8 +24,8 @@ public class GenericStyle<E extends AbstractDef> extends AbstractXmlSubtree {
 
     /**
      * constructor, generates an empty styleDef with the specified name
-     * @param name
-     * @throws Exception
+     * @param name name of the entry
+     * @throws Exception if the XML or its name attribute is missing
      */
     protected GenericStyle(String name) throws Exception {
         Element styleDef = new Element("styleDef", Mpm.MPM_NAMESPACE);
@@ -35,8 +35,8 @@ public class GenericStyle<E extends AbstractDef> extends AbstractXmlSubtree {
 
     /**
      * constructor, generates an instance from xml code
-     * @param xml
-     * @throws Exception
+     * @param xml source XML element
+     * @throws Exception if the XML or its name attribute is missing
      */
     protected GenericStyle(Element xml) throws Exception {
         this.parseData(xml);
@@ -44,8 +44,8 @@ public class GenericStyle<E extends AbstractDef> extends AbstractXmlSubtree {
 
     /**
      * GenericStyle factory
-     * @param name
-     * @return
+     * @param name name of the entry
+     * @return new GenericStyle, or null if creation fails
      */
     public static GenericStyle createGenericStyle(String name) {
         GenericStyle genericStyle;
@@ -60,9 +60,9 @@ public class GenericStyle<E extends AbstractDef> extends AbstractXmlSubtree {
 
     /**
      * GenericStyle factory
-     * @param name
-     * @param id
-     * @return
+     * @param name name of the entry
+     * @param id XML ID of the element
+     * @return new GenericStyle, or null if creation fails
      */
     public static GenericStyle createGenericStyle(String name, String id) {
         GenericStyle genericStyle;
@@ -78,8 +78,8 @@ public class GenericStyle<E extends AbstractDef> extends AbstractXmlSubtree {
 
     /**
      * GenericStyle factory
-     * @param xml
-     * @return
+     * @param xml XML element defining the GenericStyle
+     * @return new GenericStyle, or null if creation fails
      */
     public static GenericStyle createGenericStyle(Element xml) {
         GenericStyle genericStyle;
@@ -94,7 +94,7 @@ public class GenericStyle<E extends AbstractDef> extends AbstractXmlSubtree {
 
     /**
      * set the data of this object, this parses the xml element and generates the according data structure
-     * @param xml
+     * @param xml source XML element
      */
     @Override
     protected void parseData(Element xml) throws Exception {
@@ -119,7 +119,7 @@ public class GenericStyle<E extends AbstractDef> extends AbstractXmlSubtree {
 
     /**
      * get the name of the styleDef
-     * @return
+     * @return name used to refer to the style
      */
     public String getName() {
         return this.name.getValue();
@@ -127,7 +127,7 @@ public class GenericStyle<E extends AbstractDef> extends AbstractXmlSubtree {
 
     /**
      * set the name of the styleDef
-     * @param name
+     * @param name name of the entry
      */
     protected void setName(String name) {
         this.name.setValue(name);
@@ -169,7 +169,7 @@ public class GenericStyle<E extends AbstractDef> extends AbstractXmlSubtree {
 
     /**
      * access the whole HashMap with (name, ...Def) pairs
-     * @return
+     * @return definitions keyed by name
      */
     public HashMap<String, E> getAllDefs() {
         return this.defs;
@@ -177,8 +177,8 @@ public class GenericStyle<E extends AbstractDef> extends AbstractXmlSubtree {
 
     /**
      * retrieve a specific def
-     * @param name
-     * @return
+     * @param name name of the entry
+     * @return named definition, or null if none matches
      */
     public E getDef(String name) {
         return this.defs.get(name);
@@ -186,7 +186,7 @@ public class GenericStyle<E extends AbstractDef> extends AbstractXmlSubtree {
 
     /**
      * add or (if a def with this name is already existent) replace the def
-     * @param def the ...Def instance to be added, if there is already one with this name, it is replaced
+     * @param def ...Def instance to be added, if there is already one with this name, it is replaced
      */
     public void addDef(E def) {
         if (def == null) {
@@ -200,7 +200,7 @@ public class GenericStyle<E extends AbstractDef> extends AbstractXmlSubtree {
 
     /**
      * remove the specified def from this styleDef
-     * @param name
+     * @param name name of the entry
      */
     public void removeDef(String name) {
         E ad = this.defs.get(name);                     // get the xml element of this def
@@ -214,7 +214,7 @@ public class GenericStyle<E extends AbstractDef> extends AbstractXmlSubtree {
 
     /**
      * get the number of defs in this styleDef
-     * @return
+     * @return number of definitions in the style
      */
     public int size() {
         return this.defs.size();
@@ -222,7 +222,7 @@ public class GenericStyle<E extends AbstractDef> extends AbstractXmlSubtree {
 
     /**
      * does the styleDef contain defs?
-     * @return
+     * @return true if the style contains no definitions
      */
     public boolean isEmpty() {
         return this.defs.isEmpty();
@@ -231,8 +231,8 @@ public class GenericStyle<E extends AbstractDef> extends AbstractXmlSubtree {
     /**
      * Compare the provided styleDef with this one. This implementation excludes XML IDs from the comparison!
      * Also, the sequence of elements does not matter here!
-     * @param o
-     * @return
+     * @param o object to compare with this one
+     * @return true if the style and its definitions are equal
      */
     @Override
     public boolean equals(Object o) {
@@ -257,7 +257,7 @@ public class GenericStyle<E extends AbstractDef> extends AbstractXmlSubtree {
 
     /**
      * Merge the Defs of the provided styleDef into this one.
-     * @param style
+     * @param style style that supplies named definitions
      */
     public void merge(GenericStyle<E> style) {
         for (Map.Entry<String, E> entry : style.defs.entrySet()) {
